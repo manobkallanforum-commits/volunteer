@@ -1,0 +1,3843 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>স্বেচ্ছাসেবক প্যানেল - মানব কল্যাণ ফোরাম</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d32f2f;
+            --primary-dark: #9a0007;
+            --secondary: #1565c0;
+            --teal: #00796b;
+            --teal-dark: #004d40;
+            --success: #2e7d32;
+            --warning: #ef6c00;
+            --purple: #6a1b9a;
+            --dark: #1e293b;
+            --muted: #64748b;
+            --light: #f1f5f9;
+            --bg-card: #ffffff;
+            --border-radius: 14px;
+            --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Hind Siliguri', 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--light);
+            color: var(--dark);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--teal), var(--secondary));
+            color: white;
+            padding: 14px 16px;
+            box-shadow: 0 4px 12px rgba(0, 121, 107, 0.28);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+        .header-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #ffffff;
+            padding: 2px;
+            object-fit: cover;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.22);
+        }
+        .header-text h1 { margin: 0; font-size: 19.5px; font-weight: 700; line-height: 1.2; }
+        .header-text p { margin: 2px 0 0; font-size: 11.5px; opacity: 0.94; }
+
+        .header-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .header-btn {
+            background: rgba(255,255,255,0.18);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.35);
+            padding: 7px 11px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .header-btn:active { transform: scale(0.96); }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 15px;
+            padding-bottom: 65px;
+        }
+
+        .screen { display: none; animation: fadeIn 0.3s ease; }
+        .screen.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        .spinner {
+            border: 4px solid #e2e8f0;
+            border-top: 4px solid var(--teal);
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            animation: spin 0.9s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .section-heading {
+            text-align: center;
+            background: linear-gradient(135deg, var(--teal), var(--secondary));
+            color: white;
+            padding: 11px 15px;
+            border-radius: var(--border-radius);
+            font-size: 16.5px;
+            font-weight: 700;
+            margin-top: 18px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-box {
+            background: var(--bg-card);
+            padding: 18px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 4px;
+            display: block;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            margin: 4px 0 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 15px;
+            transition: border-color 0.25s, box-shadow 0.25s;
+            background: #f8fafc;
+            color: var(--dark);
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--teal);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 121, 107, 0.14);
+            background: #ffffff;
+        }
+        input[readonly] { background-color: #e2e8f0; color: #475569; font-weight: 600; }
+
+        input[type="file"] {
+            display: block !important;
+            margin: 10px auto 14px;
+            padding: 10px;
+            background: #e0f2f1;
+            border: 2px dashed var(--teal);
+            color: var(--teal);
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+            color: white;
+            width: 100%;
+            padding: 13px 16px;
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 15.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.16s, opacity 0.16s;
+            box-shadow: 0 4px 12px rgba(0, 121, 107, 0.24);
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        .submit-btn:active { transform: scale(0.98); }
+        .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+        .btn-outline {
+            background: transparent;
+            color: var(--teal);
+            border: 2px solid var(--teal);
+            margin-top: 10px;
+            box-shadow: none;
+        }
+        .back-btn {
+            background: #475569;
+            padding: 11px 14px;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            width: 100%;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 14px;
+            background: #f8fafc;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
+        }
+        .radio-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            margin: 0;
+        }
+        .radio-group input[type="radio"] { width: auto; margin: 0; }
+
+        /* Consent Box */
+        .consent-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 22px 18px;
+            box-shadow: 0 8px 26px rgba(15, 23, 42, 0.12);
+            border-top: 6px solid var(--teal);
+            margin-top: 14px;
+        }
+        .consent-body-text {
+            background: #f0fdfa;
+            border: 1.5px solid #99f6e4;
+            border-radius: 12px;
+            padding: 18px 16px;
+            font-size: 16.5px;
+            line-height: 1.75;
+            color: #0f172a;
+            margin: 14px 0 18px;
+            white-space: pre-line;
+            max-height: 55vh;
+            overflow-y: auto;
+        }
+
+        /* Home / Dashboard Profile Card */
+        .home-profile-card {
+            display: flex;
+            align-items: center;
+            background: var(--bg-card);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 14px;
+            border-left: 5px solid var(--teal);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .home-profile-card:active { transform: scale(0.98); }
+        .home-profile-card img {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2.5px solid var(--teal);
+            margin-right: 14px;
+            flex-shrink: 0;
+        }
+        .home-profile-card .details { flex-grow: 1; }
+        .home-profile-card h3 { margin: 0 0 3px 0; color: var(--dark); font-size: 18px; font-weight: 700; }
+        .home-profile-card p { margin: 0; color: var(--muted); font-size: 13px; font-weight: 500; }
+        .home-profile-card .arrow { color: var(--teal); font-size: 22px; font-weight: bold; display: flex; align-items: center; }
+
+        .badge-noti {
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 12px;
+            margin-left: 6px;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+        /* Profile Completion Bar */
+        .completion-box {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-top: 14px;
+            text-align: left;
+        }
+        .completion-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13.5px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .completion-track {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .completion-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--warning), var(--success));
+            border-radius: 999px;
+            transition: width 0.4s ease;
+        }
+
+        /* Dashboard Action Grid */
+        .vol-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 11px;
+            margin-bottom: 16px;
+        }
+        .vol-tile {
+            background: var(--bg-card);
+            padding: 16px 10px;
+            text-align: center;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14.5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.18s;
+            position: relative;
+        }
+        .vol-tile:active { transform: scale(0.96); }
+        .tile-red { color: #d32f2f; border-bottom: 4px solid #d32f2f; }
+        .tile-teal { color: #00796b; border-bottom: 4px solid #00796b; }
+        .tile-blue { color: #1565c0; border-bottom: 4px solid #1565c0; }
+        .tile-orange { color: #ef6c00; border-bottom: 4px solid #ef6c00; }
+        .tile-purple { color: #6a1b9a; border-bottom: 4px solid #6a1b9a; }
+        .tile-green { color: #2e7d32; border-bottom: 4px solid #2e7d32; }
+        .tile-pink { color: #c2185b; border-bottom: 4px solid #c2185b; }
+        .tile-indigo { color: #283593; border-bottom: 4px solid #283593; }
+
+        .tile-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: var(--primary);
+            color: white;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 20px;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background: var(--bg-card);
+            padding: 24px 18px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border-top: 6px solid var(--teal);
+            margin-top: 10px;
+        }
+        .profile-card .info-container {
+            background: #f8fafc;
+            padding: 6px 15px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            text-align: left;
+            margin-top: 16px;
+        }
+        .profile-card .info-row {
+            padding: 10px 0;
+            font-size: 14.5px;
+            border-bottom: 1px dashed #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            color: #334155;
+        }
+        .profile-card .info-row:last-child { border-bottom: none; }
+        .profile-card .info-label { font-weight: 600; color: #1e293b; flex-shrink: 0; }
+        .profile-card .info-value { font-weight: 500; text-align: right; word-break: break-word; }
+
+        .profile-upload-wrapper { text-align: center; margin-bottom: 16px; }
+        .profile-img-preview {
+            width: 108px;
+            height: 108px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--teal);
+            background: #e2e8f0;
+            margin-bottom: 8px;
+        }
+
+        /* Request & Help Cards */
+        .request-card {
+            background: #fff5f5;
+            border: 1px solid #fecaca;
+            border-left: 5px solid var(--primary);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+        .request-card h4 { margin: 0 0 6px 0; color: var(--primary); font-size: 16.5px; }
+        .request-card p { margin: 3px 0; font-size: 14px; color: #334155; }
+
+        .help-card {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 5px solid var(--warning);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+        .help-card h4 { margin: 0 0 6px 0; color: #b45309; font-size: 16.5px; }
+        .help-card p { margin: 3px 0; font-size: 14px; color: #334155; }
+        .help-img-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0;
+        }
+        .help-thumb {
+            width: 74px;
+            height: 74px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #cbd5e1;
+            cursor: pointer;
+        }
+
+        .hotline-link {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 700;
+            background: #e0f2fe;
+            padding: 6px 12px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        /* Status Pill for Pending Submissions */
+        .status-pill-pending {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 2px 9px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 700;
+            display: inline-block;
+        }
+        .status-pill-approved {
+            background: #dcfce7;
+            color: #166534;
+            padding: 2px 9px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        /* Committee Views */
+        .union-list { list-style: none; padding: 0; margin: 0; }
+        .union-list li {
+            background: var(--bg-card);
+            padding: 15px 16px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--teal);
+            font-weight: 700;
+            color: #334155;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .union-list li.advisory { border-left: 5px solid var(--warning); }
+
+        .committee-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 14px;
+            margin-bottom: 20px;
+        }
+        .comm-member-card {
+            background: white;
+            border-radius: 14px;
+            padding: 15px 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--teal);
+            cursor: pointer;
+        }
+        .comm-member-card.advisory { border-top: 4px solid var(--warning); }
+        .comm-member-card img {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--teal);
+            margin-bottom: 8px;
+        }
+        .comm-member-card.advisory img { border-color: var(--warning); }
+        .comm-member-card h4 { margin: 0; font-size: 15px; color: var(--primary); font-weight: 700; }
+        .comm-member-card p {
+            margin: 6px 0 0;
+            font-size: 12.5px;
+            color: #475569;
+            font-weight: 600;
+            background: #f1f5f9;
+            padding: 3px 6px;
+            border-radius: 6px;
+        }
+
+        /* Inbox Cards */
+        .inbox-card {
+            background: #eff6ff;
+            border-left: 5px solid var(--secondary);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .inbox-card h4 {
+            margin: 0 0 6px 0;
+            color: var(--secondary);
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .inbox-card p { margin: 0; font-size: 14.5px; color: #334155; line-height: 1.5; }
+        .inbox-date { font-size: 11.5px; color: var(--muted); font-weight: normal; }
+
+        /* Dynamic Function Cards */
+        .cat-func-card {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-left: 5px solid var(--secondary);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+        }
+        .cat-func-card h3 { margin: 0 0 8px 0; color: var(--secondary); font-size: 17px; }
+        .cat-func-item-row {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .post-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            margin-top: 14px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        .post-card img { width: 100%; height: 200px; object-fit: cover; }
+        .post-card-body { padding: 15px; text-align: left; }
+        .post-card h4 { margin: 0 0 6px 0; color: var(--teal); font-size: 17.5px; }
+
+        /* Smart ID Card Preview */
+        .smart-id-wrapper {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .smart-id-preview-box {
+            width: 100%;
+            max-width: 335px;
+            background: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+            border: 2px solid #e2e8f0;
+            text-align: center;
+        }
+        .smart-id-top {
+            background: linear-gradient(135deg, var(--teal), var(--secondary));
+            color: white;
+            padding: 14px 12px 36px;
+        }
+        .smart-id-logo-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #ffffff;
+            padding: 2px;
+            object-fit: cover;
+            margin-bottom: 5px;
+        }
+        .smart-id-top h3 { margin: 0; font-size: 18px; font-weight: 700; }
+        .smart-id-top p { margin: 2px 0 0; font-size: 10.5px; opacity: 0.92; }
+        .smart-id-avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ffffff;
+            margin-top: -32px;
+            background: #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+            position: relative;
+            z-index: 2;
+        }
+        .smart-id-body { padding: 8px 16px 16px; }
+        .smart-id-name { margin: 4px 0 2px; font-size: 20px; font-weight: 700; color: var(--dark); }
+        .smart-id-role {
+            display: inline-block;
+            background: #e0f2f1;
+            color: var(--teal);
+            font-weight: 700;
+            font-size: 12.5px;
+            padding: 2px 12px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+        .smart-id-blood {
+            display: inline-block;
+            background: #fee2e2;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 3px 14px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #fecaca;
+        }
+        .smart-id-table {
+            width: 100%;
+            text-align: left;
+            font-size: 12.5px;
+            border-top: 1px dashed #cbd5e1;
+            padding-top: 8px;
+        }
+        .smart-id-table div {
+            display: flex;
+            justify-content: space-between;
+            padding: 3px 0;
+            gap: 8px;
+        }
+        .smart-id-footer {
+            background: var(--primary);
+            color: white;
+            padding: 8px 12px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
+        .certificate-box {
+            background: linear-gradient(to bottom, #ffffff, #f0fdf4);
+            border: 8px double var(--teal);
+            padding: 28px 16px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            margin-top: 15px;
+        }
+        .certificate-actions { display: flex; gap: 10px; margin-top: 12px; }
+
+        /* Modals */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.65);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            backdrop-filter: blur(3px);
+        }
+        .modal-content {
+            background: white;
+            padding: 24px 20px;
+            border-radius: 16px;
+            text-align: center;
+            width: 100%;
+            max-width: 390px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+            animation: scaleUp 0.25s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-content h3 { margin-top: 0; color: var(--primary); font-size: 20px; }
+        .modal-btn-group { display: flex; gap: 10px; margin-top: 18px; }
+        .modal-btn {
+            background: var(--primary);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+            flex: 1;
+            font-size: 15px;
+        }
+        .modal-btn-cancel { background: #64748b; }
+        @keyframes scaleUp { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .chip-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .loc-chip {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 20px;
+            padding: 4px 11px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .text-center { text-align: center; }
+        #studentFields, #volAddDonorStudentFields {
+            display: none;
+            background: #f0f9ff;
+            padding: 14px;
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            .printable-area, .printable-area * { visibility: visible; }
+            .printable-area { position: fixed; left: 0; top: 0; width: 100%; display: flex; justify-content: center; padding-top: 20px; }
+            .no-print { display: none !important; }
+            @page { margin: 0.5cm; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- কমন মেসেজ / কনফার্মেশন মডাল -->
+    <div id="customModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="modalTitle">মেসেজ</h3>
+            <p id="modalText" style="font-size: 15px; color: #475569; line-height: 1.5; margin-bottom: 10px;">অপেক্ষা করুন...</p>
+            <div class="modal-btn-group" id="modalBtnGroup">
+                <button class="modal-btn" onclick="closeModal()">ঠিক আছে</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- রিপ্লাই মডাল -->
+    <div id="replyModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="replyModalTitle" style="color:var(--secondary);">মেসেজ পাঠান</h3>
+            <textarea id="replyModalText" rows="4" placeholder="আপনার মেসেজ এখানে লিখুন..." style="margin-top:10px;"></textarea>
+            <input type="hidden" id="replyModalTargetId">
+            <div class="modal-btn-group">
+                <button class="modal-btn modal-btn-cancel" onclick="document.getElementById('replyModal').style.display='none'">বাতিল</button>
+                <button class="modal-btn" style="background:var(--secondary);" onclick="sendReplyMessage()">সেন্ড করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ডাইরেক্ট SMS মডাল (অ্যাডমিন / যেকোনো সদস্য / কার্যনির্বাহী কমিটি / উপদেষ্টা কমিটি) -->
+    <div id="directSmsSelectorModal" class="modal-overlay">
+        <div class="modal-content" style="text-align: left;">
+            <h3 style="text-align: center; color: var(--secondary);">✉️ SMS পাঠান</h3>
+            <label>কাকে মেসেজ পাঠাতে চান?</label>
+            <select id="smsRecipientCategory" onchange="populateSmsRecipients()">
+                <option value="admin">অ্যাডমিন প্যানেল (Admin)</option>
+                <option value="all_users">যেকোনো নিবন্ধিত সদস্য</option>
+                <option value="members">কার্যনির্বাহী কমিটির সদস্য</option>
+                <option value="advisors">উপদেষ্টা কমিটির সদস্য</option>
+            </select>
+
+            <div id="smsRecipientSelectBox" style="display:none;">
+                <label>সদস্য নির্বাচন করুন:</label>
+                <input type="text" id="smsRecipientSearch" placeholder="নাম, আইডি বা মোবাইল লিখে খুঁজুন..." onkeyup="filterSmsRecipientOptions()">
+                <select id="smsRecipientUserSelect"></select>
+            </div>
+
+            <label>আপনার মেসেজ:</label>
+            <textarea id="directSmsBodyText" rows="4" placeholder="বিস্তারিত মেসেজ লিখুন..."></textarea>
+
+            <div class="modal-btn-group">
+                <button class="modal-btn modal-btn-cancel" onclick="document.getElementById('directSmsSelectorModal').style.display='none'">বাতিল</button>
+                <button class="modal-btn" style="background:var(--secondary);" onclick="submitDirectSms()">সেন্ড করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- বড় ছবি দেখার লাইটবক্স -->
+    <div id="imageLightboxModal" class="modal-overlay" onclick="this.style.display='none'">
+        <div class="modal-content" style="max-width: 95%; padding: 12px; background: #0f172a;" onclick="event.stopPropagation()">
+            <img id="lightboxImg" src="" style="width: 100%; max-height: 75vh; object-fit: contain; border-radius: 8px;">
+            <button class="submit-btn" style="margin-top: 10px; background: var(--primary);" onclick="document.getElementById('imageLightboxModal').style.display='none'">✖ বন্ধ করুন</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-container">
+            <div class="header-left">
+                <img src="logo.jpg" alt="Logo" class="header-logo site-logo-img" onerror="handleLogoImgError(this)">
+                <div class="header-text">
+                    <h1>স্বেচ্ছাসেবক প্যানেল</h1>
+                    <p>মানব কল্যাণ ফোরাম - স্বেচ্ছাসেবী ও রক্তদান শাখা</p>
+                </div>
+            </div>
+            <div class="header-actions" id="headerActions" style="display:none;">
+                <button class="header-btn" onclick="syncAllVolunteerData()">🔄 রিফ্রেশ</button>
+                <button class="header-btn" onclick="logout()">🚪 লগআউট</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- স্প্ল্যাশ স্ক্রিন -->
+        <div id="splashScreen" class="screen active">
+            <div style="text-align: center; margin-top: 80px;" id="splashContentBox">
+                <img src="logo.jpg" class="site-logo-img" style="width:86px; height:86px; border-radius:50%; object-fit:cover; margin-bottom:12px;" onerror="handleLogoImgError(this)">
+                <h2 style="color: var(--teal); margin-bottom: 8px;">স্বেচ্ছাসেবক প্যানেল</h2>
+                <p style="color: var(--muted); font-size: 14px;">সার্ভারের সাথে সংযুক্ত হচ্ছে...</p>
+                <div class="spinner"></div>
+            </div>
+        </div>
+
+        <!-- অথেনটিকেশন ওয়েলকাম স্ক্রিন -->
+        <div id="authScreen" class="screen">
+            <div class="form-box" style="margin-top: 20px; text-align: center;">
+                <img src="logo.jpg" class="site-logo-img" style="border-radius: 50%; width: 100px; height: 100px; object-fit: cover; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.12);" onerror="handleLogoImgError(this)">
+                <h2 style="color: var(--teal); margin-bottom: 6px; font-weight: 700;">স্বেচ্ছাসেবক শাখায় স্বাগতম</h2>
+                <p style="font-size: 14.5px; color: var(--muted); margin-bottom: 24px;">আপনি যদি মেইন সাইটে নিবন্ধিত থাকেন তবে সেই মোবাইল নাম্বার ও পাসওয়ার্ড দিয়ে সরাসরি লগিন করুন, অথবা নতুন স্বেচ্ছাসেবক হিসেবে নিবন্ধন করুন।</p>
+                <button class="submit-btn" onclick="showScreen('loginScreen')">লগিন করুন</button>
+                <button class="submit-btn btn-outline" onclick="openRegistrationScreen()">নতুন স্বেচ্ছাসেবক নিবন্ধন</button>
+            </div>
+        </div>
+
+        <!-- লগিন স্ক্রিন -->
+        <div id="loginScreen" class="screen">
+            <button class="back-btn" onclick="showScreen('authScreen')">⬅ ফিরে যান</button>
+            <h2 class="text-center" style="color:var(--teal); margin-bottom: 18px;">স্বেচ্ছাসেবক লগিন</h2>
+            <div class="form-box">
+                <label>মোবাইল নাম্বারঃ</label>
+                <input type="tel" id="loginPhone" placeholder="01XXXXXXXXX" required>
+                <label>পাসওয়ার্ডঃ</label>
+                <input type="password" id="loginPassword" placeholder="পাসওয়ার্ড লিখুন" required>
+                <button class="submit-btn" style="margin-top: 8px;" onclick="processLogin()">প্রবেশ করুন</button>
+                <div style="text-align: center; margin-top: 16px;">
+                    <button type="button" onclick="showScreen('forgotPasswordScreen')" style="background:none; border:none; color:var(--secondary); font-family:inherit; font-size:14.5px; font-weight:700; cursor:pointer; text-decoration:underline;">পাসওয়ার্ড ভুলে গেছেন? রিসেট করুন</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- পাসওয়ার্ড ভুলে গেলে রিসেট স্ক্রিন -->
+        <div id="forgotPasswordScreen" class="screen">
+            <button class="back-btn" onclick="showScreen('loginScreen')">⬅ লগিনে ফিরে যান</button>
+            <h2 class="text-center" style="color:var(--secondary); border-bottom: 2px solid var(--secondary); padding-bottom: 10px; margin-bottom: 18px;">পাসওয়ার্ড পুনরুদ্ধার</h2>
+            <div class="form-box">
+                <p style="font-size: 14px; color: var(--muted); margin-top: 0;">নিবন্ধনের সময় ব্যবহৃত মোবাইল নাম্বার এবং আপনার <strong>প্রিয় রংয়ের নাম</strong> লিখে নতুন পাসওয়ার্ড সেট করুন।</p>
+                <label>মোবাইল নাম্বারঃ *</label>
+                <input type="tel" id="resetPhone" placeholder="01XXXXXXXXX">
+                <label>আপনার প্রিয় রংয়ের নামঃ *</label>
+                <input type="text" id="resetFavColor" placeholder="নিবন্ধনের সময় দেওয়া প্রিয় রংয়ের নাম লিখুন">
+                <label>নতুন পাসওয়ার্ডঃ *</label>
+                <input type="password" id="resetNewPassword" placeholder="নতুন পাসওয়ার্ড দিন">
+                <label>নতুন পাসওয়ার্ড নিশ্চিত করুনঃ *</label>
+                <input type="password" id="resetConfirmPassword" placeholder="পুনরায় নতুন পাসওয়ার্ড দিন">
+                <button class="submit-btn" style="background:var(--secondary); margin-top: 8px;" onclick="processForgotPassword()">পাসওয়ার্ড পরিবর্তন করুন</button>
+            </div>
+        </div>
+
+        <!-- নিবন্ধন স্ক্রিন -->
+        <div id="registrationScreen" class="screen">
+            <button class="back-btn" onclick="showScreen('authScreen')">⬅ ফিরে যান</button>
+            <h2 class="text-center" style="color:var(--teal); border-bottom: 2px solid var(--teal); padding-bottom: 10px; margin-bottom: 18px;">স্বেচ্ছাসেবক নিবন্ধন ফরম</h2>
+            <div class="form-box">
+                <div class="profile-upload-wrapper">
+                    <img src="" id="profilePreview" class="profile-img-preview">
+                    <input type="file" id="profileImageInput" accept="image/*" onchange="handleRegImageSelect(event)">
+                    <small style="color:var(--muted); display:block;">নিবন্ধনের সময় আপনার পরিষ্কার ছবি যুক্ত করুন</small>
+                </div>
+
+                <label>পূর্ণ নামঃ *</label>
+                <input type="text" id="regName" placeholder="আপনার পূর্ণ নাম লিখুন">
+
+                <label>পিতার নামঃ *</label>
+                <input type="text" id="regFName" placeholder="পিতার নাম লিখুন">
+
+                <label>জেলা নির্বাচন করুনঃ *</label>
+                <select id="regDistrict" onchange="onRegDistrictChange()">
+                    <option value="">লোড হচ্ছে...</option>
+                </select>
+
+                <label>উপজেলা / থানা নির্বাচন করুনঃ *</label>
+                <select id="regUpazila" onchange="onRegUpazilaChange()">
+                    <option value="">আগে জেলা নির্বাচন করুন</option>
+                </select>
+
+                <label>ইউনিয়ন / পৌরসভা নির্বাচন করুনঃ *</label>
+                <select id="regUnion">
+                    <option value="">আগে উপজেলা নির্বাচন করুন</option>
+                </select>
+
+                <label>গ্রাম / মহল্লাঃ *</label>
+                <input type="text" id="regVillage" placeholder="গ্রামের বা মহল্লার নাম লিখুন">
+
+                <label>ওয়ার্ড নংঃ</label>
+                <input type="text" id="regWard" placeholder="ওয়ার্ড নং লিখুন">
+
+                <label>বর্তমান ঠিকানাঃ</label>
+                <input type="text" id="regFullAddress" placeholder="বর্তমান বসবাসের ঠিকানা">
+
+                <label>পেশাঃ</label>
+                <select id="regProfession" onchange="checkProfession('regProfession', 'studentFields')">
+                    <option value="">পেশা নির্বাচন করুন...</option>
+                    <option value="শিক্ষার্থী">শিক্ষার্থী</option>
+                    <option value="শিক্ষক">শিক্ষক</option>
+                    <option value="কৃষক">কৃষক</option>
+                    <option value="ব্যবসায়ী">ব্যবসায়ী</option>
+                    <option value="সরকারি চাকরিজীবী">সরকারি চাকরিজীবী</option>
+                    <option value="বেসরকারি চাকরিজীবী">বেসরকারি চাকরিজীবী</option>
+                    <option value="প্রবাসী">প্রবাসী</option>
+                    <option value="অন্যান্য">অন্যান্য</option>
+                </select>
+                <div id="studentFields">
+                    <label>শ্রেণি / বিভাগঃ</label>
+                    <input type="text" id="regClass" placeholder="উদাঃ একাদশ শ্রেণি / অনার্স">
+                    <label>শিক্ষা প্রতিষ্ঠানের নামঃ</label>
+                    <input type="text" id="regInstitute" placeholder="প্রতিষ্ঠানের নাম লিখুন">
+                </div>
+
+                <label>রক্তের গ্রুপঃ *</label>
+                <select id="regGroup">
+                    <option value="">নির্বাচন করুন...</option>
+                    <option value="A+">A+</option><option value="A-">A-</option>
+                    <option value="B+">B+</option><option value="B-">B-</option>
+                    <option value="O+">O+</option><option value="O-">O-</option>
+                    <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                </select>
+
+                <label>সর্বশেষ রক্তদানের তারিখ (ঐচ্ছিক):</label>
+                <input type="date" id="regLastDonationDate">
+
+                <label>প্রিয় রংয়ের নাম (পাসওয়ার্ড ভুলে গেলে পুনরুদ্ধারের জন্য)ঃ *</label>
+                <input type="text" id="regFavColor" placeholder="উদাঃ লাল / নীল / সবুজ / সাদা">
+
+                <label>মোবাইল নাম্বার (লগিন আইডি)ঃ *</label>
+                <input type="tel" id="regPhone" placeholder="01XXXXXXXXX">
+
+                <label>পাসওয়ার্ডঃ *</label>
+                <input type="password" id="regPassword" placeholder="পাসওয়ার্ড লিখুন">
+
+                <button class="submit-btn" id="regSubmitBtn" style="margin-top: 8px;" onclick="submitRegistration()">নিবন্ধন সম্পন্ন করুন</button>
+            </div>
+        </div>
+
+        <!-- ১. সম্মতি ও অঙ্গীকারনামা স্ক্রিন -->
+        <div id="consentScreen" class="screen">
+            <div class="consent-card">
+                <div style="text-align:center;">
+                    <img src="logo.jpg" class="site-logo-img" style="width:68px; height:68px; border-radius:50%; object-fit:cover; border:2px solid var(--teal);" onerror="handleLogoImgError(this)">
+                    <h2 style="margin:8px 0 4px; color:var(--teal); font-size:21px;">📜 স্বেচ্ছাসেবক অঙ্গীকারনামা ও নীতিমালা</h2>
+                    <p style="margin:0; font-size:13px; color:var(--muted);">স্বেচ্ছাসেবক ড্যাশবোর্ডে প্রবেশের পূর্বে নিচের নির্দেশনা মনোযোগ দিয়ে পড়ুন</p>
+                </div>
+
+                <div class="consent-body-text" id="adminConsentTextDisplay">লোড হচ্ছে...</div>
+
+                <button class="submit-btn" id="acceptConsentBtn" style="background:linear-gradient(135deg, var(--success), #1b5e20); font-size:17px; padding:15px;" onclick="acceptVolunteerConsent()">✅ আমি সম্মতি দিচ্ছি</button>
+            </div>
+        </div>
+
+        <!-- ২. মূল স্বেচ্ছাসেবক ড্যাশবোর্ড স্ক্রিন -->
+        <div id="volunteerDashboardScreen" class="screen">
+
+            <div class="home-profile-card" onclick="showScreen('profileScreen')">
+                <img src="" id="vpImg" alt="Profile">
+                <div class="details">
+                    <h3 id="vpName">নাম</h3>
+                    <p id="vpMeta">সদস্য নং: | পদবী:</p>
+                    <p id="vpAssignedArea" style="color:var(--teal); font-weight:700; margin-top:2px;"></p>
+                </div>
+                <div class="arrow">➔ <span id="vpNotiBadge" class="badge-noti" style="display:none;">!</span></div>
+            </div>
+
+            <!-- প্রোফাইল ১০০% পূর্ণতা সতর্কবার্তা -->
+            <div id="dashProfileAlertBox" style="display:none; background:#fffbeb; border:1.5px solid #fcd34d; border-left:5px solid var(--warning); padding:12px 14px; border-radius:12px; margin-bottom:14px; cursor:pointer;" onclick="openEditProfile()">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong style="color:#b45309; font-size:14.5px;">⚠️ আপনার প্রোফাইল <span id="dashCompPct">0%</span> সম্পূর্ণ</strong>
+                    <span style="background:var(--warning); color:white; padding:3px 9px; border-radius:8px; font-size:12px; font-weight:700;">এখনই ১০০% করুন ➔</span>
+                </div>
+                <p style="margin:4px 0 0; font-size:12.5px; color:#78350f;">দক্ষতা ও অভিজ্ঞতা, NID/জন্ম নিবন্ধন এবং জরুরি অভিভাবকের তথ্য যুক্ত করুন।</p>
+            </div>
+
+            <!-- অ্যাডমিন কর্তৃক নোটিশ অ্যাক্সেস দেওয়া থাকলে এই সেকশন দেখাবে -->
+            <div id="volunteerNoticeModule" style="display:none;">
+                <div class="form-box" style="border-left: 5px solid var(--primary); background: #fff5f5;">
+                    <h3 style="margin:0 0 8px; color:var(--primary); font-size:17px;">📢 সাংগঠনিক নোটিশ প্রকাশ (মেইন সাইট)</h3>
+                    <p style="font-size:12.5px; color:var(--muted); margin-top:0;">অ্যাডমিন আপনাকে নোটিশ প্রকাশের অনুমতি দিয়েছেন। এখান থেকে প্রকাশ করলে তা সরাসরি মেইন সাইটে দেখাবে।</p>
+                    <textarea id="volNoticeInput" rows="3" placeholder="মেইন সাইটের জন্য নতুন নোটিশ লিখুন..."></textarea>
+                    <button class="submit-btn" style="background:var(--primary);" onclick="publishVolunteerNotice()">মেইন সাইটে নোটিশ প্রকাশ করুন</button>
+                </div>
+            </div>
+
+            <!-- প্রধান ভলান্টিয়ার টুলস গ্রিড -->
+            <div class="section-heading">স্বেচ্ছাসেবক কার্যক্রম মেনু</div>
+            <div class="vol-grid" id="volunteerMenuGrid">
+                <div class="vol-tile tile-red" onclick="showScreen('areaRequestsScreen')">
+                    <span class="tile-badge" id="badgeAreaBlood" style="display:none;">0</span>
+                    <span style="font-size:24px; margin-bottom:5px;">🩸</span>
+                    <span>রক্তের রিকুয়েস্ট</span>
+                </div>
+                <div class="vol-tile tile-orange" onclick="showScreen('areaHelpScreen')">
+                    <span class="tile-badge" id="badgeAreaHelp" style="display:none;">0</span>
+                    <span style="font-size:24px; margin-bottom:5px;">🆘</span>
+                    <span>সাহায্যের আবেদন</span>
+                </div>
+                <div class="vol-tile tile-teal" onclick="openVolAddDonorScreen()">
+                    <span class="tile-badge" id="badgeMyPendingDonors" style="display:none; background:var(--warning);">0</span>
+                    <span style="font-size:24px; margin-bottom:5px;">➕</span>
+                    <span>নতুন ডোনার যুক্ত</span>
+                </div>
+                <div class="vol-tile tile-purple" onclick="openVolLocationScreen()">
+                    <span class="tile-badge" id="badgeMyPendingLocs" style="display:none; background:var(--warning);">0</span>
+                    <span style="font-size:24px; margin-bottom:5px;">🗺️</span>
+                    <span>উপজেলা/ইউনিয়ন যুক্ত</span>
+                </div>
+                <div class="vol-tile tile-blue" onclick="openDirectSmsModal()">
+                    <span style="font-size:24px; margin-bottom:5px;">✉️</span>
+                    <span>SMS পাঠান</span>
+                </div>
+                <div class="vol-tile tile-indigo" onclick="showScreen('inboxScreen')">
+                    <span class="tile-badge" id="badgeVolInbox" style="display:none;">!</span>
+                    <span style="font-size:24px; margin-bottom:5px;">📥</span>
+                    <span>আমার ইনবক্স</span>
+                </div>
+                <div class="vol-tile tile-green" onclick="showScreen('upazilaCommitteeScreen')">
+                    <span style="font-size:24px; margin-bottom:5px;">🏛️</span>
+                    <span>কার্যনির্বাহী কমিটি</span>
+                </div>
+                <div class="vol-tile tile-pink" onclick="showScreen('advisoryUpazilaScreen')">
+                    <span style="font-size:24px; margin-bottom:5px;">🎓</span>
+                    <span>উপদেষ্টা কমিটি</span>
+                </div>
+            </div>
+
+            <!-- অ্যাডমিন কর্তৃক ভলান্টিয়ারদের জন্য যুক্ত ডায়নামিক ক্যাটাগরি সমূহ -->
+            <div id="volDynamicCategoriesWrapper" style="display:none;">
+                <div class="section-heading">অ্যাডমিন নির্ধারিত বিশেষ শাখা ও ক্যাটাগরি</div>
+                <div class="vol-grid" id="volDynamicCategoriesGrid"></div>
+            </div>
+
+            <!-- অ্যাডমিন কর্তৃক ভলান্টিয়ার ড্যাশবোর্ডে যুক্ত ডায়নামিক ফাংশন সমূহ -->
+            <div id="volDashboardDynamicFunctions"></div>
+
+        </div>
+
+        <!-- ৩. দায়িত্বপ্রাপ্ত এলাকার রক্তের রিকুয়েস্ট স্ক্রিন -->
+        <div id="areaRequestsScreen" class="screen">
+            <button class="back-btn" onclick="showScreen('volunteerDashboardScreen')">⬅ ড্যাশবোর্ডে ফিরে যান</button>
+            <h2 class="text-center" style="color:var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-bottom: 14px;">🩸 জরুরি রক্তের রিকুয়েস্ট</h2>
+
+            <div class="form-box" style="padding:12px;">
+                <label style="margin-bottom:4px;">ফিল্টার নির্বাচন করুন:</label>
+                <select id="bloodReqAreaFilterMode" onchange="renderAreaBloodRequests()" style="margin:0;">
+                    <option value="assigned">শুধুমাত্র আমার দায়িত্বপ্রাপ্ত এলাকা (উপজেলা/ইউনিয়ন)</option>
+                    <option value="all">সকল এলাকার রক্তের রিকুয়েস্ট দেখান</option>
+                </select>
+            </div>
+            <div id="volBloodRequestsContainer">লোড হচ্ছে...</div>
+        </div>
+
+        <!-- ৪. দায়িত্বপ্রাপ্ত এলাকার সাহায্যের আবেদন স্ক্রিন -->
+        <div id="areaHelpScreen" class="screen">
+            <button class="back-btn" onclick="showScreen('volunteerDashboardScreen')">⬅ ড্যাশবোর্ডে ফিরে যান</button>
+            <h2 class="text-center" style="color:var(--warning); border-bottom: 2px solid var(--warning); padding-bottom: 10px; margin-bottom: 14px;">🆘 সাহায্যের আবেদন সমূহ</h2>
+
+            <div class="form-box" style="padding:12px;">
+                <label style="margin-bottom:4px;">ফিল্টার নির্বাচন করুন:</label>
+                <select id="helpAreaFilterMode" onchange="renderAreaHelpApplications()" style="margin:0;">
+                    <option value="assigned">শুধুমাত্র আমার দায়িত্বপ্রাপ্ত এলাকা (উপজেলা/ইউনিয়ন)</option>
+                    <option value="all">সকল এলাকার সাহায্যের আবেদন দেখান</option>
+                </select>
+            </div>
+            <div id="volHelpApplicationsContainer">লোড হচ্ছে...</div>
+        </div>
+
+        <!-- ৫. মেইন সাইটে নতুন ডোনার / সদস্য যুক্ত করার স্ক্রিন (অ্যাডমিন অনুমোদনের পর মেইন সাইটে যাবে) -->
+        <div id="volAddDonorScreen" class="screen">
+            <button class="back-btn" onclick="showScreen('volunteerDashboardScreen')">⬅ ড্যাশবোর্ডে ফিরে যান</button>
+            <h2 class="text-center" style="color:var(--teal); border-bottom: 2px solid var(--teal); padding-bottom: 10px; margin-bottom: 16px;">➕ নতুন রক্তদাতা ও সদস্য নিবন্ধন</h2>
+            <div class="form-box">
+                <div style="background:#fffbeb; border:1px solid #fde68a; color:#92400e; padding:10px 12px; border-radius:10px; font-size:13px; margin-bottom:14px;">
+                    ℹ️ <strong>বিঃদ্রঃ</strong> এখানে তথ্য জমা দেওয়ার পর অ্যাডমিন অনুমোদন দিলে রক্তদাতা মেইন সাইটে যুক্ত হবেন এবং নিজের মোবাইল নাম্বার ও পাসওয়ার্ড দিয়ে লগিন করতে পারবেন।
+                </div>
+
+                <div class="profile-upload-wrapper">
+                    <img src="" id="volAddDonorPreview" class="profile-img-preview">
+                    <input type="file" id="volAddDonorPhotoInput" accept="image/*" onchange="handleVolAddDonorPhoto(event)">
+                    <small style="color:var(--muted); display:block;">রক্তদাতার পরিষ্কার ছবি (ঐচ্ছিক)</small>
+                </div>
+
+                <label>পূর্ণ নামঃ *</label>
+                <input type="text" id="vdName" placeholder="রক্তদাতার পূর্ণ নাম লিখুন">
+
+                <label>পিতার নামঃ *</label>
+                <input type="text" id="vdFName" placeholder="পিতার নাম লিখুন">
+
+                <label>জেলা নির্বাচন করুনঃ *</label>
+                <select id="vdDistrict" onchange="onVdDistrictChange()">
+                    <option value="">লোড হচ্ছে...</option>
+                </select>
+
+                <label>উপজেলা / থানা নির্বাচন করুনঃ *</label>
+                <select id="vdUpazila" onchange="onVdUpazilaChange()">
+                    <option value="">আগে জেলা নির্বাচন করুন</option>
+                </select>
+
+                <label>ইউনিয়ন / পৌরসভা নির্বাচন করুনঃ *</label>
+                <select id="vdUnion">
+                    <option value="">আগে উপজেলা নির্বাচন করুন</option>
+                </select>
+
+                <label>গ্রাম / মহল্লাঃ *</label>
+                <input type="text" id="vdVillage" placeholder="গ্রামের বা মহল্লার নাম লিখুন">
+
+                <label>ওয়ার্ড নংঃ</label>
+                <input type="text" id="vdWard" placeholder="ওয়ার্ড নং লিখুন">
+
+                <label>বর্তমান ঠিকানাঃ</label>
+                <input type="text" id="vdFullAddress" placeholder="বর্তমান বসবাসের ঠিকানা">
+
+                <label>পেশাঃ</label>
+                <select id="vdProfession" onchange="checkProfession('vdProfession', 'volAddDonorStudentFields')">
+                    <option value="">পেশা নির্বাচন করুন...</option>
+                    <option value="শিক্ষার্থী">শিক্ষার্থী</option>
+                    <option value="শিক্ষক">শিক্ষক</option>
+                    <option value="কৃষক">কৃষক</option>
+                    <option value="ব্যবসায়ী">ব্যবসায়ী</option>
+                    <option value="সরকারি চাকরিজীবী">সরকারি চাকরিজীবী</option>
+                    <option value="বেসরকারি চাকরিজীবী">বেসরকারি চাকরিজীবী</option>
+                    <option value="প্রবাসী">প্রবাসী</option>
+                    <option value="অন্যান্য">অন্যান্য</option>
+                </select>
+                <div id="volAddDonorStudentFields">
+                    <label>শ্রেণি / বিভাগঃ</label>
+                    <input type="text" id="vdClass" placeholder="উদাঃ একাদশ শ্রেণি / অনার্স">
+                    <label>শিক্ষা প্রতিষ্ঠানের নামঃ</label>
+                    <input type="text" id="vdInstitute" placeholder="প্রতিষ্ঠানের নাম লিখুন">
+                </div>
+
+                <label>রক্তের গ্রুপঃ *</label>
+                <select id="vdGroup">
+                    <option value="">নির্বাচন করুন...</option>
+                    <option value="A+">A+</option><option value="A-">A-</option>
+                    <option value="B+">B+</option><option value="B-">B-</option>
+                    <option value="O+">O+</option><option value="O-">O-</option>
+                    <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                </select>
+
+                <label>সর্বশেষ রক্তদানের তারিখ (ঐচ্ছিক):</label>
+                <input type="date" id="vdLastDonationDate">
+
+                <label>প্রিয় রংয়ের নাম (পাসওয়ার্ড পুনরুদ্ধারের জন্য)ঃ *</label>
+                <input type="text" id="vdFavColor" placeholder="উদাঃ লাল / নীল / সবুজ">
+
+                <label>মোবাইল নাম্বার (লগিন আইডি)ঃ *</label>
+                <input type="tel" id="vdPhone" placeholder="01XXXXXXXXX">
+
+                <label>পাসওয়ার্ডঃ *</label>
+                <input type="text" id="vdPassword" value="1234" placeholder="পাসওয়ার্ড লিখুন">
+
+                <button class="submit-btn" id="vdSubmitBtn" style="margin-top:8px;" onclick="submitVolunteerNewDonor()">অ্যাডমিন অনুমোদনের জন্য জমা দিন</button>
+            </div>
+
+            <!-- এই স্বেচ্ছাসেবকের জমা দেওয়া রক্তদাতাদের স্ট্যাটাস তালিকা -->
+            <div class="form-box">
+                <h4 style="margin:0 0 10px; color:var(--secondary); border-bottom:1px dashed #cbd5e1; padding-bottom:6px;">📋 আমার জমা দেওয়া রক্তদাতাদের তালিকা</h4>
+                <div id="volMySubmittedDonorsList">লোড হচ্ছে...</div>
+            </div>
+        </div>
+
+        <!-- ৬. উপজেলা / ইউনিয়ন যুক্ত করার স্ক্রিন (অ্যাডমিন অনুমোদনের পর মেইন সাইটে যাবে) -->
+        <div id="volLocationScreen" class="screen">
+            <button class="back-btn" onclick="showScreen('volunteerDashboardScreen')">⬅ ড্যাশবোর্ডে ফিরে যান</button>
+            <h2 class="text-center" style="color:var(--purple); border-bottom: 2px solid var(--purple); padding-bottom: 10px; margin-bottom: 16px;">🗺️ উপজেলা ও ইউনিয়ন যুক্ত করুন</h2>
+
+            <div style="background:#fffbeb; border:1px solid #fde68a; color:#92400e; padding:10px 13px; border-radius:10px; font-size:13px; margin-bottom:14px;">
+                ℹ️ <strong>বিঃদ্রঃ</strong> এখান থেকে নতুন উপজেলা বা ইউনিয়ন যুক্ত করলে তা অ্যাডমিন প্যানেলে অনুমোদনের জন্য যাবে। অ্যাডমিন অনুমোদন দিলে মেইন সাইটে যুক্ত হবে।
+            </div>
+
+            <div class="form-box">
+                <h4 style="margin-top:0; color:var(--secondary);">ক) নতুন উপজেলা / থানা যুক্ত করুন</h4>
+                <label>জেলা নির্বাচন করুনঃ *</label>
+                <select id="volLocUpzDistSelect" onchange="renderVolUpazilaChips()"></select>
+                <label>নতুন উপজেলা বা থানার নামঃ *</label>
+                <input type="text" id="volNewUpazilaInput" placeholder="উপজেলা বা থানার নাম লিখুন">
+                <button class="submit-btn" style="background:var(--secondary);" onclick="volAddUpazila()">+ অনুমোদনের জন্য উপজেলা পাঠান</button>
+                <div id="volUpazilaChipsList" class="chip-container"></div>
+            </div>
+
+            <div class="form-box">
+                <h4 style="margin-top:0; color:var(--teal);">খ) নতুন ইউনিয়ন / পৌরসভা যুক্ত করুন</h4>
+                <label>জেলা নির্বাচন করুনঃ *</label>
+                <select id="volLocUnionDistSelect" onchange="onVolLocUnionDistChange()"></select>
+                <label>উপজেলা / থানা নির্বাচন করুনঃ *</label>
+                <select id="volLocUnionUpzSelect" onchange="renderVolUnionChips()"></select>
+                <label>নতুন ইউনিয়ন বা পৌরসভার নামঃ *</label>
+                <input type="text" id="volNewUnionInput" placeholder="ইউনিয়ন বা পৌরসভার নাম লিখুন">
+                <button class="submit-btn" style="background:var(--teal);" onclick="volAddUnion()">+ অনুমোদনের জন্য ইউনিয়ন পাঠান</button>
+                <div id="volUnionChipsList" class="chip-container"></div>
+            </div>
+
+            <!-- এই স্বেচ্ছাসেবকের জমা দেওয়া লোকেশন রিকুয়েস্টের স্ট্যাটাস -->
+            <div class="form-box">
+                <h4 style="margin:0 0 10px; color:var(--purple); border-bottom:1px dashed #cbd5e1; padding-bottom:6px;">📋 আমার প্রস্তাবিত উপজেলা ও ইউনিয়ন স্ট্যাটাস</h4>
+                <div id="volMySubmittedLocationsList">লোড হচ্ছে...</div>
+            </div>
+        </div>
+
+        <!-- ৭. অ্যাডমিন নির্ধারিত ডায়নামিক ভলান্টিয়ার ক্যাটাগরি স্ক্রিন -->
+        <div id="volDynamicCategoryScreen" class="screen">
+            <button class="back-btn" onclick="showScreen('volunteerDashboardScreen')">⬅ ড্যাশবোর্ডে ফিরে যান</button>
+            <h2 class="text-center" id="volDynCatTitle" style="color:var(--teal); border-bottom: 2px solid var(--teal); padding-bottom: 10px; margin-bottom: 14px;">ক্যাটাগরি</h2>
+            <p id="volDynCatDesc" style="font-size:14px; color:var(--muted); text-align:center; margin-top:-6px; margin-bottom:14px; display:none;"></p>
+            <div id="volDynCatFunctionsArea"></div>
+            <div id="volDynCatPostsArea"></div>
+        </div>
+
+        <!-- ৮. প্রোফাইল স্ক্রিন (১০০% পূর্ণতা বার + স্মার্ট আইডি কার্ড + প্রশংসাপত্র) -->
+        <div id="profileScreen" class="screen">
+            <button class="back-btn" onclick="showScreen('volunteerDashboardScreen')">⬅ ড্যাশবোর্ডে ফিরে যান</button>
+            <h2 class="text-center" style="color:var(--teal);">আমার স্বেচ্ছাসেবক প্রোফাইল</h2>
+
+            <div class="profile-card" id="userProfileCard"></div>
+
+            <!-- স্মার্ট আইডি কার্ড তৈরির সেকশন -->
+            <div class="form-box" style="border-left: 5px solid var(--secondary); margin-top: 16px;">
+                <h3 style="margin: 0 0 8px 0; color: var(--secondary);">🪪 স্বেচ্ছাসেবক স্মার্ট আইডি কার্ড</h3>
+                <p style="font-size: 13.5px; color: var(--muted); margin: 0 0 12px 0;">আপনার ডিজিটাল স্মার্ট আইডি কার্ড তৈরি করে ছবি (PNG) অথবা প্রিন্ট/PDF আকারে ডাউনলোড করুন।</p>
+                <div style="display: flex; gap: 10px;">
+                    <button class="submit-btn" style="background: var(--secondary); flex: 1;" onclick="generateSmartIdCard()">স্মার্ট কার্ড দেখুন</button>
+                    <button class="submit-btn" style="background: #64748b; flex: 1;" onclick="hideSmartIdCard()">হাইড করুন</button>
+                </div>
+                <div id="smartIdCardContainer"></div>
+            </div>
+
+            <!-- রক্তদান প্রশংসাপত্র সেকশন -->
+            <div class="form-box" style="border-left: 5px solid var(--primary); margin-top: 16px;">
+                <h3 style="margin: 0 0 8px 0; color: var(--primary);">📜 রক্তদান প্রশংসাপত্র (Certificate)</h3>
+                <label>রক্তদানের তারিখ দিন:</label>
+                <input type="date" id="certDonationDate">
+                <div style="display: flex; gap: 10px;">
+                    <button class="submit-btn" style="background: var(--primary); flex: 1;" onclick="generateCertificate()">তৈরি করুন</button>
+                    <button class="submit-btn" style="background: #64748b; flex: 1;" onclick="hideCertificate()">হাইড করুন</button>
+                </div>
+                <div id="certificateContainer"></div>
+            </div>
+
+            <div style="display:flex; gap:10px; margin-top:16px;">
+                <button class="submit-btn" style="background:var(--secondary); flex:1;" onclick="openEditProfile()">✏️ প্রোফাইল ১০০% করুন ও এডিট</button>
+                <button class="submit-btn" style="background:var(--primary); flex:1;" onclick="logout()">🚪 লগআউট</button>
+            </div>
+        </div>
+
+        <!-- ৯. প্রোফাইল এডিট স্ক্রিন -->
+        <div id="editProfileScreen" class="screen">
+            <button class="back-btn" onclick="showScreen('profileScreen')">⬅ প্রোফাইলে ফিরে যান</button>
+            <h2 class="text-center" style="color:var(--secondary); border-bottom: 2px solid var(--secondary); padding-bottom: 10px; margin-bottom: 16px;">প্রোফাইল এডিট ও ১০০% সম্পন্ন করুন</h2>
+            <div class="form-box">
+                <div class="profile-upload-wrapper">
+                    <img src="" id="editProfilePreview" class="profile-img-preview">
+                    <input type="file" id="editProfileFileInput" accept="image/*" onchange="handleEditImageSelect(event)">
+                </div>
+                <label>নামঃ *</label><input type="text" id="editName">
+                <label>বর্তমান পদবী (অ্যাডমিন নির্ধারিত)ঃ</label><input type="text" id="editDesignation" readonly>
+                <label>পিতার নামঃ *</label><input type="text" id="editFName">
+
+                <label>জেলা নির্বাচন করুনঃ *</label>
+                <select id="editDistrict" onchange="onEditDistrictChange()"></select>
+
+                <label>উপজেলা / থানা নির্বাচন করুনঃ *</label>
+                <select id="editUpazila" onchange="onEditUpazilaChange()"></select>
+
+                <label>ইউনিয়ন / পৌরসভা নির্বাচন করুনঃ *</label>
+                <select id="editUnion"></select>
+
+                <label>গ্রাম / এলাকাঃ *</label><input type="text" id="editVillage">
+                <label>রক্তের গ্রুপঃ *</label>
+                <select id="editGroup">
+                    <option value="A+">A+</option><option value="A-">A-</option>
+                    <option value="B+">B+</option><option value="B-">B-</option>
+                    <option value="O+">O+</option><option value="O-">O-</option>
+                    <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                </select>
+                <label>সর্বশেষ রক্তদানের তারিখ:</label><input type="date" id="editLastDonationDate">
+
+                <hr style="border: 1px dashed #cbd5e1; margin: 16px 0;">
+                <h4 style="margin:0 0 10px; color:var(--teal);">⭐ স্বেচ্ছাসেবক প্রোফাইল ১০০% করার তথ্যসমূহ</h4>
+
+                <label>দক্ষতা ও অভিজ্ঞতাঃ *</label>
+                <textarea id="editSkillsExperience" rows="3" placeholder="যেমন: প্রাথমিক চিকিৎসা, রক্তদান সমন্বয়, কম্পিউটার, দুর্যোগ ব্যবস্থাপনা বা পূর্বের স্বেচ্ছাসেবী কাজের অভিজ্ঞতা..."></textarea>
+
+                <label>পরিচয়পত্রের ধরন ও জন্মনিবন্ধন/ভোটার আইডি নংঃ *</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="editIdType" value="ভোটার আইডি" checked> ভোটার আইডি (NID)</label>
+                    <label><input type="radio" name="editIdType" value="জন্ম নিবন্ধন"> জন্ম নিবন্ধন</label>
+                </div>
+                <input type="text" id="editGovtIdNumber" placeholder="ভোটার আইডি অথবা জন্ম নিবন্ধন নাম্বারটি লিখুন">
+
+                <label>জরুরি যোগাযোগঃ অভিভাবক বা নিকট আত্মীয় (নাম, সম্পর্ক ও মোবাইল নাম্বার)ঃ *</label>
+                <input type="text" id="editEmergencyContact" placeholder="উদাঃ মোঃ করিম উদ্দিন (পিতা) - 017XXXXXXXX">
+
+                <hr style="border: 1px dashed #cbd5e1; margin: 16px 0;">
+
+                <label>প্রিয় রংয়ের নাম (পাসওয়ার্ড পুনরুদ্ধারের জন্য)ঃ *</label>
+                <input type="text" id="editFavColor" placeholder="উদাঃ লাল / নীল / সবুজ">
+                <label>মোবাইল নাম্বারঃ *</label>
+                <input type="tel" id="editPhone">
+
+                <button class="submit-btn" id="saveEditProfileBtn" style="background:var(--secondary); margin-top: 8px;" onclick="saveEditedProfile()">প্রোফাইল তথ্য সেভ করুন</button>
+            </div>
+
+            <!-- পাসওয়ার্ড পরিবর্তন বক্স -->
+            <div class="form-box" style="border-left: 5px solid var(--warning); margin-top: 16px;">
+                <h3 style="margin: 0 0 6px 0; color: var(--warning); font-size: 18px;">🔒 পাসওয়ার্ড পরিবর্তন করুন</h3>
+                <label>বর্তমান পাসওয়ার্ডঃ</label>
+                <input type="password" id="oldPasswordInput" placeholder="বর্তমান পাসওয়ার্ড লিখুন">
+                <label>নতুন পাসওয়ার্ডঃ</label>
+                <input type="password" id="newPasswordInput" placeholder="নতুন পাসওয়ার্ড লিখুন">
+                <label>নতুন পাসওয়ার্ড নিশ্চিত করুনঃ</label>
+                <input type="password" id="confirmNewPasswordInput" placeholder="পুনরায় নতুন পাসওয়ার্ড লিখুন">
+                <button class="submit-btn" style="background: var(--warning);" onclick="changeUserPassword()">পাসওয়ার্ড আপডেট করুন</button>
+            </div>
+        </div>
+
+        <!-- ১০. ইনবক্স স্ক্রিন -->
+        <div id="inboxScreen" class="screen">
+            <button class="back-btn" onclick="showScreen('volunteerDashboardScreen')">⬅ ড্যাশবোর্ডে ফিরে যান</button>
+            <h2 class="text-center" style="color:var(--secondary); border-bottom: 2px solid var(--secondary); padding-bottom: 10px; margin-bottom: 15px;">আমার ইনবক্স</h2>
+            <div style="margin-bottom: 15px;">
+                <button class="submit-btn" style="background: var(--teal);" onclick="openDirectSmsModal()">➕ নতুন SMS পাঠান</button>
+            </div>
+            <div id="inboxMessagesContainer">লোড হচ্ছে...</div>
+        </div>
+
+        <!-- ১১. কার্যনির্বাহী ও উপদেষ্টা কমিটি দেখার স্ক্রিনসমূহ -->
+        <div id="upazilaCommitteeScreen" class="screen">
+            <button class="back-btn" onclick="showScreen('volunteerDashboardScreen')">⬅ ড্যাশবোর্ডে ফিরে যান</button>
+            <h2 class="text-center" style="color:var(--teal); border-bottom: 2px solid var(--teal); padding-bottom: 10px; margin-bottom: 16px;">কার্যনির্বাহী কমিটি</h2>
+            <div class="form-box text-center" style="margin-bottom: 15px;">
+                <button class="submit-btn" style="background: var(--secondary);" onclick="openDynamicSubCommitteeList('members')">🗺️ উপজেলা ও ইউনিয়ন কমিটি সমূহ দেখুন</button>
+            </div>
+            <div id="upazilaCommitteeContent">লোড হচ্ছে...</div>
+        </div>
+
+        <div id="unionCommitteeScreen" class="screen">
+            <button class="back-btn" onclick="showScreen('upazilaCommitteeScreen')">⬅ ফিরে যান</button>
+            <h2 class="text-center" style="color:var(--secondary); border-bottom: 2px solid var(--secondary); padding-bottom: 10px; margin-bottom: 16px;">উপজেলা ও ইউনিয়ন কার্যনির্বাহী কমিটি</h2>
+            <div class="form-box" style="padding: 12px;">
+                <input type="text" id="filterExecCommitteeInput" placeholder="🔍 উপজেলা বা ইউনিয়নের নাম লিখে খুঁজুন..." onkeyup="filterDynamicCommitteeList('members')" style="margin:0;">
+            </div>
+            <ul class="union-list" id="unionListContainer"></ul>
+        </div>
+
+        <div id="unionDetailScreen" class="screen">
+            <button class="back-btn" onclick="showScreen('unionCommitteeScreen')">⬅ ফিরে যান</button>
+            <h2 class="text-center" id="unionDetailTitle" style="color:var(--teal); border-bottom: 2px solid var(--teal); padding-bottom: 10px; margin-bottom: 16px;">কার্যনির্বাহী কমিটি</h2>
+            <div id="unionDetailContent">লোড হচ্ছে...</div>
+        </div>
+
+        <div id="advisoryUpazilaScreen" class="screen">
+            <button class="back-btn" onclick="showScreen('volunteerDashboardScreen')">⬅ ড্যাশবোর্ডে ফিরে যান</button>
+            <h2 class="text-center" style="color:var(--warning); border-bottom: 2px solid var(--warning); padding-bottom: 10px; margin-bottom: 16px;">উপদেষ্টা কমিটি</h2>
+            <div class="form-box text-center" style="margin-bottom: 15px;">
+                <button class="submit-btn" style="background: var(--warning);" onclick="openDynamicSubCommitteeList('advisors')">🗺️ উপজেলা ও ইউনিয়ন উপদেষ্টা কমিটি সমূহ</button>
+            </div>
+            <div id="advisoryUpazilaContent">লোড হচ্ছে...</div>
+        </div>
+
+        <div id="advisoryUnionListScreen" class="screen">
+            <button class="back-btn" onclick="showScreen('advisoryUpazilaScreen')">⬅ ফিরে যান</button>
+            <h2 class="text-center" style="color:var(--warning); border-bottom: 2px solid var(--warning); padding-bottom: 10px; margin-bottom: 16px;">উপজেলা ও ইউনিয়ন উপদেষ্টা কমিটি</h2>
+            <div class="form-box" style="padding: 12px;">
+                <input type="text" id="filterAdvCommitteeInput" placeholder="🔍 উপজেলা বা ইউনিয়নের নাম লিখে খুঁজুন..." onkeyup="filterDynamicCommitteeList('advisors')" style="margin:0;">
+            </div>
+            <ul class="union-list" id="advisoryUnionListContainer"></ul>
+        </div>
+
+        <div id="advisoryUnionDetailScreen" class="screen">
+            <button class="back-btn" onclick="showScreen('advisoryUnionListScreen')">⬅ ফিরে যান</button>
+            <h2 class="text-center" id="advisoryUnionDetailTitle" style="color:var(--warning); border-bottom: 2px solid var(--warning); padding-bottom: 10px; margin-bottom: 16px;">উপদেষ্টা কমিটি</h2>
+            <div id="advisoryUnionDetailContent">লোড হচ্ছে...</div>
+        </div>
+
+        <div id="publicProfileScreen" class="screen">
+            <button class="back-btn" onclick="goBackFromPublicProfile()">⬅ ফিরে যান</button>
+            <div id="publicProfileContent"></div>
+        </div>
+
+    </div>
+
+    <script>
+        // ==================== GitHub Pages নো-ক্যাশ ও অটো-আপডেট ইঞ্জিন ====================
+        (function initGitHubNoCacheAutoUpdater() {
+            const VERSION_STORAGE_KEY = "mkf_volunteer_page_fingerprint";
+            async function checkLatestPageVersion() {
+                try {
+                    const cleanUrl = window.location.origin + window.location.pathname;
+                    const res = await fetch(`${cleanUrl}?_nocache=${Date.now()}`, {
+                        cache: "no-store",
+                        headers: {
+                            "Cache-Control": "no-cache, no-store, must-revalidate",
+                            "Pragma": "no-cache"
+                        }
+                    });
+                    if (!res.ok) return;
+                    const htmlText = await res.text();
+                    let hash = 0;
+                    for (let i = 0; i < htmlText.length; i += 37) {
+                        hash = ((hash << 5) - hash) + htmlText.charCodeAt(i);
+                        hash |= 0;
+                    }
+                    const newFingerprint = String(htmlText.length) + "_" + String(hash);
+                    const savedFingerprint = localStorage.getItem(VERSION_STORAGE_KEY);
+
+                    if (!savedFingerprint) {
+                        localStorage.setItem(VERSION_STORAGE_KEY, newFingerprint);
+                    } else if (savedFingerprint !== newFingerprint) {
+                        localStorage.setItem(VERSION_STORAGE_KEY, newFingerprint);
+                        if ("caches" in window) {
+                            const keys = await caches.keys();
+                            await Promise.all(keys.map(k => caches.delete(k)));
+                        }
+                        window.location.reload();
+                    }
+                } catch (e) {}
+            }
+
+            window.addEventListener("load", () => setTimeout(checkLatestPageVersion, 1500));
+            document.addEventListener("visibilitychange", () => {
+                if (document.visibilityState === "visible") checkLatestPageVersion();
+            });
+        })();
+
+        // ==================== কনফিগারেশন ====================
+        const DB_URL = "https://manob-kallan-forum-default-rtdb.firebaseio.com";
+        const IMGBB_API_KEY = "cbb2b15eb5a643e5caa8a06e1b0ea06a";
+        const ALERT_CHANNEL_URL = "https://ntfy.sh/manobkallan";
+        const DEFAULT_PIN = "1234";
+
+        const DEFAULT_CONSENT_TEXT = `বিসমিল্লাহির রাহমানির রাহিম।
+
+আমি "মানব কল্যাণ ফোরাম"-এর একজন নিবেদিতপ্রাণ স্বেচ্ছাসেবক হিসেবে অঙ্গীকার করছি যে:
+১. আমি সম্পূর্ণ নিঃস্বার্থভাবে, অরাজনৈতিক মনোভাব নিয়ে মানবতার কল্যাণে ও জরুরি রক্তদান কার্যক্রমে অংশগ্রহণ করব।
+২. সংগঠনের কোনো সদস্য, রক্তদাতা বা সাহায্যপ্রার্থীর ব্যক্তিগত তথ্য ও মোবাইল নাম্বারের গোপনীয়তা রক্ষা করব।
+৩. জরুরি রক্তের প্রয়োজনে এবং সাহায্যের আবেদন যাচাইয়ে সর্বোচ্চ সততা ও দ্রুততার সাথে দায়িত্ব পালন করব।
+৪. সংগঠনের শৃঙ্খলা ও কেন্দ্রীয় সিদ্ধান্তের প্রতি সর্বদা শ্রদ্ধাশীল থাকব।`;
+
+        const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150">
+                <rect width="150" height="150" rx="75" fill="#00796b"/>
+                <circle cx="75" cy="56" r="26" fill="#ffffff"/>
+                <path d="M32 132c0-24 19-40 43-40s43 16 43 40" fill="#ffffff"/>
+            </svg>`
+        );
+        const DEFAULT_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+                <rect width="120" height="120" rx="60" fill="#ffffff"/>
+                <circle cx="60" cy="60" r="54" fill="none" stroke="#00796b" stroke-width="5"/>
+                <text x="60" y="68" font-family="sans-serif" font-size="28" font-weight="bold" fill="#00796b" text-anchor="middle">MKF</text>
+            </svg>`
+        );
+
+        let globalSiteLogo = localStorage.getItem("mkfSiteLogo") || "logo.jpg";
+        let globalVolunteerConsentText = DEFAULT_CONSENT_TEXT;
+
+        let globalUserData = null;
+        let allUsersData = {};
+        let globalLocations = {};
+        let globalCommittees = {};
+        let globalRequests = [];
+        let globalHelpApplications = {};
+        let allInboxMessages = [];
+
+        let pendingVolunteerDonors = {};
+        let pendingVolunteerLocations = {};
+
+        let volDynamicCategories = {};
+        let volDynamicFunctions = {};
+        let volCategoryPosts = {};
+        let activeVolDynCatId = null;
+
+        let regSelectedFile = null;
+        let editSelectedFile = null;
+        let volNewDonorFile = null;
+        let syncInterval = null;
+        let currentPublicScreenSource = 'volunteerDashboardScreen';
+
+        function handleLogoImgError(imgEl) {
+            imgEl.onerror = null;
+            imgEl.src = DEFAULT_LOGO_SVG;
+        }
+
+        function applyGlobalSiteLogo(newLogoUrl) {
+            if (newLogoUrl && String(newLogoUrl).trim()) {
+                globalSiteLogo = String(newLogoUrl).trim();
+                localStorage.setItem("mkfSiteLogo", globalSiteLogo);
+            }
+            document.querySelectorAll(".site-logo-img").forEach(img => {
+                if (img.src !== globalSiteLogo) {
+                    img.onerror = function() { handleLogoImgError(this); };
+                    img.src = globalSiteLogo;
+                }
+            });
+        }
+
+        // ==================== নাম স্বাভাবিককরণ ====================
+        function cleanLocationText(str) {
+            if (!str) return "";
+            return String(str)
+                .normalize("NFC")
+                .replace(/[\u200B-\u200D\uFEFF]/g, "")
+                .replace(/[0-9]/g, d => "০১২৩৪৫৬৭৮৯"[d])
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function normalizeLocationKey(str) {
+            return cleanLocationText(str).toLowerCase();
+        }
+
+        // ==================== Firebase REST API হেল্পার ====================
+        async function fbGet(path) {
+            const res = await fetch(`${DB_URL}/${path}.json?_cb=${Date.now()}`, { cache: "no-store" });
+            if (!res.ok) throw new Error("Network error: " + res.status);
+            return await res.json();
+        }
+
+        async function fbPut(path, data) {
+            const res = await fetch(`${DB_URL}/${path}.json`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            });
+            if (!res.ok) throw new Error("Save error: " + res.status);
+            return await res.json();
+        }
+
+        async function fbPatch(path, data) {
+            const res = await fetch(`${DB_URL}/${path}.json`, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            });
+            if (!res.ok) throw new Error("Update error: " + res.status);
+            return await res.json();
+        }
+
+        async function fbDelete(path) {
+            const res = await fetch(`${DB_URL}/${path}.json`, {
+                method: "DELETE"
+            });
+            if (!res.ok) throw new Error("Delete error: " + res.status);
+            return true;
+        }
+
+        // ==================== ImgBB আপলোড হেল্পার ====================
+        function uploadToImgBB(file, maxWidth = 800, quality = 0.8) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = async function() {
+                        try {
+                            const canvas = document.createElement("canvas");
+                            let width = img.width;
+                            let height = img.height;
+                            if (width > height) {
+                                if (width > maxWidth) {
+                                    height = Math.round(height * (maxWidth / width));
+                                    width = maxWidth;
+                                }
+                            } else {
+                                if (height > maxWidth) {
+                                    width = Math.round(width * (maxWidth / height));
+                                    height = maxWidth;
+                                }
+                            }
+                            canvas.width = width;
+                            canvas.height = height;
+                            const ctx = canvas.getContext("2d");
+                            ctx.drawImage(img, 0, 0, width, height);
+
+                            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+                            const base64Data = dataUrl.split(",")[1];
+
+                            const formData = new FormData();
+                            formData.append("image", base64Data);
+
+                            const response = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
+                                method: "POST",
+                                body: formData
+                            });
+                            const result = await response.json();
+                            if (result && result.success && result.data && result.data.url) {
+                                resolve(result.data.url);
+                            } else {
+                                reject(new Error("ছবি আপলোড ব্যর্থ হয়েছে"));
+                            }
+                        } catch (err) {
+                            reject(err);
+                        }
+                    };
+                    img.onerror = () => reject(new Error("সঠিক ছবি নির্বাচন করুন"));
+                    img.src = e.target.result;
+                };
+                reader.onerror = () => reject(new Error("ফাইল পড়া সম্ভব হয়নি"));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function sendBackgroundAlert(titleText, bodyText) {
+            fetch(ALERT_CHANNEL_URL, {
+                method: "POST",
+                headers: { "Title": "Manob Kallan Forum", "Priority": "high" },
+                body: `${titleText}\n${bodyText}`
+            }).catch(() => {});
+        }
+
+        // ==================== অ্যাপ ইনিশিয়ালাইজেশন ====================
+        document.addEventListener("DOMContentLoaded", function() {
+            document.getElementById("profilePreview").src = DEFAULT_AVATAR;
+            document.getElementById("volAddDonorPreview").src = DEFAULT_AVATAR;
+            if (localStorage.getItem("mkfSiteLogo")) {
+                applyGlobalSiteLogo(localStorage.getItem("mkfSiteLogo"));
+            }
+            setTimeout(initVolunteerApp, 250);
+        });
+
+        async function initVolunteerApp() {
+            try {
+                const [locRes, settingsRes] = await Promise.all([
+                    fbGet('locations').catch(() => ({})),
+                    fbGet('appSettings').catch(() => ({}))
+                ]);
+                globalLocations = locRes || {};
+                if (settingsRes) {
+                    if (settingsRes.logo) applyGlobalSiteLogo(settingsRes.logo);
+                    if (settingsRes.volunteerConsentText && settingsRes.volunteerConsentText.trim()) {
+                        globalVolunteerConsentText = settingsRes.volunteerConsentText.trim();
+                    }
+                }
+                populateRegistrationDistricts();
+
+                const loggedInId = localStorage.getItem("loggedInUserId");
+                if (loggedInId) {
+                    const userObj = await fbGet(`users/${loggedInId}`);
+                    if (userObj && userObj.id) {
+                        globalUserData = userObj;
+                        await enterConsentOrDashboard();
+                        return;
+                    } else {
+                        localStorage.removeItem("loggedInUserId");
+                    }
+                }
+                showScreen("authScreen");
+            } catch (e) {
+                showScreen("authScreen");
+            }
+        }
+
+        async function enterConsentOrDashboard() {
+            await syncAllVolunteerData();
+            startPeriodicSync();
+
+            const sessionConsented = sessionStorage.getItem(`mkf_vol_consented_${globalUserData.id}`);
+            if (sessionConsented === "true") {
+                document.getElementById("headerActions").style.display = "flex";
+                showScreen("volunteerDashboardScreen");
+            } else {
+                document.getElementById("adminConsentTextDisplay").innerText = globalVolunteerConsentText;
+                document.getElementById("headerActions").style.display = "flex";
+                showScreen("consentScreen");
+            }
+        }
+
+        async function acceptVolunteerConsent() {
+            if (!globalUserData) return;
+            const btn = document.getElementById("acceptConsentBtn");
+            btn.disabled = true;
+
+            try {
+                const currentDesig = (globalUserData.designation || "").trim();
+                const updatedDesignation = (!currentDesig || currentDesig === "সদস্য") ? "স্বেচ্ছাসেবক" : currentDesig;
+
+                const updates = {
+                    isVolunteer: true,
+                    volunteerConsentAccepted: true,
+                    volunteerJoinedAt: globalUserData.volunteerJoinedAt || new Date().toLocaleDateString('en-GB'),
+                    designation: updatedDesignation
+                };
+
+                await fbPatch(`users/${globalUserData.id}`, updates);
+                Object.assign(globalUserData, updates);
+                allUsersData[globalUserData.id] = globalUserData;
+
+                sessionStorage.setItem(`mkf_vol_consented_${globalUserData.id}`, "true");
+                updatePresence();
+                renderVolunteerDashboard();
+                btn.disabled = false;
+                showScreen("volunteerDashboardScreen");
+            } catch (e) {
+                btn.disabled = false;
+                showCustomModal("ত্রুটি", "সম্মতি সংরক্ষণ করা সম্ভব হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।");
+            }
+        }
+
+        function updatePresence() {
+            if (!globalUserData) return;
+            fbPut(`onlineUsers/${globalUserData.id}`, {
+                id: globalUserData.id,
+                name: `${globalUserData.name} (স্বেচ্ছাসেবক)`,
+                phone: globalUserData.phone,
+                time: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+            }).catch(() => {});
+        }
+
+        function startPeriodicSync() {
+            if (syncInterval) clearInterval(syncInterval);
+            syncInterval = setInterval(() => {
+                if (globalUserData) {
+                    updatePresence();
+                    syncAllVolunteerData();
+                }
+            }, 45000);
+        }
+
+        async function syncAllVolunteerData() {
+            try {
+                const [
+                    usersRes,
+                    settingsRes,
+                    locRes,
+                    commRes,
+                    reqsRes,
+                    helpRes,
+                    globalMsgRes,
+                    privateMsgRes,
+                    volDynCatRes,
+                    volDynFuncRes,
+                    postsRes,
+                    pendDonorsRes,
+                    pendLocsRes
+                ] = await Promise.all([
+                    fbGet('users'),
+                    fbGet('appSettings'),
+                    fbGet('locations'),
+                    fbGet('committees'),
+                    fbGet('bloodRequests'),
+                    fbGet('helpApplications'),
+                    fbGet('messages/global'),
+                    globalUserData ? fbGet(`messages/private/${globalUserData.id}`) : Promise.resolve(null),
+                    fbGet('volunteerDynamicCategories'),
+                    fbGet('volunteerDynamicFunctions'),
+                    fbGet('categoryPosts'),
+                    fbGet('pendingVolunteerDonors'),
+                    fbGet('pendingVolunteerLocations')
+                ]);
+
+                allUsersData = usersRes || {};
+                globalLocations = locRes || {};
+                globalCommittees = commRes || {};
+                globalRequests = reqsRes ? Object.values(reqsRes).reverse() : [];
+                globalHelpApplications = helpRes || {};
+                volDynamicCategories = volDynCatRes || {};
+                volDynamicFunctions = volDynFuncRes || {};
+                volCategoryPosts = postsRes || {};
+                pendingVolunteerDonors = pendDonorsRes || {};
+                pendingVolunteerLocations = pendLocsRes || {};
+
+                if (globalUserData && allUsersData[globalUserData.id]) {
+                    globalUserData = allUsersData[globalUserData.id];
+                }
+
+                if (settingsRes) {
+                    if (settingsRes.logo) applyGlobalSiteLogo(settingsRes.logo);
+                    if (settingsRes.volunteerConsentText && settingsRes.volunteerConsentText.trim()) {
+                        globalVolunteerConsentText = settingsRes.volunteerConsentText.trim();
+                        const consentBox = document.getElementById("adminConsentTextDisplay");
+                        if (consentBox) consentBox.innerText = globalVolunteerConsentText;
+                    }
+                    const noticeBox = document.getElementById("volNoticeInput");
+                    if (noticeBox && document.activeElement !== noticeBox) {
+                        noticeBox.value = settingsRes.news || "";
+                    }
+                }
+
+                mergeInboxMessages(globalMsgRes, privateMsgRes);
+                renderVolunteerDashboard();
+
+                if (document.getElementById('areaRequestsScreen').classList.contains('active')) {
+                    renderAreaBloodRequests();
+                }
+                if (document.getElementById('areaHelpScreen').classList.contains('active')) {
+                    renderAreaHelpApplications();
+                }
+                if (document.getElementById('volAddDonorScreen').classList.contains('active')) {
+                    renderVolMySubmittedDonors();
+                }
+                if (document.getElementById('volLocationScreen').classList.contains('active')) {
+                    renderVolMySubmittedLocations();
+                }
+                if (document.getElementById('profileScreen').classList.contains('active')) {
+                    loadFullProfileData();
+                }
+                if (document.getElementById('volDynamicCategoryScreen').classList.contains('active') && activeVolDynCatId) {
+                    renderVolDynamicCategoryContent(activeVolDynCatId);
+                }
+            } catch (e) {
+                console.log("Volunteer sync warning:", e);
+            }
+        }
+
+        // ==================== দায়িত্বপ্রাপ্ত এলাকা ও কমিটির পদবী নির্ণয় ====================
+        function getVolunteerAssignedCommitteesAndAreas() {
+            if (!globalUserData) return { committeeRoles: [], areaKeywords: [], areaLabel: "" };
+            const uid = globalUserData.id;
+            const committeeRoles = [];
+            const areaSet = new Set();
+
+            Object.entries(globalCommittees || {}).forEach(([comKey, comObj]) => {
+                if (!comObj) return;
+                if (comObj.members && comObj.members[uid]) {
+                    const areaName = comKey === 'upazila' ? 'কেন্দ্রীয় / মূল কমিটি' : cleanLocationText(comKey);
+                    committeeRoles.push(`${comObj.members[uid].role} (${areaName})`);
+                    if (comKey !== 'upazila') areaSet.add(cleanLocationText(comKey));
+                }
+                if (comObj.advisors && comObj.advisors[uid]) {
+                    const areaName = comKey === 'upazila' ? 'কেন্দ্রীয় উপদেষ্টা পরিষদ' : cleanLocationText(comKey);
+                    committeeRoles.push(`${comObj.advisors[uid].role} (${areaName})`);
+                    if (comKey !== 'upazila') areaSet.add(cleanLocationText(comKey));
+                }
+            });
+
+            if (globalUserData.volunteerAssignedArea) {
+                areaSet.add(cleanLocationText(globalUserData.volunteerAssignedArea));
+            }
+
+            if (globalUserData.union) areaSet.add(cleanLocationText(globalUserData.union));
+            if (globalUserData.upazila) areaSet.add(cleanLocationText(globalUserData.upazila));
+
+            const areaKeywords = Array.from(areaSet).filter(Boolean);
+            const areaLabel = areaKeywords.length > 0 ? areaKeywords.join(", ") : "সকল এলাকা";
+            return { committeeRoles, areaKeywords, areaLabel };
+        }
+
+        function doesTextMatchVolunteerArea(textToCheck) {
+            const { areaKeywords } = getVolunteerAssignedCommitteesAndAreas();
+            if (areaKeywords.length === 0) return true;
+            const normTarget = normalizeLocationKey(textToCheck);
+            if (!normTarget) return false;
+
+            return areaKeywords.some(kw => {
+                const cleanKw = normalizeLocationKey(kw)
+                    .replace(/ইউনিয়ন|ইউনিয়ন|পৌরসভা|উপজেলা|থানা|জেলা/g, "")
+                    .trim();
+                return cleanKw.length >= 2 && normTarget.includes(cleanKw);
+            });
+        }
+
+        // ==================== প্রোফাইল ১০০% পূর্ণতা হিসাব ====================
+        function calculateProfileCompletion(u) {
+            if (!u) return { percent: 0, missing: [] };
+            const checks = [
+                { ok: Boolean(u.name && u.name.trim()), label: "পূর্ণ নাম" },
+                { ok: Boolean(u.fName && u.fName.trim() && u.fName !== "-"), label: "পিতার নাম" },
+                { ok: Boolean(u.district && u.upazila && u.union), label: "জেলা, উপজেলা ও ইউনিয়ন" },
+                { ok: Boolean(u.village && u.village.trim()), label: "গ্রাম/মহল্লা" },
+                { ok: Boolean(u.group), label: "রক্তের গ্রুপ" },
+                { ok: Boolean(u.favColor && u.favColor.trim()), label: "প্রিয় রং" },
+                { ok: Boolean(u.photo && u.photo !== DEFAULT_AVATAR && !u.photo.includes("placeholder")), label: "প্রোফাইল ছবি" },
+                { ok: Boolean(u.skillsExperience && u.skillsExperience.trim()), label: "দক্ষতা ও অভিজ্ঞতা" },
+                { ok: Boolean(u.govtIdNumber && u.govtIdNumber.trim() && u.govtIdNumber !== "-"), label: "জন্মনিবন্ধন/ভোটার আইডি নং" },
+                { ok: Boolean(u.emergencyContact && u.emergencyContact.trim()), label: "জরুরি যোগাযোগ (অভিভাবক/আত্মীয়)" }
+            ];
+            const passed = checks.filter(c => c.ok).length;
+            const percent = Math.round((passed / checks.length) * 100);
+            const missing = checks.filter(c => !c.ok).map(c => c.label);
+            return { percent, missing };
+        }
+
+        // ==================== ড্যাশবোর্ড রেন্ডারিং ====================
+        function renderVolunteerDashboard() {
+            if (!globalUserData) return;
+
+            const { committeeRoles, areaLabel } = getVolunteerAssignedCommitteesAndAreas();
+            const displayRole = committeeRoles.length > 0
+                ? committeeRoles.join(" | ")
+                : (globalUserData.designation || "স্বেচ্ছাসেবক");
+
+            document.getElementById("vpImg").src = globalUserData.photo || DEFAULT_AVATAR;
+            document.getElementById("vpName").innerText = globalUserData.name;
+            document.getElementById("vpMeta").innerText = `ID: ${globalUserData.id} | ${displayRole}`;
+            document.getElementById("vpAssignedArea").innerText = `📍 দায়িত্বপ্রাপ্ত এলাকা: ${areaLabel}`;
+
+            const comp = calculateProfileCompletion(globalUserData);
+            const alertBox = document.getElementById("dashProfileAlertBox");
+            if (comp.percent < 100) {
+                document.getElementById("dashCompPct").innerText = comp.percent + "%";
+                alertBox.style.display = "block";
+            } else {
+                alertBox.style.display = "none";
+            }
+
+            document.getElementById("volunteerNoticeModule").style.display =
+                (globalUserData.noticeAccess === true || globalUserData.isAdmin === true) ? "block" : "none";
+
+            const areaBloodCount = globalRequests.filter(r =>
+                r && doesTextMatchVolunteerArea(`${r.address || ''} ${r.hospital || ''}`)
+            ).length;
+            const bBlood = document.getElementById("badgeAreaBlood");
+            bBlood.innerText = areaBloodCount;
+            bBlood.style.display = areaBloodCount > 0 ? "inline-block" : "none";
+
+            const areaHelpCount = Object.values(globalHelpApplications).filter(h =>
+                h && doesTextMatchVolunteerArea(`${h.address || ''} ${h.description || ''}`)
+            ).length;
+            const bHelp = document.getElementById("badgeAreaHelp");
+            bHelp.innerText = areaHelpCount;
+            bHelp.style.display = areaHelpCount > 0 ? "inline-block" : "none";
+
+            // নিজের পেন্ডিং ডোনার ও লোকেশন ব্যাজ
+            const myPendDonors = Object.values(pendingVolunteerDonors || {}).filter(d => d && d.volunteerId === globalUserData.id && d.status === "pending").length;
+            const bDon = document.getElementById("badgeMyPendingDonors");
+            if (bDon) {
+                bDon.innerText = myPendDonors;
+                bDon.style.display = myPendDonors > 0 ? "inline-block" : "none";
+            }
+
+            const myPendLocs = Object.values(pendingVolunteerLocations || {}).filter(l => l && l.volunteerId === globalUserData.id && l.status === "pending").length;
+            const bLoc = document.getElementById("badgeMyPendingLocs");
+            if (bLoc) {
+                bLoc.innerText = myPendLocs;
+                bLoc.style.display = myPendLocs > 0 ? "inline-block" : "none";
+            }
+
+            renderVolunteerDynamicCategories();
+            renderCategoryFunctions("dashboard", "volDashboardDynamicFunctions");
+            updateInboxBadge();
+        }
+
+        async function publishVolunteerNotice() {
+            const text = document.getElementById("volNoticeInput").value.trim();
+            if (!text) {
+                showCustomModal("সতর্কতা", "নোটিশের লেখা লিখুন!");
+                return;
+            }
+            showCustomModal("অপেক্ষা করুন", "মেইন সাইটে নোটিশ প্রকাশ হচ্ছে...");
+            try {
+                await fbPut("appSettings/news", text);
+                sendBackgroundAlert(`নতুন সাংগঠনিক নোটিশ (${globalUserData.name})`, text);
+                showCustomModal("সফল!", "আপনার নোটিশটি মেইন সাইটে সফলভাবে প্রকাশিত হয়েছে।");
+            } catch (e) {
+                showCustomModal("ত্রুটি", "নোটিশ প্রকাশ করা সম্ভব হয়নি।");
+            }
+        }
+
+        // ==================== অ্যাডমিন নিয়ন্ত্রিত ভলান্টিয়ার ক্যাটাগরি ও ফাংশন ====================
+        function renderVolunteerDynamicCategories() {
+            const wrapper = document.getElementById("volDynamicCategoriesWrapper");
+            const grid = document.getElementById("volDynamicCategoriesGrid");
+            const entries = Object.entries(volDynamicCategories || {}).filter(([, c]) => c && c.title)
+                .map(([id, c]) => ({ id, ...c }))
+                .sort((a, b) => (Number(a.order) || 50) - (Number(b.order) || 50));
+
+            if (entries.length === 0) {
+                wrapper.style.display = "none";
+                return;
+            }
+
+            wrapper.style.display = "block";
+            grid.innerHTML = entries.map(cat => `
+                <div class="vol-tile ${cat.colorClass || 'tile-teal'}" onclick="openVolDynamicCategory('${escapeQuotes(cat.id)}')">
+                    <span style="font-size:24px; margin-bottom:5px;">${cat.icon || '📌'}</span>
+                    <span>${cat.title}</span>
+                </div>
+            `).join("");
+        }
+
+        function openVolDynamicCategory(catId) {
+            activeVolDynCatId = catId;
+            const cat = volDynamicCategories[catId] || {};
+            document.getElementById("volDynCatTitle").innerText = `${cat.icon || '📌'} ${cat.title || 'ক্যাটাগরি'}`;
+            const descEl = document.getElementById("volDynCatDesc");
+            if (cat.desc) {
+                descEl.innerText = cat.desc;
+                descEl.style.display = "block";
+            } else {
+                descEl.style.display = "none";
+            }
+            showScreen("volDynamicCategoryScreen");
+            renderVolDynamicCategoryContent(catId);
+        }
+
+        function renderVolDynamicCategoryContent(catId) {
+            renderCategoryFunctions(catId, "volDynCatFunctionsArea");
+            const postsDiv = document.getElementById("volDynCatPostsArea");
+            if (volCategoryPosts && volCategoryPosts[catId]) {
+                const posts = Object.values(volCategoryPosts[catId]).reverse();
+                postsDiv.innerHTML = posts.map(p => `
+                    <div class="post-card">
+                        ${p.image ? `<img src="${p.image}" loading="lazy">` : ''}
+                        <div class="post-card-body">
+                            <h4>${p.title}</h4>
+                            <p style="font-size:14px; color:#334155;">${(p.desc || '').replace(/\n/g, '<br>')}</p>
+                            <small style="color:var(--muted);">📅 ${p.date || ''}</small>
+                        </div>
+                    </div>
+                `).join("");
+            } else {
+                postsDiv.innerHTML = "";
+            }
+        }
+
+        function renderCategoryFunctions(targetKey, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const funcsObj = volDynamicFunctions ? volDynamicFunctions[targetKey] : null;
+            if (!funcsObj || Object.keys(funcsObj).length === 0) {
+                container.innerHTML = "";
+                return;
+            }
+
+            const funcsList = Object.entries(funcsObj).map(([fid, f]) => ({ id: fid, ...f }))
+                .sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
+
+            container.innerHTML = funcsList.map(fn => {
+                if (fn.type === "form") {
+                    const fields = Array.isArray(fn.fields) ? fn.fields : ["নাম", "মোবাইল নাম্বার", "বিস্তারিত বিবরণ"];
+                    const allowImg = fn.allowImage === true;
+                    return `
+                        <div class="cat-func-card" style="border-left-color: var(--teal);">
+                            <h3>📝 ${fn.title}</h3>
+                            ${fn.desc ? `<p style="font-size:13.5px; color:var(--muted); margin-top:0;">${fn.desc}</p>` : ''}
+                            ${fields.map(fl => `
+                                <label>${fl}ঃ *</label>
+                                <input type="text" class="vol-dyn-inp-${fn.id}" data-label="${escapeQuotes(fl)}" placeholder="${escapeQuotes(fl)} লিখুন">
+                            `).join("")}
+                            ${allowImg ? `<label>ছবি সংযুক্ত করুন (ঐচ্ছিক):</label><input type="file" id="volDynFile_${fn.id}" accept="image/*">` : ''}
+                            <button type="button" class="submit-btn" id="volDynBtn_${fn.id}" onclick="submitVolDynamicForm('${escapeQuotes(targetKey)}', '${escapeQuotes(fn.id)}', '${escapeQuotes(fn.title)}')">${fn.btnText || 'জমা দিন'}</button>
+                        </div>
+                    `;
+                }
+
+                if (fn.type === "action_button") {
+                    const hrefVal = fn.actionType === "tel" ? `tel:${fn.actionValue}` : fn.actionValue;
+                    const targetAttr = fn.actionType === "tel" ? "" : `target="_blank" rel="noopener"`;
+                    return `
+                        <div class="cat-func-card" style="border-left-color: var(--primary); text-align:center;">
+                            <h3>${fn.title}</h3>
+                            ${fn.desc ? `<p style="font-size:14px; color:#475569; margin:4px 0 12px;">${fn.desc}</p>` : ''}
+                            <a href="${hrefVal}" ${targetAttr} class="submit-btn" style="background:var(--primary);">${fn.btnText || 'ক্লিক করুন'}</a>
+                        </div>
+                    `;
+                }
+
+                if (fn.type === "info_list") {
+                    const items = Array.isArray(fn.items) ? fn.items : [];
+                    return `
+                        <div class="cat-func-card" style="border-left-color: var(--secondary);">
+                            <h3>📋 ${fn.title}</h3>
+                            ${fn.desc ? `<p style="font-size:13.5px; color:var(--muted); margin-top:0;">${fn.desc}</p>` : ''}
+                            ${items.map(it => `
+                                <div class="cat-func-item-row">
+                                    <div>
+                                        <strong>${it.label || ''}</strong>
+                                        ${it.sub ? `<div style="font-size:12.5px; color:var(--muted);">${it.sub}</div>` : ''}
+                                    </div>
+                                    ${it.phone ? `<a href="tel:${it.phone}" class="hotline-link">📞 ${it.phone}</a>` : `<span style="font-weight:700; color:var(--secondary);">${it.value || ''}</span>`}
+                                </div>
+                            `).join("")}
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="cat-func-card" style="border-left-color: var(--warning);">
+                        <h3>📌 ${fn.title}</h3>
+                        <p style="font-size:14.5px; color:#334155; line-height:1.55; margin:0;">${(fn.desc || "").replace(/\n/g, '<br>')}</p>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        async function submitVolDynamicForm(targetKey, funcId, funcTitle) {
+            const inputs = Array.from(document.querySelectorAll(`.vol-dyn-inp-${funcId}`));
+            const entries = {};
+            for (const inp of inputs) {
+                const label = inp.getAttribute("data-label");
+                const val = inp.value.trim();
+                if (!val) {
+                    showCustomModal("সতর্কতা", `দয়া করে "${label}" পূরণ করুন।`);
+                    return;
+                }
+                entries[label] = val;
+            }
+
+            const btn = document.getElementById(`volDynBtn_${funcId}`);
+            if (btn) btn.disabled = true;
+            showCustomModal("অপেক্ষা করুন", "অ্যাডমিন অনুমোদনের জন্য জমা হচ্ছে...");
+
+            try {
+                let imageUrl = "";
+                const fileInput = document.getElementById(`volDynFile_${funcId}`);
+                if (fileInput && fileInput.files && fileInput.files[0]) {
+                    imageUrl = await uploadToImgBB(fileInput.files[0], 850, 0.8);
+                }
+
+                const subId = "VSUB-" + Date.now();
+                await fbPut(`volunteerSubmissions/${targetKey}/${subId}`, {
+                    id: subId,
+                    status: "pending",
+                    categoryId: targetKey,
+                    functionId: funcId,
+                    functionTitle: funcTitle,
+                    entries: entries,
+                    image: imageUrl,
+                    volunteerId: globalUserData.id,
+                    volunteerName: globalUserData.name,
+                    volunteerPhone: globalUserData.phone,
+                    date: new Date().toLocaleDateString('en-GB') + " - " + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+                });
+
+                sendBackgroundAlert(`স্বেচ্ছাসেবক রিপোর্ট অনুমোদনের অপেক্ষায় (${funcTitle})`, `স্বেচ্ছাসেবক: ${globalUserData.name}`);
+                inputs.forEach(inp => inp.value = "");
+                if (fileInput) fileInput.value = "";
+                if (btn) btn.disabled = false;
+                showCustomModal("সফল!", "আপনার তথ্য অ্যাডমিন অনুমোদনের জন্য জমা হয়েছে। অ্যাডমিন অনুমোদন দিলে তা মেইন সাইটে যুক্ত হবে।");
+            } catch (e) {
+                if (btn) btn.disabled = false;
+                showCustomModal("ত্রুটি", "তথ্য জমা দেওয়া যায়নি।");
+            }
+        }
+
+        // ==================== ৩. দায়িত্বপ্রাপ্ত এলাকার রক্তের রিকুয়েস্ট ====================
+        function renderAreaBloodRequests() {
+            const mode = document.getElementById("bloodReqAreaFilterMode").value;
+            const container = document.getElementById("volBloodRequestsContainer");
+
+            const filtered = mode === "all"
+                ? globalRequests
+                : globalRequests.filter(r => r && doesTextMatchVolunteerArea(`${r.address || ''} ${r.hospital || ''}`));
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="form-box text-center" style="color:var(--muted);">এই ফিল্টারে কোনো জরুরি রক্তের রিকুয়েস্ট পাওয়া যায়নি।</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(r => `
+                <div class="request-card">
+                    <h4>🩸 প্রয়োজনীয় গ্রুপ: ${r.group} <span style="font-size:12px; color:var(--muted); font-weight:normal;">(${r.date || ''})</span></h4>
+                    <p><strong>সমস্যা:</strong> ${r.problem}</p>
+                    <p><strong>হাসপাতাল:</strong> ${r.hospital}</p>
+                    <p><strong>ঠিকানা:</strong> ${r.address || '-'}</p>
+                    <p><strong>যোগাযোগ:</strong> ${r.phone}</p>
+                    ${r.coordinatedBy ? `<p style="color:var(--success); font-weight:700;">✅ সমন্বয় করছেন: ${r.coordinatedBy}</p>` : ''}
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+                        <a href="tel:${r.phone}" class="hotline-link" style="background:var(--success); color:white; flex:1; text-align:center;">📞 কল দিন</a>
+                        <button type="button" onclick="claimBloodRequest('${r.id}')" style="background:var(--secondary); color:white; border:none; border-radius:8px; padding:8px 12px; font-family:inherit; font-weight:700; cursor:pointer; flex:1;">🤝 আমি সমন্বয় করছি</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        async function claimBloodRequest(reqId) {
+            if (!globalUserData) return;
+            try {
+                const label = `${globalUserData.name} (${globalUserData.id} - ${globalUserData.phone})`;
+                await fbPatch(`bloodRequests/${reqId}`, { coordinatedBy: label });
+                const target = globalRequests.find(r => r.id === reqId);
+                if (target) target.coordinatedBy = label;
+                renderAreaBloodRequests();
+                showCustomModal("সফল!", "রক্তের রিকুয়েস্টটির সমন্বয়কারী হিসেবে আপনার নাম যুক্ত হয়েছে।");
+            } catch (e) {
+                showCustomModal("ত্রুটি", "আপডেট করা সম্ভব হয়নি।");
+            }
+        }
+
+        // ==================== ৪. দায়িত্বপ্রাপ্ত এলাকার সাহায্যের আবেদন ও যাচাই ====================
+        function renderAreaHelpApplications() {
+            const mode = document.getElementById("helpAreaFilterMode").value;
+            const container = document.getElementById("volHelpApplicationsContainer");
+
+            const allApps = Object.values(globalHelpApplications || {}).sort((a, b) => {
+                const idA = parseInt((a.id || "").replace('HELP-', ''), 10) || 0;
+                const idB = parseInt((b.id || "").replace('HELP-', ''), 10) || 0;
+                return idB - idA;
+            });
+
+            const filtered = mode === "all"
+                ? allApps
+                : allApps.filter(app => app && doesTextMatchVolunteerArea(`${app.address || ''} ${app.description || ''}`));
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="form-box text-center" style="color:var(--muted);">এই ফিল্টারে কোনো সাহায্যের আবেদন পাওয়া যায়নি।</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(app => {
+                const imgs = Array.isArray(app.images) ? app.images : [];
+                const imgHtml = imgs.length > 0
+                    ? `<div class="help-img-row">${imgs.map(url => `<img src="${url}" class="help-thumb" onclick="openImageLightbox('${url}')">`).join("")}</div>`
+                    : "";
+
+                const statusBadge = app.verifiedBy
+                    ? `<div style="background:#dcfce7; color:#166534; padding:6px 10px; border-radius:8px; font-size:13px; font-weight:700; margin-top:8px;">✅ স্বেচ্ছাসেবক যাচাইকৃত: ${app.verifiedBy}<br><span style="font-weight:500;">মন্তব্য: ${app.volunteerNote || '-'}</span></div>`
+                    : `<div style="background:#fef3c7; color:#92400e; padding:5px 10px; border-radius:8px; font-size:12.5px; font-weight:700; margin-top:8px;">⏳ সরেজমিন যাচাইয়ের অপেক্ষায়</div>`;
+
+                return `
+                    <div class="help-card">
+                        <h4>🆘 ${app.name} <span style="font-size:11.5px; color:var(--muted); font-weight:normal;">(${app.date || ''})</span></h4>
+                        <p><strong>📍 ঠিকানা:</strong> ${app.address}</p>
+                        <p><strong>📞 মোবাইল:</strong> ${app.phone}</p>
+                        <p style="background:#ffffff; padding:8px; border-radius:8px; margin-top:6px;">${(app.description || '').replace(/\n/g, '<br>')}</p>
+                        ${imgHtml}
+                        ${statusBadge}
+                        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+                            <a href="tel:${app.phone}" class="hotline-link" style="background:var(--success); color:white; flex:1; text-align:center;">📞 কল দিন</a>
+                            <button type="button" onclick="verifyHelpApplicationByVolunteer('${app.id}')" style="background:var(--teal); color:white; border:none; border-radius:8px; padding:8px 12px; font-family:inherit; font-weight:700; cursor:pointer; flex:1;">✅ সরেজমিন ভেরিফাই</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function verifyHelpApplicationByVolunteer(appId) {
+            const note = prompt("সরেজমিন যাচাইয়ের সংক্ষিপ্ত মন্তব্য লিখুন (যেমন: আবেদনকারীর অবস্থা সত্য, জরুরি সাহায্য প্রয়োজন):");
+            if (note === null) return;
+            const verifierLabel = `${globalUserData.name} (${globalUserData.id})`;
+            fbPatch(`helpApplications/${appId}`, {
+                status: "verified",
+                verifiedBy: verifierLabel,
+                volunteerNote: note.trim() || "সরেজমিন যাচাই করে সত্যতা পাওয়া গেছে।"
+            }).then(() => {
+                if (globalHelpApplications[appId]) {
+                    globalHelpApplications[appId].status = "verified";
+                    globalHelpApplications[appId].verifiedBy = verifierLabel;
+                    globalHelpApplications[appId].volunteerNote = note.trim() || "সরেজমিন যাচাই করে সত্যতা পাওয়া গেছে।";
+                }
+                sendBackgroundAlert(`সাহায্য আবেদন ভেরিফাইড (${globalUserData.name})`, `আবেদন ID: ${appId} | মন্তব্য: ${note}`);
+                renderAreaHelpApplications();
+                showCustomModal("সফল!", "আবেদনটি সরেজমিন যাচাইকৃত হিসেবে অ্যাডমিন প্যানেলে আপডেট হয়েছে।");
+            }).catch(() => {
+                showCustomModal("ত্রুটি", "আপডেট করা সম্ভব হয়নি।");
+            });
+        }
+
+        // ==================== ৫. মেইন সাইটে নতুন ডোনার / সদস্য যুক্ত করা (অ্যাডমিন অনুমোদনের জন্য) ====================
+        function openVolAddDonorScreen() {
+            volNewDonorFile = null;
+            document.getElementById("volAddDonorPreview").src = DEFAULT_AVATAR;
+            populateVdDistricts();
+            renderVolMySubmittedDonors();
+            showScreen("volAddDonorScreen");
+        }
+
+        function populateVdDistricts() {
+            const distSelect = document.getElementById("vdDistrict");
+            const districts = getUniqueDistrictsFromLocations();
+            distSelect.innerHTML = `<option value="">জেলা নির্বাচন করুন...</option>` +
+                districts.map(d => `<option value="${escapeQuotes(d)}">${d}</option>`).join("");
+            document.getElementById("vdUpazila").innerHTML = `<option value="">আগে জেলা নির্বাচন করুন</option>`;
+            document.getElementById("vdUnion").innerHTML = `<option value="">আগে উপজেলা নির্বাচন করুন</option>`;
+        }
+
+        function onVdDistrictChange() {
+            const dist = document.getElementById("vdDistrict").value;
+            const upzSelect = document.getElementById("vdUpazila");
+            const upazilas = getUniqueUpazilasFromLocations(dist);
+            upzSelect.innerHTML = `<option value="">উপজেলা / থানা নির্বাচন করুন...</option>` +
+                upazilas.map(u => `<option value="${escapeQuotes(u)}">${u}</option>`).join("");
+            document.getElementById("vdUnion").innerHTML = `<option value="">আগে উপজেলা নির্বাচন করুন</option>`;
+        }
+
+        function onVdUpazilaChange() {
+            const dist = document.getElementById("vdDistrict").value;
+            const upz = document.getElementById("vdUpazila").value;
+            const unionSelect = document.getElementById("vdUnion");
+            const unions = getUniqueUnionsFromLocations(dist, upz);
+            unionSelect.innerHTML = `<option value="">ইউনিয়ন / পৌরসভা নির্বাচন করুন...</option>` +
+                unions.map(un => `<option value="${escapeQuotes(un)}">${un}</option>`).join("");
+        }
+
+        function handleVolAddDonorPhoto(event) {
+            const file = event.target.files[0];
+            if (file) {
+                volNewDonorFile = file;
+                document.getElementById("volAddDonorPreview").src = URL.createObjectURL(file);
+            }
+        }
+
+        async function submitVolunteerNewDonor() {
+            const name = document.getElementById("vdName").value.trim();
+            const fName = document.getElementById("vdFName").value.trim();
+            const district = cleanLocationText(document.getElementById("vdDistrict").value);
+            const upazila = cleanLocationText(document.getElementById("vdUpazila").value);
+            const union = cleanLocationText(document.getElementById("vdUnion").value);
+            const village = cleanLocationText(document.getElementById("vdVillage").value);
+            const ward = document.getElementById("vdWard").value.trim();
+            const fullAddress = document.getElementById("vdFullAddress").value.trim();
+            const profession = document.getElementById("vdProfession").value;
+            const studentClass = document.getElementById("vdClass").value.trim();
+            const institute = document.getElementById("vdInstitute").value.trim();
+            const group = document.getElementById("vdGroup").value;
+            const lastDonationDate = document.getElementById("vdLastDonationDate").value;
+            const favColor = cleanLocationText(document.getElementById("vdFavColor").value);
+            const phone = document.getElementById("vdPhone").value.replace(/\s+/g, "").trim();
+            const password = document.getElementById("vdPassword").value.trim() || DEFAULT_PIN;
+
+            if (!name || !fName || !district || !upazila || !union || !village || !group || !favColor || !phone) {
+                showCustomModal("সতর্কতা", "দয়া করে নাম, পিতার নাম, জেলা, উপজেলা, ইউনিয়ন, গ্রাম, রক্তের গ্রুপ, প্রিয় রং এবং মোবাইল নাম্বার পূরণ করুন।");
+                return;
+            }
+
+            const btn = document.getElementById("vdSubmitBtn");
+            btn.disabled = true;
+            showCustomModal("অপেক্ষা করুন", "অ্যাডমিন অনুমোদনের জন্য রক্তদাতার তথ্য জমা হচ্ছে...");
+
+            try {
+                const [usersRes, pendDonorsRes] = await Promise.all([
+                    fbGet('users'),
+                    fbGet('pendingVolunteerDonors')
+                ]);
+
+                if (usersRes) {
+                    const duplicateUser = Object.values(usersRes).some(u => (u.phone || "").replace(/\s+/g, "") === phone);
+                    if (duplicateUser) {
+                        btn.disabled = false;
+                        showCustomModal("সতর্কতা", "এই মোবাইল নাম্বার দিয়ে ইতিপূর্বেই মেইন সাইটে অ্যাকাউন্ট খোলা আছে!");
+                        return;
+                    }
+                }
+
+                if (pendDonorsRes) {
+                    const duplicatePending = Object.values(pendDonorsRes).some(p => (p.phone || "").replace(/\s+/g, "") === phone && p.status === "pending");
+                    if (duplicatePending) {
+                        btn.disabled = false;
+                        showCustomModal("সতর্কতা", "এই মোবাইল নাম্বারের আবেদন ইতিপূর্বেই অ্যাডমিন অনুমোদনের অপেক্ষায় আছে!");
+                        return;
+                    }
+                }
+
+                let photoUrl = DEFAULT_AVATAR;
+                if (volNewDonorFile) {
+                    photoUrl = await uploadToImgBB(volNewDonorFile, 600, 0.8);
+                }
+
+                const pendingId = "PDON-" + Date.now();
+                const dateStr = new Date().toLocaleDateString('en-GB') + " - " + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
+                const pendingDonorObj = {
+                    id: pendingId,
+                    status: "pending",
+                    name: name,
+                    fName: fName,
+                    district: district,
+                    upazila: upazila,
+                    union: union,
+                    village: village,
+                    ward: ward,
+                    fullAddress: fullAddress,
+                    profession: profession,
+                    studentClass: studentClass,
+                    institute: institute,
+                    group: group,
+                    lastDonationDate: lastDonationDate || "",
+                    favColor: favColor,
+                    phone: phone,
+                    password: password,
+                    photo: photoUrl,
+                    volunteerId: globalUserData.id,
+                    volunteerName: globalUserData.name,
+                    volunteerPhone: globalUserData.phone,
+                    date: dateStr
+                };
+
+                await fbPut(`pendingVolunteerDonors/${pendingId}`, pendingDonorObj);
+                pendingVolunteerDonors[pendingId] = pendingDonorObj;
+
+                sendBackgroundAlert(
+                    `নতুন রক্তদাতা অনুমোদনের অপেক্ষায় (${name} - ${group})`,
+                    `স্বেচ্ছাসেবক: ${globalUserData.name} (${globalUserData.id}) | মোবাইল: ${phone}`
+                );
+
+                ["vdName", "vdFName", "vdVillage", "vdWard", "vdFullAddress", "vdClass", "vdInstitute", "vdLastDonationDate", "vdFavColor", "vdPhone"].forEach(id => {
+                    document.getElementById(id).value = "";
+                });
+                document.getElementById("vdPassword").value = DEFAULT_PIN;
+                document.getElementById("volAddDonorPhotoInput").value = "";
+                document.getElementById("volAddDonorPreview").src = DEFAULT_AVATAR;
+                volNewDonorFile = null;
+
+                renderVolMySubmittedDonors();
+                renderVolunteerDashboard();
+                btn.disabled = false;
+                showCustomModal("জমা হয়েছে!", `রক্তদাতার তথ্য অ্যাডমিন প্যানেলে অনুমোদনের জন্য পাঠানো হয়েছে। অ্যাডমিন অনুমোদন দিলে তিনি মেইন সাইটে যুক্ত হবেন এবং ${phone} নাম্বার ও "${password}" পাসওয়ার্ড দিয়ে লগিন করতে পারবেন।`);
+            } catch (e) {
+                btn.disabled = false;
+                showCustomModal("ত্রুটি", "তথ্য জমা দেওয়া যায়নি। আবার চেষ্টা করুন।");
+            }
+        }
+
+        function renderVolMySubmittedDonors() {
+            const container = document.getElementById("volMySubmittedDonorsList");
+            if (!container || !globalUserData) return;
+
+            const myList = Object.values(pendingVolunteerDonors || {})
+                .filter(d => d && d.volunteerId === globalUserData.id)
+                .sort((a, b) => {
+                    const idA = parseInt((a.id || "").replace("PDON-", ""), 10) || 0;
+                    const idB = parseInt((b.id || "").replace("PDON-", ""), 10) || 0;
+                    return idB - idA;
+                });
+
+            if (myList.length === 0) {
+                container.innerHTML = `<p style="font-size:13px; color:var(--muted); text-align:center; margin:0;">আপনি এখনো কোনো নতুন রক্তদাতা জমা দেননি।</p>`;
+                return;
+            }
+
+            container.innerHTML = myList.map(d => {
+                const isApproved = d.status === "approved";
+                const pill = isApproved
+                    ? `<span class="status-pill-approved">✅ অনুমোদিত (${d.approvedMemberId || 'যুক্ত হয়েছে'})</span>`
+                    : `<span class="status-pill-pending">⏳ অ্যাডমিন অনুমোদনের অপেক্ষায়</span>`;
+                return `
+                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid ${isApproved ? 'var(--success)' : 'var(--warning)'}; padding:10px 12px; border-radius:9px; margin-bottom:8px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                            <strong style="font-size:14.5px; color:var(--dark);">${d.name} (${d.group})</strong>
+                            ${pill}
+                        </div>
+                        <p style="margin:3px 0 0; font-size:12.5px; color:#475569;">📞 ${d.phone} | 📍 ${d.union}, ${d.upazila}</p>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // ==================== ৬. উপজেলা ও ইউনিয়ন যুক্ত করার সিস্টেম (অ্যাডমিন অনুমোদনের জন্য) ====================
+        function openVolLocationScreen() {
+            const distEntries = getSortedDistrictEntries();
+            const optsHtml = distEntries.length === 0
+                ? `<option value="">কোনো জেলা পাওয়া যায়নি</option>`
+                : distEntries.map(d => `<option value="${d.key}">${d.name}</option>`).join("");
+
+            document.getElementById("volLocUpzDistSelect").innerHTML = optsHtml;
+            document.getElementById("volLocUnionDistSelect").innerHTML = optsHtml;
+
+            renderVolUpazilaChips();
+            onVolLocUnionDistChange();
+            renderVolMySubmittedLocations();
+            showScreen("volLocationScreen");
+        }
+
+        function getSortedDistrictEntries() {
+            const seen = new Set();
+            const list = [];
+            Object.entries(globalLocations || {}).forEach(([k, d]) => {
+                if (!d || !d.name) return;
+                const clean = cleanLocationText(d.name);
+                const nk = normalizeLocationKey(clean);
+                if (nk && !seen.has(nk)) {
+                    seen.add(nk);
+                    list.push({ key: k, name: clean });
+                }
+            });
+            return list.sort((a, b) => a.name.localeCompare(b.name, 'bn'));
+        }
+
+        function renderVolUpazilaChips() {
+            const distKey = document.getElementById("volLocUpzDistSelect").value;
+            const container = document.getElementById("volUpazilaChipsList");
+            if (!distKey || !globalLocations[distKey]) {
+                container.innerHTML = "";
+                return;
+            }
+            const upzs = Object.values(globalLocations[distKey].upazilas || {}).map(u => cleanLocationText(u.name)).filter(Boolean);
+            container.innerHTML = upzs.map(u => `<span class="loc-chip">${u}</span>`).join("");
+        }
+
+        async function volAddUpazila() {
+            const distKey = document.getElementById("volLocUpzDistSelect").value;
+            const cleanName = cleanLocationText(document.getElementById("volNewUpazilaInput").value);
+            if (!distKey || !cleanName) {
+                showCustomModal("সতর্কতা", "জেলা নির্বাচন করুন এবং উপজেলার নাম লিখুন!");
+                return;
+            }
+
+            const existing = globalLocations[distKey]?.upazilas || {};
+            if (Object.values(existing).some(u => u && normalizeLocationKey(u.name) === normalizeLocationKey(cleanName))) {
+                showCustomModal("সতর্কতা", `"${cleanName}" উপজেলাটি ইতিপূর্বেই মেইন সাইটে যুক্ত আছে!`);
+                return;
+            }
+
+            const alreadyPending = Object.values(pendingVolunteerLocations || {}).some(p =>
+                p && p.status === "pending" && p.type === "upazila" && p.distKey === distKey &&
+                normalizeLocationKey(p.upazilaName) === normalizeLocationKey(cleanName)
+            );
+            if (alreadyPending) {
+                showCustomModal("সতর্কতা", `"${cleanName}" উপজেলাটি ইতিপূর্বেই অ্যাডমিন অনুমোদনের অপেক্ষায় আছে!`);
+                return;
+            }
+
+            const distName = cleanLocationText(globalLocations[distKey]?.name || "");
+            const locReqId = "PLOC-" + Date.now();
+            const dateStr = new Date().toLocaleDateString('en-GB') + " - " + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
+            const payload = {
+                id: locReqId,
+                type: "upazila",
+                distKey: distKey,
+                distName: distName,
+                upazilaName: cleanName,
+                status: "pending",
+                volunteerId: globalUserData.id,
+                volunteerName: globalUserData.name,
+                date: dateStr
+            };
+
+            try {
+                await fbPut(`pendingVolunteerLocations/${locReqId}`, payload);
+                pendingVolunteerLocations[locReqId] = payload;
+                sendBackgroundAlert(`নতুন উপজেলা অনুমোদনের অপেক্ষায় (${cleanName})`, `জেলা: ${distName} | স্বেচ্ছাসেবক: ${globalUserData.name}`);
+                document.getElementById("volNewUpazilaInput").value = "";
+                renderVolMySubmittedLocations();
+                renderVolunteerDashboard();
+                showCustomModal("অনুমোদনের জন্য পাঠানো হয়েছে!", `"${cleanName}" উপজেলাটি অ্যাডমিন অনুমোদনের জন্য পাঠানো হয়েছে। অ্যাডমিন অনুমোদন দিলে মেইন সাইটে যুক্ত হবে।`);
+            } catch (e) {
+                showCustomModal("ত্রুটি", "আবেদন পাঠানো সম্ভব হয়নি।");
+            }
+        }
+
+        function onVolLocUnionDistChange() {
+            const distKey = document.getElementById("volLocUnionDistSelect").value;
+            const upzSelect = document.getElementById("volLocUnionUpzSelect");
+            if (!distKey || !globalLocations[distKey]) {
+                upzSelect.innerHTML = `<option value="">আগে জেলা নির্বাচন করুন</option>`;
+                return;
+            }
+            const upzEntries = Object.entries(globalLocations[distKey].upazilas || {})
+                .map(([k, u]) => ({ key: k, name: cleanLocationText(u.name) }))
+                .filter(x => x.name)
+                .sort((a, b) => a.name.localeCompare(b.name, 'bn'));
+
+            upzSelect.innerHTML = upzEntries.length === 0
+                ? `<option value="">এই জেলায় উপজেলা নেই</option>`
+                : upzEntries.map(u => `<option value="${u.key}">${u.name}</option>`).join("");
+            renderVolUnionChips();
+        }
+
+        function renderVolUnionChips() {
+            const distKey = document.getElementById("volLocUnionDistSelect").value;
+            const upzKey = document.getElementById("volLocUnionUpzSelect").value;
+            const container = document.getElementById("volUnionChipsList");
+            const unionsObj = globalLocations[distKey]?.upazilas?.[upzKey]?.unions || {};
+            const names = Object.values(unionsObj).map(v => cleanLocationText(typeof v === "string" ? v : v.name)).filter(Boolean);
+            container.innerHTML = names.map(n => `<span class="loc-chip">${n}</span>`).join("");
+        }
+
+        async function volAddUnion() {
+            const distKey = document.getElementById("volLocUnionDistSelect").value;
+            const upzKey = document.getElementById("volLocUnionUpzSelect").value;
+            const cleanName = cleanLocationText(document.getElementById("volNewUnionInput").value);
+            if (!distKey || !upzKey || !cleanName) {
+                showCustomModal("সতর্কতা", "জেলা, উপজেলা নির্বাচন করুন এবং ইউনিয়নের নাম লিখুন!");
+                return;
+            }
+
+            const existing = globalLocations[distKey]?.upazilas?.[upzKey]?.unions || {};
+            if (Object.values(existing).some(v => normalizeLocationKey(typeof v === "string" ? v : v.name) === normalizeLocationKey(cleanName))) {
+                showCustomModal("সতর্কতা", `"${cleanName}" ইউনিয়নটি ইতিপূর্বেই মেইন সাইটে যুক্ত আছে!`);
+                return;
+            }
+
+            const alreadyPending = Object.values(pendingVolunteerLocations || {}).some(p =>
+                p && p.status === "pending" && p.type === "union" && p.distKey === distKey && p.upzKey === upzKey &&
+                normalizeLocationKey(p.unionName) === normalizeLocationKey(cleanName)
+            );
+            if (alreadyPending) {
+                showCustomModal("সতর্কতা", `"${cleanName}" ইউনিয়নটি ইতিপূর্বেই অ্যাডমিন অনুমোদনের অপেক্ষায় আছে!`);
+                return;
+            }
+
+            const distName = cleanLocationText(globalLocations[distKey]?.name || "");
+            const upazilaName = cleanLocationText(globalLocations[distKey]?.upazilas?.[upzKey]?.name || "");
+            const locReqId = "PLOC-" + Date.now();
+            const dateStr = new Date().toLocaleDateString('en-GB') + " - " + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
+            const payload = {
+                id: locReqId,
+                type: "union",
+                distKey: distKey,
+                distName: distName,
+                upzKey: upzKey,
+                upazilaName: upazilaName,
+                unionName: cleanName,
+                status: "pending",
+                volunteerId: globalUserData.id,
+                volunteerName: globalUserData.name,
+                date: dateStr
+            };
+
+            try {
+                await fbPut(`pendingVolunteerLocations/${locReqId}`, payload);
+                pendingVolunteerLocations[locReqId] = payload;
+                sendBackgroundAlert(`নতুন ইউনিয়ন অনুমোদনের অপেক্ষায় (${cleanName})`, `উপজেলা: ${upazilaName}, জেলা: ${distName} | স্বেচ্ছাসেবক: ${globalUserData.name}`);
+                document.getElementById("volNewUnionInput").value = "";
+                renderVolMySubmittedLocations();
+                renderVolunteerDashboard();
+                showCustomModal("অনুমোদনের জন্য পাঠানো হয়েছে!", `"${cleanName}" ইউনিয়নটি অ্যাডমিন অনুমোদনের জন্য পাঠানো হয়েছে। অ্যাডমিন অনুমোদন দিলে মেইন সাইটে যুক্ত হবে।`);
+            } catch (e) {
+                showCustomModal("ত্রুটি", "আবেদন পাঠানো সম্ভব হয়নি।");
+            }
+        }
+
+        function renderVolMySubmittedLocations() {
+            const container = document.getElementById("volMySubmittedLocationsList");
+            if (!container || !globalUserData) return;
+
+            const myLocs = Object.values(pendingVolunteerLocations || {})
+                .filter(l => l && l.volunteerId === globalUserData.id)
+                .sort((a, b) => {
+                    const idA = parseInt((a.id || "").replace("PLOC-", ""), 10) || 0;
+                    const idB = parseInt((b.id || "").replace("PLOC-", ""), 10) || 0;
+                    return idB - idA;
+                });
+
+            if (myLocs.length === 0) {
+                container.innerHTML = `<p style="font-size:13px; color:var(--muted); text-align:center; margin:0;">আপনি এখনো কোনো নতুন উপজেলা বা ইউনিয়ন প্রস্তাব করেননি।</p>`;
+                return;
+            }
+
+            container.innerHTML = myLocs.map(l => {
+                const isApproved = l.status === "approved";
+                const pill = isApproved
+                    ? `<span class="status-pill-approved">✅ অনুমোদিত</span>`
+                    : `<span class="status-pill-pending">⏳ অনুমোদনের অপেক্ষায়</span>`;
+                const title = l.type === "upazila"
+                    ? `উপজেলা: ${l.upazilaName} (জেলা: ${l.distName})`
+                    : `ইউনিয়ন: ${l.unionName} (উপজেলা: ${l.upazilaName}, জেলা: ${l.distName})`;
+                return `
+                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid ${isApproved ? 'var(--success)' : 'var(--purple)'}; padding:9px 12px; border-radius:9px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <span style="font-size:13.5px; font-weight:600; color:var(--dark);">${title}</span>
+                        ${pill}
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // ==================== লোকেশন ড্রপডাউন হেল্পার ====================
+        function getUniqueDistrictsFromLocations() {
+            const map = new Map();
+            Object.values(globalLocations).forEach(distObj => {
+                if (!distObj || !distObj.name) return;
+                const clean = cleanLocationText(distObj.name);
+                const k = normalizeLocationKey(clean);
+                if (k && !map.has(k)) map.set(k, clean);
+            });
+            return Array.from(map.values()).sort((a, b) => a.localeCompare(b, 'bn'));
+        }
+
+        function getUniqueUpazilasFromLocations(districtName = "") {
+            const targetKey = normalizeLocationKey(districtName);
+            const map = new Map();
+            Object.values(globalLocations).forEach(distObj => {
+                if (!distObj || !distObj.name) return;
+                if (!targetKey || normalizeLocationKey(distObj.name) === targetKey) {
+                    Object.values(distObj.upazilas || {}).forEach(u => {
+                        if (!u || !u.name) return;
+                        const clean = cleanLocationText(u.name);
+                        const k = normalizeLocationKey(clean);
+                        if (k && !map.has(k)) map.set(k, clean);
+                    });
+                }
+            });
+            return Array.from(map.values()).sort((a, b) => a.localeCompare(b, 'bn'));
+        }
+
+        function getUniqueUnionsFromLocations(districtName = "", upazilaName = "") {
+            const targetDistKey = normalizeLocationKey(districtName);
+            const targetUpzKey = normalizeLocationKey(upazilaName);
+            const map = new Map();
+            Object.values(globalLocations).forEach(distObj => {
+                if (!distObj || !distObj.name) return;
+                if (!targetDistKey || normalizeLocationKey(distObj.name) === targetDistKey) {
+                    Object.values(distObj.upazilas || {}).forEach(u => {
+                        if (!u || !u.name) return;
+                        if (!targetUpzKey || normalizeLocationKey(u.name) === targetUpzKey) {
+                            Object.values(u.unions || {}).forEach(unVal => {
+                                const raw = typeof unVal === "string" ? unVal : (unVal && unVal.name ? unVal.name : "");
+                                const clean = cleanLocationText(raw);
+                                const k = normalizeLocationKey(clean);
+                                if (k && !map.has(k)) map.set(k, clean);
+                            });
+                        }
+                    });
+                }
+            });
+            return Array.from(map.values()).sort((a, b) => a.localeCompare(b, 'bn'));
+        }
+
+        // ==================== নিবন্ধন, লগিন ও পাসওয়ার্ড ====================
+        function checkProfession(selectId, fieldsId) {
+            const prof = document.getElementById(selectId).value;
+            document.getElementById(fieldsId).style.display = (prof === "শিক্ষার্থী") ? "block" : "none";
+        }
+
+        async function openRegistrationScreen() {
+            showScreen('registrationScreen');
+            try {
+                const freshLocs = await fbGet('locations');
+                if (freshLocs) globalLocations = freshLocs;
+            } catch (e) {}
+            populateRegistrationDistricts();
+        }
+
+        function populateRegistrationDistricts() {
+            const distSelect = document.getElementById("regDistrict");
+            if (!distSelect) return;
+            const districts = getUniqueDistrictsFromLocations();
+            distSelect.innerHTML = `<option value="">জেলা নির্বাচন করুন...</option>` +
+                districts.map(d => `<option value="${escapeQuotes(d)}">${d}</option>`).join("");
+            document.getElementById("regUpazila").innerHTML = `<option value="">আগে জেলা নির্বাচন করুন</option>`;
+            document.getElementById("regUnion").innerHTML = `<option value="">আগে উপজেলা নির্বাচন করুন</option>`;
+        }
+
+        function onRegDistrictChange() {
+            const selectedDist = document.getElementById("regDistrict").value;
+            const upzSelect = document.getElementById("regUpazila");
+            const upazilas = getUniqueUpazilasFromLocations(selectedDist);
+            upzSelect.innerHTML = `<option value="">উপজেলা / থানা নির্বাচন করুন...</option>` +
+                upazilas.map(u => `<option value="${escapeQuotes(u)}">${u}</option>`).join("");
+            document.getElementById("regUnion").innerHTML = `<option value="">আগে উপজেলা নির্বাচন করুন</option>`;
+        }
+
+        function onRegUpazilaChange() {
+            const selectedDist = document.getElementById("regDistrict").value;
+            const selectedUpz = document.getElementById("regUpazila").value;
+            const unionSelect = document.getElementById("regUnion");
+            const unions = getUniqueUnionsFromLocations(selectedDist, selectedUpz);
+            unionSelect.innerHTML = `<option value="">ইউনিয়ন / পৌরসভা নির্বাচন করুন...</option>` +
+                unions.map(un => `<option value="${escapeQuotes(un)}">${un}</option>`).join("");
+        }
+
+        function handleRegImageSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                regSelectedFile = file;
+                document.getElementById("profilePreview").src = URL.createObjectURL(file);
+            }
+        }
+
+        async function submitRegistration() {
+            const name = document.getElementById("regName").value.trim();
+            const fName = document.getElementById("regFName").value.trim();
+            const district = cleanLocationText(document.getElementById("regDistrict").value);
+            const upazila = cleanLocationText(document.getElementById("regUpazila").value);
+            const union = cleanLocationText(document.getElementById("regUnion").value);
+            const village = cleanLocationText(document.getElementById("regVillage").value);
+            const ward = document.getElementById("regWard").value.trim();
+            const fullAddress = document.getElementById("regFullAddress").value.trim();
+            const profession = document.getElementById("regProfession").value;
+            const studentClass = document.getElementById("regClass").value.trim();
+            const institute = document.getElementById("regInstitute").value.trim();
+            const group = document.getElementById("regGroup").value;
+            const lastDonationDate = document.getElementById("regLastDonationDate").value;
+            const favColor = cleanLocationText(document.getElementById("regFavColor").value);
+            const phone = document.getElementById("regPhone").value.replace(/\s+/g, "").trim();
+            const password = document.getElementById("regPassword").value.trim() || DEFAULT_PIN;
+
+            if (!name || !phone || !group || !district || !upazila || !union || !favColor) {
+                showCustomModal("সতর্কতা", "দয়া করে নাম, জেলা, উপজেলা, ইউনিয়ন, রক্তের গ্রুপ, প্রিয় রংয়ের নাম এবং মোবাইল নাম্বার পূরণ করুন।");
+                return;
+            }
+
+            const btn = document.getElementById("regSubmitBtn");
+            btn.disabled = true;
+            showCustomModal("অপেক্ষা করুন", "আপনার তথ্য ও ছবি সার্ভারে সংরক্ষণ হচ্ছে...");
+
+            try {
+                const [usersRes, globalMsgRes, reqsRes] = await Promise.all([
+                    fbGet('users'),
+                    fbGet('messages/global'),
+                    fbGet('bloodRequests')
+                ]);
+
+                if (usersRes) {
+                    const alreadyExists = Object.values(usersRes).some(u => (u.phone || "").replace(/\s+/g, "") === phone);
+                    if (alreadyExists) {
+                        btn.disabled = false;
+                        showCustomModal("সতর্কতা", "এই মোবাইল নাম্বার দিয়ে ইতিপূর্বে নিবন্ধন করা হয়েছে। দয়া করে লগিন করুন।");
+                        return;
+                    }
+                }
+
+                let photoUrl = DEFAULT_AVATAR;
+                if (regSelectedFile) {
+                    photoUrl = await uploadToImgBB(regSelectedFile, 600, 0.8);
+                }
+
+                const existingIds = [];
+                if (usersRes) {
+                    Object.values(usersRes).forEach(u => {
+                        const uId = u.id || "";
+                        if (uId.startsWith("MKF-")) {
+                            const num = parseInt(uId.replace("MKF-", ""), 10);
+                            if (!isNaN(num)) existingIds.push(num);
+                        }
+                    });
+                }
+                let nextNum = 1;
+                existingIds.sort((a, b) => a - b);
+                for (let i = 0; i < existingIds.length; i++) {
+                    if (existingIds[i] === nextNum) nextNum++;
+                    else break;
+                }
+                const memberId = "MKF-" + String(nextNum).padStart(4, '0');
+
+                const existingReadMsgs = ["dummy"];
+                if (globalMsgRes) Object.values(globalMsgRes).forEach(m => { if (m.id) existingReadMsgs.push(m.id); });
+
+                const existingDismissedReqs = ["dummy"];
+                if (reqsRes) Object.values(reqsRes).forEach(r => { if (r.id) existingDismissedReqs.push(r.id); });
+
+                const userData = {
+                    id: memberId,
+                    name: name,
+                    designation: "স্বেচ্ছাসেবক",
+                    isVolunteer: true,
+                    phone: phone,
+                    password: password,
+                    fName: fName,
+                    district: district,
+                    upazila: upazila,
+                    union: union,
+                    village: village,
+                    ward: ward,
+                    fullAddress: fullAddress,
+                    profession: profession,
+                    studentClass: studentClass,
+                    institute: institute,
+                    group: group,
+                    lastDonationDate: lastDonationDate || "",
+                    favColor: favColor,
+                    photo: photoUrl,
+                    smartIdAccess: false,
+                    dismissedRequests: existingDismissedReqs,
+                    readMessages: existingReadMsgs,
+                    deletedMessages: ["dummy"],
+                    joinedAt: new Date().toLocaleDateString('en-GB')
+                };
+
+                await fbPut(`users/${memberId}`, userData);
+
+                globalUserData = userData;
+                localStorage.setItem("loggedInUserId", memberId);
+                btn.disabled = false;
+                closeModal();
+                await enterConsentOrDashboard();
+            } catch (err) {
+                btn.disabled = false;
+                showCustomModal("ত্রুটি", "নিবন্ধন সম্পন্ন করা যায়নি। ইন্টারনেট সংযোগ চেক করে আবার চেষ্টা করুন।");
+            }
+        }
+
+        async function processLogin() {
+            const phone = document.getElementById("loginPhone").value.replace(/\s+/g, "").trim();
+            const pass = document.getElementById("loginPassword").value.trim();
+
+            if (!phone || !pass) {
+                showCustomModal("সতর্কতা", "মোবাইল নাম্বার ও পাসওয়ার্ড লিখুন।");
+                return;
+            }
+
+            showCustomModal("অপেক্ষা করুন", "লগিন যাচাই হচ্ছে...");
+            try {
+                const usersRes = await fbGet('users');
+                if (usersRes) {
+                    const matchedKey = Object.keys(usersRes).find(k => (usersRes[k].phone || "").replace(/\s+/g, "") === phone);
+                    if (matchedKey) {
+                        const userObj = usersRes[matchedKey];
+                        if (userObj.password === pass) {
+                            globalUserData = userObj;
+                            localStorage.setItem("loggedInUserId", userObj.id || matchedKey);
+                            closeModal();
+                            await enterConsentOrDashboard();
+                            return;
+                        } else {
+                            showCustomModal("ভুল তথ্য", "পাসওয়ার্ড সঠিক নয়। ভুলে গেলে নিচের রিসেট অপশন ব্যবহার করুন।");
+                            return;
+                        }
+                    }
+                }
+                showCustomModal("ভুল তথ্য", "এই মোবাইল নাম্বারে কোনো একাউন্ট পাওয়া যায়নি।");
+            } catch (e) {
+                showCustomModal("ত্রুটি", "সার্ভারের সাথে সংযোগ বিচ্ছিন্ন। আবার চেষ্টা করুন।");
+            }
+        }
+
+        async function processForgotPassword() {
+            const phone = document.getElementById("resetPhone").value.replace(/\s+/g, "").trim();
+            const favColor = normalizeLocationKey(document.getElementById("resetFavColor").value);
+            const newPass = document.getElementById("resetNewPassword").value.trim();
+            const confirmPass = document.getElementById("resetConfirmPassword").value.trim();
+
+            if (!phone || !favColor || !newPass || !confirmPass) {
+                showCustomModal("সতর্কতা", "মোবাইল নাম্বার, প্রিয় রংয়ের নাম এবং নতুন পাসওয়ার্ড পূরণ করুন।");
+                return;
+            }
+            if (newPass !== confirmPass) {
+                showCustomModal("সতর্কতা", "নতুন পাসওয়ার্ড দুটি মিলছে না!");
+                return;
+            }
+
+            showCustomModal("অপেক্ষা করুন", "তথ্য যাচাই করা হচ্ছে...");
+            try {
+                const usersRes = await fbGet('users');
+                if (usersRes) {
+                    const matchedKey = Object.keys(usersRes).find(k => {
+                        const u = usersRes[k];
+                        if ((u.phone || "").replace(/\s+/g, "") !== phone) return false;
+                        const savedColor = normalizeLocationKey(u.favColor || "");
+                        if (savedColor) return savedColor === favColor;
+                        return String(u.govtIdNumber || "").trim().toLowerCase() === favColor;
+                    });
+                    if (matchedKey) {
+                        await fbPatch(`users/${matchedKey}`, {
+                            password: newPass,
+                            favColor: cleanLocationText(document.getElementById("resetFavColor").value)
+                        });
+                        showCustomModal("সফল!", "আপনার পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে। এখন নতুন পাসওয়ার্ড দিয়ে লগিন করুন।");
+                        setTimeout(() => {
+                            closeModal();
+                            showScreen("loginScreen");
+                        }, 1800);
+                        return;
+                    }
+                }
+                showCustomModal("ভুল তথ্য", "মোবাইল নাম্বার অথবা প্রিয় রংয়ের নাম মেলেনি!");
+            } catch (e) {
+                showCustomModal("ত্রুটি", "পাসওয়ার্ড পরিবর্তন করা সম্ভব হয়নি।");
+            }
+        }
+
+        async function changeUserPassword() {
+            if (!globalUserData) return;
+            const oldPass = document.getElementById("oldPasswordInput").value.trim();
+            const newPass = document.getElementById("newPasswordInput").value.trim();
+            const confirmPass = document.getElementById("confirmNewPasswordInput").value.trim();
+
+            if (!oldPass || !newPass || !confirmPass) {
+                showCustomModal("সতর্কতা", "বর্তমান ও নতুন পাসওয়ার্ড লিখুন।");
+                return;
+            }
+            if (oldPass !== globalUserData.password) {
+                showCustomModal("ভুল পাসওয়ার্ড", "আপনার বর্তমান পাসওয়ার্ডটি সঠিক নয়!");
+                return;
+            }
+            if (newPass !== confirmPass) {
+                showCustomModal("সতর্কতা", "নতুন পাসওয়ার্ড দুটি মিলছে না!");
+                return;
+            }
+
+            showCustomModal("অপেক্ষা করুন", "পাসওয়ার্ড আপডেট হচ্ছে...");
+            try {
+                await fbPatch(`users/${globalUserData.id}`, { password: newPass });
+                globalUserData.password = newPass;
+                document.getElementById("oldPasswordInput").value = "";
+                document.getElementById("newPasswordInput").value = "";
+                document.getElementById("confirmNewPasswordInput").value = "";
+                showCustomModal("সফল!", "আপনার পাসওয়ার্ড সফলভাবে পরিবর্তিত হয়েছে।");
+            } catch (e) {
+                showCustomModal("ত্রুটি", "পাসওয়ার্ড আপডেট ব্যর্থ হয়েছে।");
+            }
+        }
+
+        function logout() {
+            if (globalUserData) {
+                fbDelete(`onlineUsers/${globalUserData.id}`).catch(() => {});
+                sessionStorage.removeItem(`mkf_vol_consented_${globalUserData.id}`);
+            }
+            localStorage.removeItem("loggedInUserId");
+            globalUserData = null;
+            if (syncInterval) clearInterval(syncInterval);
+            document.getElementById("headerActions").style.display = "none";
+            showScreen("authScreen");
+        }
+
+        // ==================== প্রোফাইল, ১০০% পূর্ণতা, স্মার্ট আইডি কার্ড ও প্রশংসাপত্র ====================
+        function loadFullProfileData() {
+            if (!globalUserData) return;
+            const { committeeRoles, areaLabel } = getVolunteerAssignedCommitteesAndAreas();
+            const displayRole = committeeRoles.length > 0
+                ? committeeRoles.join(" | ")
+                : (globalUserData.designation || "স্বেচ্ছাসেবক");
+
+            const comp = calculateProfileCompletion(globalUserData);
+            const missingText = comp.missing.length > 0
+                ? `<p style="font-size:12px; color:#b45309; margin:6px 0 0;">বাকি তথ্য: ${comp.missing.join(", ")}</p>`
+                : `<p style="font-size:12.5px; color:var(--success); font-weight:700; margin:6px 0 0;">🎉 আপনার স্বেচ্ছাসেবক প্রোফাইল ১০০% সম্পূর্ণ!</p>`;
+
+            const html = `
+                <div style="text-align: center; margin-bottom: 16px;">
+                    <img src="${globalUserData.photo || DEFAULT_AVATAR}" onerror="this.src='${DEFAULT_AVATAR}'" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 5px 15px rgba(0,121,107,0.3);">
+                    <h2 style="margin: 12px 0 4px; color: var(--teal); font-size: 23px;">${globalUserData.name}</h2>
+                    <p style="margin: 0; font-size: 13px; color: #0f172a; font-weight: 700; background: #e0f2f1; display: inline-block; padding: 4px 14px; border-radius: 20px;">ID: ${globalUserData.id} | ${displayRole}</p>
+
+                    <div class="completion-box">
+                        <div class="completion-header">
+                            <span>প্রোফাইল পূর্ণতা</span>
+                            <span style="color:${comp.percent === 100 ? 'var(--success)' : 'var(--warning)'};">${comp.percent}%</span>
+                        </div>
+                        <div class="completion-track">
+                            <div class="completion-fill" style="width:${comp.percent}%;"></div>
+                        </div>
+                        ${missingText}
+                    </div>
+                </div>
+
+                <div class="info-container">
+                    <div class="info-row"><span class="info-label">দায়িত্বপ্রাপ্ত এলাকা:</span> <span class="info-value" style="color:var(--teal); font-weight:700;">${areaLabel}</span></div>
+                    <div class="info-row"><span class="info-label">পিতার নাম:</span> <span class="info-value">${globalUserData.fName || '-'}</span></div>
+                    <div class="info-row"><span class="info-label">জেলা:</span> <span class="info-value">${cleanLocationText(globalUserData.district) || '-'}</span></div>
+                    <div class="info-row"><span class="info-label">উপজেলা:</span> <span class="info-value">${cleanLocationText(globalUserData.upazila) || '-'}</span></div>
+                    <div class="info-row"><span class="info-label">ইউনিয়ন:</span> <span class="info-value">${cleanLocationText(globalUserData.union) || '-'}</span></div>
+                    <div class="info-row"><span class="info-label">গ্রাম:</span> <span class="info-value">${globalUserData.village || '-'}</span></div>
+                    <div class="info-row"><span class="info-label">রক্তের গ্রুপ:</span> <span class="info-value" style="color:var(--primary); font-weight:800; font-size:17px;">${globalUserData.group}</span></div>
+                    <div class="info-row"><span class="info-label">সর্বশেষ রক্তদান:</span> <span class="info-value" style="color:var(--success); font-weight:700;">${globalUserData.lastDonationDate || 'দেওয়া নেই'}</span></div>
+                    <div class="info-row"><span class="info-label">দক্ষতা ও অভিজ্ঞতা:</span> <span class="info-value">${globalUserData.skillsExperience || 'যুক্ত করা হয়নি'}</span></div>
+                    <div class="info-row"><span class="info-label">${globalUserData.idType || 'NID/জন্ম নিবন্ধন'}:</span> <span class="info-value">${globalUserData.govtIdNumber || 'যুক্ত করা হয়নি'}</span></div>
+                    <div class="info-row"><span class="info-label">জরুরি অভিভাবক/আত্মীয়:</span> <span class="info-value">${globalUserData.emergencyContact || 'যুক্ত করা হয়নি'}</span></div>
+                    <div class="info-row"><span class="info-label">মোবাইল:</span> <span class="info-value">${globalUserData.phone}</span></div>
+                </div>
+            `;
+            document.getElementById("userProfileCard").innerHTML = html;
+        }
+
+        function generateSmartIdCard() {
+            if (!globalUserData) return;
+            const container = document.getElementById("smartIdCardContainer");
+            const { committeeRoles } = getVolunteerAssignedCommitteesAndAreas();
+            const cardRole = committeeRoles.length > 0 ? committeeRoles[0] : (globalUserData.designation || "স্বেচ্ছাসেবক");
+            const locationText = [cleanLocationText(globalUserData.union), cleanLocationText(globalUserData.upazila), cleanLocationText(globalUserData.district)].filter(Boolean).join(", ");
+
+            container.innerHTML = `
+                <div class="smart-id-wrapper printable-area">
+                    <div class="smart-id-preview-box">
+                        <div class="smart-id-top">
+                            <img src="${globalSiteLogo}" class="smart-id-logo-badge site-logo-img" onerror="handleLogoImgError(this)">
+                            <h3>মানব কল্যাণ ফোরাম</h3>
+                            <p>স্বেচ্ছাসেবী ও রক্তদানকারী অরাজনৈতিক প্রতিষ্ঠান</p>
+                        </div>
+                        <img src="${globalUserData.photo || DEFAULT_AVATAR}" onerror="this.src='${DEFAULT_AVATAR}'" class="smart-id-avatar">
+                        <div class="smart-id-body">
+                            <h2 class="smart-id-name">${globalUserData.name}</h2>
+                            <div class="smart-id-role">${cardRole} | ID: ${globalUserData.id}</div><br>
+                            <div class="smart-id-blood">🩸 রক্তের গ্রুপ: ${globalUserData.group}</div>
+                            <div class="smart-id-table">
+                                <div><strong>পিতার নাম:</strong><span>${globalUserData.fName || '-'}</span></div>
+                                <div><strong>মোবাইল:</strong><span>${globalUserData.phone}</span></div>
+                                <div><strong>জরুরি যোগাযোগ:</strong><span>${globalUserData.emergencyContact || '-'}</span></div>
+                                <div><strong>ঠিকানা:</strong><span>${locationText || '-'}</span></div>
+                            </div>
+                        </div>
+                        <div class="smart-id-footer">স্বেচ্ছায় রক্তদান করুন, মানবতার সেবায় এগিয়ে আসুন</div>
+                    </div>
+                </div>
+                <div class="certificate-actions no-print">
+                    <button class="submit-btn" style="background:var(--teal); flex:1;" onclick="downloadSmartIdCardPng()">📥 কার্ড ডাউনলোড (PNG)</button>
+                    <button class="submit-btn" style="background:var(--secondary); flex:1;" onclick="window.print()">🖨️ প্রিন্ট / PDF</button>
+                </div>
+            `;
+        }
+
+        function hideSmartIdCard() {
+            document.getElementById("smartIdCardContainer").innerHTML = "";
+        }
+
+        async function downloadSmartIdCardPng() {
+            if (!globalUserData) return;
+            showCustomModal("অপেক্ষা করুন", "স্মার্ট আইডি কার্ড তৈরি হচ্ছে...");
+            const { committeeRoles } = getVolunteerAssignedCommitteesAndAreas();
+            const cardRole = committeeRoles.length > 0 ? committeeRoles[0] : (globalUserData.designation || "স্বেচ্ছাসেবক");
+
+            const canvas = document.createElement("canvas");
+            canvas.width = 660;
+            canvas.height = 1060;
+            const ctx = canvas.getContext("2d");
+
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, 255);
+            grad.addColorStop(0, "#00796b");
+            grad.addColorStop(1, "#1565c0");
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, 250);
+
+            const drawCardContentAndSave = () => {
+                ctx.fillStyle = "#ffffff";
+                ctx.textAlign = "center";
+                ctx.font = "bold 35px sans-serif";
+                ctx.fillText("মানব কল্যাণ ফোরাম", canvas.width / 2, 118);
+
+                ctx.font = "17px sans-serif";
+                ctx.fillStyle = "rgba(255,255,255,0.92)";
+                ctx.fillText("স্বেচ্ছাসেবী ও রক্তদানকারী অরাজনৈতিক প্রতিষ্ঠান", canvas.width / 2, 150);
+
+                ctx.font = "bold 19px sans-serif";
+                ctx.fillStyle = "#fde047";
+                ctx.fillText("VOLUNTEER IDENTITY CARD", canvas.width / 2, 182);
+
+                ctx.fillStyle = "#1e293b";
+                ctx.font = "bold 34px sans-serif";
+                ctx.fillText(globalUserData.name, canvas.width / 2, 438);
+
+                ctx.fillStyle = "#e0f2f1";
+                ctx.fillRect(110, 458, 440, 42);
+                ctx.fillStyle = "#00796b";
+                ctx.font = "bold 20px sans-serif";
+                ctx.fillText(`${cardRole}  |  ID: ${globalUserData.id}`, canvas.width / 2, 486);
+
+                ctx.fillStyle = "#fee2e2";
+                ctx.fillRect(190, 516, 280, 46);
+                ctx.fillStyle = "#d32f2f";
+                ctx.font = "bold 24px sans-serif";
+                ctx.fillText(`রক্তের গ্রুপ: ${globalUserData.group}`, canvas.width / 2, 547);
+
+                ctx.textAlign = "left";
+                const startX = 65;
+                let y = 622;
+                const lineGap = 52;
+                const rows = [
+                    ["পিতার নাম:", globalUserData.fName || "-"],
+                    ["মোবাইল নং:", globalUserData.phone || "-"],
+                    ["জরুরি নম্বর:", globalUserData.emergencyContact || "-"],
+                    ["জেলা:", cleanLocationText(globalUserData.district) || "-"],
+                    ["উপজেলা:", cleanLocationText(globalUserData.upazila) || "-"],
+                    ["ইউনিয়ন:", cleanLocationText(globalUserData.union) || "-"]
+                ];
+
+                rows.forEach(([label, val]) => {
+                    ctx.fillStyle = "#475569";
+                    ctx.font = "bold 21px sans-serif";
+                    ctx.fillText(label, startX, y);
+
+                    ctx.fillStyle = "#0f172a";
+                    ctx.font = "21px sans-serif";
+                    ctx.fillText(String(val).slice(0, 28), startX + 165, y);
+
+                    ctx.strokeStyle = "#e2e8f0";
+                    ctx.beginPath();
+                    ctx.moveTo(startX, y + 14);
+                    ctx.lineTo(canvas.width - startX, y + 14);
+                    ctx.stroke();
+                    y += lineGap;
+                });
+
+                ctx.fillStyle = "#d32f2f";
+                ctx.fillRect(0, 985, canvas.width, 75);
+                ctx.fillStyle = "#ffffff";
+                ctx.textAlign = "center";
+                ctx.font = "bold 20px sans-serif";
+                ctx.fillText("স্বেচ্ছায় রক্তদান করুন, মানবতার সেবায় এগিয়ে আসুন", canvas.width / 2, 1030);
+
+                const link = document.createElement("a");
+                link.download = `${globalUserData.id}-Volunteer-ID-Card.png`;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+                closeModal();
+            };
+
+            const drawAvatar = () => {
+                const avatarImg = new Image();
+                avatarImg.crossOrigin = "anonymous";
+                avatarImg.onload = function() {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(canvas.width / 2, 285, 102, 0, Math.PI * 2);
+                    ctx.fillStyle = "#ffffff";
+                    ctx.fill();
+                    ctx.clip();
+                    ctx.drawImage(avatarImg, canvas.width / 2 - 96, 285 - 96, 192, 192);
+                    ctx.restore();
+                    drawCardContentAndSave();
+                };
+                avatarImg.onerror = () => drawCardContentAndSave();
+                avatarImg.src = globalUserData.photo || DEFAULT_AVATAR;
+            };
+
+            const logoImg = new Image();
+            logoImg.crossOrigin = "anonymous";
+            logoImg.onload = function() {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(canvas.width / 2, 46, 32, 0, Math.PI * 2);
+                ctx.fillStyle = "#ffffff";
+                ctx.fill();
+                ctx.clip();
+                ctx.drawImage(logoImg, canvas.width / 2 - 30, 16, 60, 60);
+                ctx.restore();
+                drawAvatar();
+            };
+            logoImg.onerror = () => drawAvatar();
+            logoImg.src = globalSiteLogo;
+        }
+
+        function generateCertificate() {
+            const date = document.getElementById("certDonationDate").value;
+            const cBox = document.getElementById("certificateContainer");
+            if (!date) {
+                showCustomModal("সতর্কতা", "দয়া করে রক্তদানের তারিখ নির্বাচন করুন।");
+                return;
+            }
+            const locText = [cleanLocationText(globalUserData.upazila), cleanLocationText(globalUserData.district)].filter(Boolean).join(", ");
+            cBox.innerHTML = `
+                <div class="certificate-box printable-area">
+                    <div>
+                        <img src="${globalSiteLogo}" class="site-logo-img" style="width:52px; height:52px; border-radius:50%; object-fit:cover; margin-bottom:6px; border:2px solid var(--teal);" onerror="handleLogoImgError(this)">
+                        <h3 style="margin:0; color:var(--teal);">মানব কল্যাণ ফোরাম</h3>
+                        <p style="margin:2px 0; font-size:12.5px; color:var(--muted);">${locText || 'স্বেচ্ছাসেবী ও রক্তদানকারী প্রতিষ্ঠান'}</p>
+                        <h2 style="margin:14px 0 6px 0; color:var(--primary);">রক্তদান প্রশংসাপত্র</h2>
+                        <img src="${globalUserData.photo || DEFAULT_AVATAR}" onerror="this.src='${DEFAULT_AVATAR}'" style="width: 85px; height: 85px; border-radius: 50%; border: 3px solid var(--teal); margin: 10px auto; object-fit: cover;">
+                        <p style="font-size:14px; margin:5px 0;">এই প্রশংসাপত্র প্রদান করা হচ্ছে যে,</p>
+                        <h3 style="color:var(--primary); margin:5px 0; font-size:21px;">${globalUserData.name}</h3>
+                        <p style="font-size:14px; margin:5px 0;">সদস্য আইডি: <b>${globalUserData.id}</b> | রক্তের গ্রুপ: <b>${globalUserData.group}</b></p>
+                        <p style="font-size:13.5px; color:#334155; line-height:1.55; margin:10px 0;">তিনি স্বেচ্ছায় ও হাসিমুখে রক্তদান করে মানবতার কল্যাণে অনন্য অবদান রেখেছেন।</p>
+                        <p style="font-size:13px; margin-top:14px; color:#475569; font-weight:700;">রক্তদানের তারিখ: ${date}</p>
+                    </div>
+                </div>
+                <div class="certificate-actions no-print">
+                    <button class="submit-btn" style="background:var(--teal); flex:1;" onclick="window.print()">📥 পিডিএফ / প্রিন্ট করুন</button>
+                    <button class="submit-btn" style="background:#64748b; flex:1;" onclick="hideCertificate()">✖ হাইড করুন</button>
+                </div>
+            `;
+        }
+
+        function hideCertificate() {
+            document.getElementById("certificateContainer").innerHTML = "";
+            document.getElementById("certDonationDate").value = "";
+        }
+
+        function openEditProfile() {
+            if (!globalUserData) return;
+            editSelectedFile = null;
+            document.getElementById("editProfilePreview").src = globalUserData.photo || DEFAULT_AVATAR;
+            document.getElementById("editName").value = globalUserData.name || "";
+            document.getElementById("editDesignation").value = globalUserData.designation || "স্বেচ্ছাসেবক";
+            document.getElementById("editFName").value = globalUserData.fName || "";
+
+            const userDist = cleanLocationText(globalUserData.district);
+            const districts = getUniqueDistrictsFromLocations();
+            if (userDist && !districts.some(d => normalizeLocationKey(d) === normalizeLocationKey(userDist))) {
+                districts.unshift(userDist);
+            }
+            const distSelect = document.getElementById("editDistrict");
+            distSelect.innerHTML = `<option value="">জেলা নির্বাচন করুন...</option>` +
+                districts.map(d => `<option value="${escapeQuotes(d)}">${d}</option>`).join("");
+            if (userDist) {
+                const matchedD = districts.find(d => normalizeLocationKey(d) === normalizeLocationKey(userDist));
+                distSelect.value = matchedD || userDist;
+            }
+            onEditDistrictChange(true);
+
+            document.getElementById("editVillage").value = globalUserData.village || "";
+            document.getElementById("editGroup").value = globalUserData.group || "A+";
+            document.getElementById("editLastDonationDate").value = globalUserData.lastDonationDate || "";
+            document.getElementById("editSkillsExperience").value = globalUserData.skillsExperience || "";
+
+            const idTypeVal = globalUserData.idType || "ভোটার আইডি";
+            document.querySelectorAll('input[name="editIdType"]').forEach(r => { r.checked = (r.value === idTypeVal); });
+            document.getElementById("editGovtIdNumber").value = (globalUserData.govtIdNumber && globalUserData.govtIdNumber !== "-") ? globalUserData.govtIdNumber : "";
+            document.getElementById("editEmergencyContact").value = globalUserData.emergencyContact || "";
+            document.getElementById("editFavColor").value = globalUserData.favColor || "";
+            document.getElementById("editPhone").value = globalUserData.phone || "";
+
+            document.getElementById("oldPasswordInput").value = "";
+            document.getElementById("newPasswordInput").value = "";
+            document.getElementById("confirmNewPasswordInput").value = "";
+
+            showScreen('editProfileScreen');
+        }
+
+        function onEditDistrictChange(preserveExisting = false) {
+            const selectedDist = document.getElementById("editDistrict").value;
+            const upzSelect = document.getElementById("editUpazila");
+            const upazilas = getUniqueUpazilasFromLocations(selectedDist);
+
+            const existingUpz = preserveExisting ? cleanLocationText(globalUserData.upazila) : "";
+            if (existingUpz && !upazilas.some(u => normalizeLocationKey(u) === normalizeLocationKey(existingUpz))) {
+                upazilas.unshift(existingUpz);
+            }
+            upzSelect.innerHTML = `<option value="">উপজেলা / থানা নির্বাচন করুন...</option>` +
+                upazilas.map(u => `<option value="${escapeQuotes(u)}">${u}</option>`).join("");
+            if (existingUpz) {
+                const matchedU = upazilas.find(u => normalizeLocationKey(u) === normalizeLocationKey(existingUpz));
+                upzSelect.value = matchedU || existingUpz;
+            }
+            onEditUpazilaChange(preserveExisting);
+        }
+
+        function onEditUpazilaChange(preserveExisting = false) {
+            const selectedDist = document.getElementById("editDistrict").value;
+            const selectedUpz = document.getElementById("editUpazila").value;
+            const unionSelect = document.getElementById("editUnion");
+            const unions = getUniqueUnionsFromLocations(selectedDist, selectedUpz);
+
+            const existingUnion = preserveExisting ? cleanLocationText(globalUserData.union) : "";
+            if (existingUnion && !unions.some(un => normalizeLocationKey(un) === normalizeLocationKey(existingUnion))) {
+                unions.unshift(existingUnion);
+            }
+            unionSelect.innerHTML = `<option value="">ইউনিয়ন / পৌরসভা নির্বাচন করুন...</option>` +
+                unions.map(un => `<option value="${escapeQuotes(un)}">${un}</option>`).join("");
+            if (existingUnion) {
+                const matchedUn = unions.find(un => normalizeLocationKey(un) === normalizeLocationKey(existingUnion));
+                unionSelect.value = matchedUn || existingUnion;
+            }
+        }
+
+        function handleEditImageSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                editSelectedFile = file;
+                document.getElementById("editProfilePreview").src = URL.createObjectURL(file);
+            }
+        }
+
+        async function saveEditedProfile() {
+            if (!globalUserData) return;
+            const btn = document.getElementById("saveEditProfileBtn");
+            btn.disabled = true;
+            showCustomModal("অপেক্ষা করুন", "প্রোফাইল আপডেট হচ্ছে...");
+
+            try {
+                let photoUrl = globalUserData.photo || DEFAULT_AVATAR;
+                if (editSelectedFile) {
+                    photoUrl = await uploadToImgBB(editSelectedFile, 600, 0.8);
+                }
+
+                const selectedIdType = document.querySelector('input[name="editIdType"]:checked')?.value || "ভোটার আইডি";
+
+                globalUserData.name = document.getElementById("editName").value.trim();
+                globalUserData.fName = document.getElementById("editFName").value.trim();
+                globalUserData.district = cleanLocationText(document.getElementById("editDistrict").value);
+                globalUserData.upazila = cleanLocationText(document.getElementById("editUpazila").value);
+                globalUserData.union = cleanLocationText(document.getElementById("editUnion").value);
+                globalUserData.village = cleanLocationText(document.getElementById("editVillage").value);
+                globalUserData.group = document.getElementById("editGroup").value;
+                globalUserData.lastDonationDate = document.getElementById("editLastDonationDate").value;
+                globalUserData.skillsExperience = document.getElementById("editSkillsExperience").value.trim();
+                globalUserData.idType = selectedIdType;
+                globalUserData.govtIdNumber = document.getElementById("editGovtIdNumber").value.trim();
+                globalUserData.emergencyContact = document.getElementById("editEmergencyContact").value.trim();
+                globalUserData.favColor = cleanLocationText(document.getElementById("editFavColor").value);
+                globalUserData.phone = document.getElementById("editPhone").value.replace(/\s+/g, "").trim();
+                globalUserData.photo = photoUrl;
+
+                await fbPut(`users/${globalUserData.id}`, globalUserData);
+                allUsersData[globalUserData.id] = globalUserData;
+                renderVolunteerDashboard();
+
+                btn.disabled = false;
+                showCustomModal("সফল!", "আপনার স্বেচ্ছাসেবক প্রোফাইল সফলভাবে আপডেট হয়েছে।");
+                showScreen('profileScreen');
+            } catch (e) {
+                btn.disabled = false;
+                showCustomModal("ত্রুটি", "প্রোফাইল সেভ করা সম্ভব হয়নি।");
+            }
+        }
+
+        // ==================== ইনবক্স ও ডাইরেক্ট SMS ====================
+        function mergeInboxMessages(globalObj, privateObj) {
+            allInboxMessages = [];
+            if (globalObj) Object.values(globalObj).forEach(m => { if (m && m.id) allInboxMessages.push(m); });
+            if (privateObj) Object.values(privateObj).forEach(m => {
+                if (m && m.id) {
+                    m.isPrivate = true;
+                    allInboxMessages.push(m);
+                }
+            });
+            allInboxMessages.sort((a, b) => {
+                const idA = parseInt((a.id || "").replace('MSG-', ''), 10) || 0;
+                const idB = parseInt((b.id || "").replace('MSG-', ''), 10) || 0;
+                return idB - idA;
+            });
+            updateInboxBadge();
+            if (document.getElementById('inboxScreen').classList.contains('active')) renderInboxMessages();
+        }
+
+        function updateInboxBadge() {
+            if (!globalUserData) return;
+            const readMsgs = globalUserData.readMessages || [];
+            const deletedMsgs = globalUserData.deletedMessages || [];
+            let unreadCount = 0;
+            allInboxMessages.forEach(m => {
+                if (!readMsgs.includes(m.id) && !deletedMsgs.includes(m.id)) unreadCount++;
+            });
+
+            const b1 = document.getElementById("vpNotiBadge");
+            const b2 = document.getElementById("badgeVolInbox");
+            if (b1) b1.style.display = unreadCount > 0 ? "inline-block" : "none";
+            if (b2) b2.style.display = unreadCount > 0 ? "inline-block" : "none";
+        }
+
+        function renderInboxMessages() {
+            if (!globalUserData) return;
+            const container = document.getElementById("inboxMessagesContainer");
+            const deletedMsgs = globalUserData.deletedMessages || [];
+            const visible = allInboxMessages.filter(m => !deletedMsgs.includes(m.id));
+
+            if (visible.length === 0) {
+                container.innerHTML = `<div class="form-box text-center" style="color:var(--muted);">আপনার ইনবক্সে কোনো মেসেজ নেই।</div>`;
+                return;
+            }
+
+            const readMsgs = [...(globalUserData.readMessages || [])];
+            let updated = false;
+            container.innerHTML = visible.map(m => {
+                if (!readMsgs.includes(m.id)) {
+                    readMsgs.push(m.id);
+                    updated = true;
+                }
+                const replyBtn = (m.senderId && m.senderId !== globalUserData.id)
+                    ? `<button onclick="openReplyModal('${m.senderId}', '${escapeQuotes(m.senderName || 'সদস্য')}')" style="background:#dbeafe; color:var(--secondary); border:1px solid #bfdbfe; padding:6px 12px; border-radius:6px; font-weight:700; cursor:pointer; font-size:12.5px;">↩ রিপ্লাই</button>`
+                    : '';
+                return `
+                    <div class="inbox-card">
+                        <h4><span>💬 ${m.senderName || 'সাংগঠনিক বার্তা'}</span> <span class="inbox-date">${m.date || ''}</span></h4>
+                        <p style="margin-bottom:10px;">${(m.text || "").replace(/\n/g, '<br>')}</p>
+                        <div style="display:flex; gap:8px;">
+                            ${replyBtn}
+                            <button onclick="deleteInboxMessage('${m.id}')" style="background:#fee2e2; color:var(--primary); border:1px solid #fecaca; padding:6px 12px; border-radius:6px; font-weight:700; cursor:pointer; font-size:12.5px;">✖ ডিলেট</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            if (updated) {
+                globalUserData.readMessages = readMsgs;
+                fbPut(`users/${globalUserData.id}/readMessages`, readMsgs).then(() => updateInboxBadge()).catch(() => {});
+            }
+        }
+
+        function deleteInboxMessage(id) {
+            showCustomModal("সতর্কতা", "এই মেসেজটি মুছে ফেলতে চান?", true, async function() {
+                const deletedMsgs = [...(globalUserData.deletedMessages || [])];
+                if (!deletedMsgs.includes(id)) {
+                    deletedMsgs.push(id);
+                    globalUserData.deletedMessages = deletedMsgs;
+                    await fbPut(`users/${globalUserData.id}/deletedMessages`, deletedMsgs);
+                    renderInboxMessages();
+                    updateInboxBadge();
+                }
+            });
+        }
+
+        let cachedSmsRecipients = [];
+
+        function openDirectSmsModal() {
+            if (!globalUserData) return;
+            document.getElementById("smsRecipientCategory").value = "admin";
+            document.getElementById("smsRecipientSelectBox").style.display = "none";
+            document.getElementById("directSmsBodyText").value = "";
+            document.getElementById("directSmsSelectorModal").style.display = "flex";
+        }
+
+        function populateSmsRecipients() {
+            const cat = document.getElementById("smsRecipientCategory").value;
+            const selectBox = document.getElementById("smsRecipientSelectBox");
+            if (cat === "admin") {
+                selectBox.style.display = "none";
+                return;
+            }
+
+            selectBox.style.display = "block";
+            document.getElementById("smsRecipientSearch").value = "";
+            cachedSmsRecipients = [];
+
+            if (cat === "all_users") {
+                Object.values(allUsersData).forEach(u => {
+                    if (u && u.id && u.id !== globalUserData.id) {
+                        cachedSmsRecipients.push({
+                            uid: u.id,
+                            name: u.name,
+                            role: u.designation || "সদস্য",
+                            subInfo: `${u.id} | ${u.phone} | ${cleanLocationText(u.upazila || '')}`
+                        });
+                    }
+                });
+            } else {
+                const addedMap = new Map();
+                Object.keys(globalCommittees).forEach(comKey => {
+                    const groupObj = globalCommittees[comKey] ? globalCommittees[comKey][cat] : null;
+                    if (groupObj) {
+                        const comLabel = comKey === 'upazila' ? 'কেন্দ্রীয়/মূল' : cleanLocationText(comKey);
+                        Object.keys(groupObj).forEach(uid => {
+                            const uData = allUsersData[uid];
+                            if (uData && !addedMap.has(uid)) {
+                                addedMap.set(uid, {
+                                    uid: uid,
+                                    name: uData.name,
+                                    role: groupObj[uid].role || '',
+                                    subInfo: `${comLabel} | ${uData.phone}`
+                                });
+                            }
+                        });
+                    }
+                });
+                cachedSmsRecipients = Array.from(addedMap.values());
+            }
+
+            renderSmsRecipientDropdown(cachedSmsRecipients);
+        }
+
+        function renderSmsRecipientDropdown(list) {
+            const select = document.getElementById("smsRecipientUserSelect");
+            if (list.length === 0) {
+                select.innerHTML = `<option value="">কোনো সদস্য পাওয়া যায়নি</option>`;
+                return;
+            }
+            select.innerHTML = list.map(item =>
+                `<option value="${item.uid}">${item.name} - ${item.role} (${item.subInfo})</option>`
+            ).join("");
+        }
+
+        function filterSmsRecipientOptions() {
+            const q = normalizeLocationKey(document.getElementById("smsRecipientSearch").value);
+            const filtered = cachedSmsRecipients.filter(item =>
+                item.name.toLowerCase().includes(q) ||
+                item.role.toLowerCase().includes(q) ||
+                normalizeLocationKey(item.subInfo).includes(q)
+            );
+            renderSmsRecipientDropdown(filtered);
+        }
+
+        async function submitDirectSms() {
+            if (!globalUserData) return;
+            const cat = document.getElementById("smsRecipientCategory").value;
+            const text = document.getElementById("directSmsBodyText").value.trim();
+
+            if (!text) {
+                showCustomModal("সতর্কতা", "দয়া করে আপনার মেসেজটি লিখুন।");
+                return;
+            }
+
+            const msgId = 'MSG-' + Date.now();
+            const dateStr = new Date().toLocaleDateString('en-GB') + " - " + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
+            let targetPath = "";
+            let recipientTitle = "";
+
+            if (cat === "admin") {
+                targetPath = `adminInbox/${msgId}`;
+                recipientTitle = "অ্যাডমিন";
+            } else {
+                const targetUid = document.getElementById("smsRecipientUserSelect").value;
+                if (!targetUid) {
+                    showCustomModal("সতর্কতা", "দয়া করে একজন সদস্য নির্বাচন করুন।");
+                    return;
+                }
+                targetPath = `messages/private/${targetUid}/${msgId}`;
+                const targetUser = allUsersData[targetUid];
+                recipientTitle = targetUser ? targetUser.name : targetUid;
+            }
+
+            const payload = {
+                id: msgId,
+                text: text,
+                date: dateStr,
+                senderId: globalUserData.id,
+                senderName: `${globalUserData.name} (স্বেচ্ছাসেবক - ${globalUserData.id})`,
+                senderPhone: globalUserData.phone,
+                type: cat === "admin" ? "to_admin" : "direct_sms"
+            };
+
+            try {
+                await fbPut(targetPath, payload);
+                if (cat === "admin") {
+                    const adminUser = Object.values(allUsersData).find(u => u.isAdmin === true || u.id === "MKF-0001");
+                    if (adminUser && adminUser.id) {
+                        await fbPut(`messages/private/${adminUser.id}/${msgId}`, payload);
+                    }
+                }
+                sendBackgroundAlert(`স্বেচ্ছাসেবক SMS (${globalUserData.name} ➔ ${recipientTitle})`, text);
+                document.getElementById("directSmsSelectorModal").style.display = "none";
+                showCustomModal("সফল!", `${recipientTitle}-এর কাছে আপনার SMS পাঠানো হয়েছে।`);
+            } catch (e) {
+                showCustomModal("ত্রুটি", "SMS পাঠানো সম্ভব হয়নি।");
+            }
+        }
+
+        function openReplyModal(targetId, targetName) {
+            document.getElementById("replyModalTargetId").value = targetId;
+            document.getElementById("replyModalTitle").innerText = targetName + " কে মেসেজ দিন";
+            document.getElementById("replyModalText").value = "";
+            document.getElementById("replyModal").style.display = "flex";
+        }
+
+        async function sendReplyMessage() {
+            if (!globalUserData) return;
+            const targetId = document.getElementById("replyModalTargetId").value;
+            const text = document.getElementById("replyModalText").value.trim();
+            if (!text) return;
+
+            const msgId = 'MSG-' + Date.now();
+            const dateStr = new Date().toLocaleDateString('en-GB') + " - " + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
+            try {
+                await fbPut(`messages/private/${targetId}/${msgId}`, {
+                    id: msgId,
+                    text: text,
+                    date: dateStr,
+                    senderId: globalUserData.id,
+                    senderName: `${globalUserData.name} (স্বেচ্ছাসেবক - ${globalUserData.id})`,
+                    type: 'reply'
+                });
+                sendBackgroundAlert(`স্বেচ্ছাসেবক মেসেজ (${globalUserData.name})`, text);
+                document.getElementById("replyModal").style.display = "none";
+                showCustomModal("সফল!", "আপনার মেসেজ পাঠানো হয়েছে।");
+            } catch (e) {
+                showCustomModal("ত্রুটি", "মেসেজ পাঠানো সম্ভব হয়নি।");
+            }
+        }
+
+        // ==================== অন্য কমিটির তালিকা ও পাবলিক প্রোফাইল ====================
+        function openDynamicSubCommitteeList(category) {
+            if (category === 'members') {
+                document.getElementById("filterExecCommitteeInput").value = "";
+                filterDynamicCommitteeList('members');
+                showScreen('unionCommitteeScreen');
+            } else {
+                document.getElementById("filterAdvCommitteeInput").value = "";
+                filterDynamicCommitteeList('advisors');
+                showScreen('advisoryUnionListScreen');
+            }
+        }
+
+        function filterDynamicCommitteeList(category) {
+            const searchKey = category === 'members'
+                ? normalizeLocationKey(document.getElementById("filterExecCommitteeInput").value)
+                : normalizeLocationKey(document.getElementById("filterAdvCommitteeInput").value);
+
+            const listEl = category === 'members'
+                ? document.getElementById("unionListContainer")
+                : document.getElementById("advisoryUnionListContainer");
+
+            const uniqueCommMap = new Map();
+            Object.keys(globalCommittees).forEach(k => {
+                if (k === 'upazila') return;
+                if (globalCommittees[k] && globalCommittees[k][category] && Object.keys(globalCommittees[k][category]).length > 0) {
+                    const cleanName = cleanLocationText(k);
+                    const normKey = normalizeLocationKey(cleanName);
+                    if (!searchKey || normKey.includes(searchKey)) {
+                        if (!uniqueCommMap.has(normKey)) {
+                            uniqueCommMap.set(normKey, {
+                                rawKey: k,
+                                displayName: cleanName,
+                                count: Object.keys(globalCommittees[k][category]).length
+                            });
+                        } else {
+                            uniqueCommMap.get(normKey).count += Object.keys(globalCommittees[k][category]).length;
+                        }
+                    }
+                }
+            });
+
+            const sortedComms = Array.from(uniqueCommMap.values()).sort((a, b) => a.displayName.localeCompare(b.displayName, 'bn'));
+            if (sortedComms.length === 0) {
+                listEl.innerHTML = `<div class="form-box text-center" style="color:var(--muted);">কোনো কমিটি পাওয়া যায়নি।</div>`;
+                return;
+            }
+
+            listEl.innerHTML = sortedComms.map(item => {
+                const cls = category === 'advisors' ? 'class="advisory"' : '';
+                const fn = category === 'members'
+                    ? `openUnionDetail('${escapeQuotes(item.rawKey)}')`
+                    : `openAdvisoryUnionDetail('${escapeQuotes(item.rawKey)}')`;
+                return `<li ${cls} onclick="${fn}"><span>${item.displayName}</span><span style="font-size:12px; color:var(--muted);">${item.count} জন ➔</span></li>`;
+            }).join("");
+        }
+
+        function renderSpecificCommitteeView(comType, comCategory, containerId) {
+            const contentDiv = document.getElementById(containerId);
+            if (globalCommittees && globalCommittees[comType] && globalCommittees[comType][comCategory]) {
+                const membersObj = globalCommittees[comType][comCategory];
+                const sortedUids = Object.keys(membersObj).sort((a, b) => (membersObj[a].priority || 99) - (membersObj[b].priority || 99));
+                if (sortedUids.length > 0) {
+                    contentDiv.innerHTML = `<div class="committee-grid">` + sortedUids.map(uid => {
+                        const uData = allUsersData[uid];
+                        if (!uData) return '';
+                        return `
+                            <div class="comm-member-card ${comCategory === 'advisors' ? 'advisory' : ''}" onclick="openPublicProfile('${uid}', '${escapeQuotes(membersObj[uid].role || '')}')">
+                                <img src="${uData.photo || DEFAULT_AVATAR}" onerror="this.src='${DEFAULT_AVATAR}'">
+                                <h4>${uData.name}</h4>
+                                <p>${membersObj[uid].role}</p>
+                            </div>
+                        `;
+                    }).join("") + `</div>`;
+                    return;
+                }
+            }
+            contentDiv.innerHTML = `<div class="form-box text-center" style="color:var(--muted);">এই কমিটিতে এখনো কোনো সদস্য যুক্ত নেই।</div>`;
+        }
+
+        function openUnionDetail(name) {
+            document.getElementById("unionDetailTitle").innerText = cleanLocationText(name) + " - কার্যনির্বাহী কমিটি";
+            renderSpecificCommitteeView(name, 'members', 'unionDetailContent');
+            showScreen("unionDetailScreen");
+        }
+
+        function openAdvisoryUnionDetail(name) {
+            document.getElementById("advisoryUnionDetailTitle").innerText = cleanLocationText(name) + " - উপদেষ্টা কমিটি";
+            renderSpecificCommitteeView(name, 'advisors', 'advisoryUnionDetailContent');
+            showScreen("advisoryUnionDetailScreen");
+        }
+
+        function openPublicProfile(uid, commRole) {
+            const uData = allUsersData[uid];
+            if (!uData) return;
+
+            document.getElementById("publicProfileContent").innerHTML = `
+                <div class="profile-card">
+                    <div style="text-align: center; margin-bottom: 18px;">
+                        <img src="${uData.photo || DEFAULT_AVATAR}" onerror="this.src='${DEFAULT_AVATAR}'" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 5px 15px rgba(0,121,107,0.3);">
+                        <h2 style="margin: 12px 0 4px; color: var(--primary); font-size: 22px;">${uData.name}</h2>
+                        <p style="margin: 0; font-size: 13.5px; color: #475569; font-weight: 700; background: #e2e8f0; display: inline-block; padding: 4px 14px; border-radius: 20px;">${commRole || uData.designation}</p>
+                    </div>
+                    <div style="display:flex; gap:10px; justify-content:center; margin-bottom:16px;">
+                        <a href="tel:${uData.phone}" class="submit-btn" style="flex:1; background:var(--success); text-decoration:none;">📞 কল দিন</a>
+                        <button onclick="openReplyModal('${uData.id}', '${escapeQuotes(uData.name)}')" class="submit-btn" style="flex:1; background:var(--secondary);">✉️ SMS দিন</button>
+                    </div>
+                    <div class="info-container">
+                        <div class="info-row"><span class="info-label">সদস্য আইডি:</span> <span class="info-value">${uData.id}</span></div>
+                        <div class="info-row"><span class="info-label">রক্তের গ্রুপ:</span> <span class="info-value" style="color:var(--primary); font-weight:800;">${uData.group}</span></div>
+                        <div class="info-row"><span class="info-label">ঠিকানা:</span> <span class="info-value">${[cleanLocationText(uData.union), cleanLocationText(uData.upazila), cleanLocationText(uData.district)].filter(Boolean).join(", ")}</span></div>
+                    </div>
+                </div>
+            `;
+            showScreen('publicProfileScreen');
+        }
+
+        function goBackFromPublicProfile() {
+            showScreen(currentPublicScreenSource);
+        }
+
+        // ==================== নেভিগেশন ও মডাল ====================
+        function showScreen(screenId) {
+            const currentActive = document.querySelector('.screen.active');
+            if (currentActive && currentActive.id !== 'publicProfileScreen') {
+                currentPublicScreenSource = currentActive.id;
+            }
+
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+
+            if (screenId === 'volunteerDashboardScreen') renderVolunteerDashboard();
+            if (screenId === 'areaRequestsScreen') renderAreaBloodRequests();
+            if (screenId === 'areaHelpScreen') renderAreaHelpApplications();
+            if (screenId === 'profileScreen') loadFullProfileData();
+            if (screenId === 'inboxScreen') syncAllVolunteerData().then(() => renderInboxMessages());
+            if (screenId === 'upazilaCommitteeScreen') renderSpecificCommitteeView('upazila', 'members', 'upazilaCommitteeContent');
+            if (screenId === 'advisoryUpazilaScreen') renderSpecificCommitteeView('upazila', 'advisors', 'advisoryUpazilaContent');
+
+            window.scrollTo(0, 0);
+        }
+
+        function showCustomModal(title, text, isConfirm = false, onConfirmCallback = null) {
+            document.getElementById("modalTitle").innerText = title;
+            document.getElementById("modalText").innerText = text;
+            const btnGroup = document.getElementById("modalBtnGroup");
+
+            if (isConfirm) {
+                btnGroup.innerHTML = `
+                    <button class="modal-btn modal-btn-cancel" onclick="closeModal()">বাতিল</button>
+                    <button class="modal-btn" id="modalConfirmBtn">নিশ্চিত করুন</button>
+                `;
+                document.getElementById("modalConfirmBtn").onclick = function() {
+                    closeModal();
+                    if (onConfirmCallback) onConfirmCallback();
+                };
+            } else {
+                btnGroup.innerHTML = `<button class="modal-btn" onclick="closeModal()">ঠিক আছে</button>`;
+            }
+            document.getElementById("customModal").style.display = "flex";
+        }
+        function closeModal() { document.getElementById("customModal").style.display = "none"; }
+
+        function openImageLightbox(url) {
+            document.getElementById("lightboxImg").src = url;
+            document.getElementById("imageLightboxModal").style.display = "flex";
+        }
+
+        function escapeQuotes(str) {
+            return String(str || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+        }
+    </script>
+</body>
+</html>

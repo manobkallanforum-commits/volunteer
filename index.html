@@ -581,6 +581,19 @@
             align-items: center;
             gap: 10px;
         }
+
+        /* কাস্টম কোড (HTML+CSS+JS) ফাংশনের জন্য সুরক্ষিত iframe বক্স */
+        .custom-code-slot {
+            margin-bottom: 15px;
+        }
+        .custom-code-frame {
+            width: 100%;
+            border: 0;
+            display: block;
+            border-radius: 10px;
+            background: transparent;
+        }
+
         .post-card {
             background: #ffffff;
             border: 1px solid #e2e8f0;
@@ -861,12 +874,12 @@
             </div>
         </div>
 
-        <!-- অথেনটিকেশন ওয়েলকাম স্ক্রিন -->
+        <!-- অথেনটিকেশন ওয়েলকাম স্ক্রিন -->
         <div id="authScreen" class="screen">
             <div class="form-box" style="margin-top: 20px; text-align: center;">
                 <img src="logo.jpg" class="site-logo-img" style="border-radius: 50%; width: 100px; height: 100px; object-fit: cover; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.12);" onerror="handleLogoImgError(this)">
-                <h2 style="color: var(--teal); margin-bottom: 6px; font-weight: 700;">স্বেচ্ছাসেবক শাখায় স্বাগতম</h2>
-                <p style="font-size: 14.5px; color: var(--muted); margin-bottom: 24px;">আপনি যদি মেইন সাইটে নিবন্ধিত থাকেন তবে সেই মোবাইল নাম্বার ও পাসওয়ার্ড দিয়ে সরাসরি লগিন করুন, অথবা নতুন স্বেচ্ছাসেবক হিসেবে নিবন্ধন করুন।</p>
+                <h2 style="color: var(--teal); margin-bottom: 6px; font-weight: 700;">স্বেচ্ছাসেবক শাখায় স্বাগতম</h2>
+                <p style="font-size: 14.5px; color: var(--muted); margin-bottom: 24px;">আপনি যদি মেইন সাইটে নিবন্ধিত থাকেন তবে সেই মোবাইল নাম্বার ও পাসওয়ার্ড দিয়ে সরাসরি লগিন করুন, অথবা নতুন স্বেচ্ছাসেবক হিসেবে নিবন্ধন করুন।</p>
                 <button class="submit-btn" onclick="showScreen('loginScreen')">লগিন করুন</button>
                 <button class="submit-btn btn-outline" onclick="openRegistrationScreen()">নতুন স্বেচ্ছাসেবক নিবন্ধন</button>
             </div>
@@ -893,11 +906,11 @@
             <button class="back-btn" onclick="showScreen('loginScreen')">⬅ লগিনে ফিরে যান</button>
             <h2 class="text-center" style="color:var(--secondary); border-bottom: 2px solid var(--secondary); padding-bottom: 10px; margin-bottom: 18px;">পাসওয়ার্ড পুনরুদ্ধার</h2>
             <div class="form-box">
-                <p style="font-size: 14px; color: var(--muted); margin-top: 0;">নিবন্ধনের সময় ব্যবহৃত মোবাইল নাম্বার এবং আপনার <strong>প্রিয় রংয়ের নাম</strong> লিখে নতুন পাসওয়ার্ড সেট করুন।</p>
+                <p style="font-size: 14px; color: var(--muted); margin-top: 0;">নিবন্ধনের সময় ব্যবহৃত মোবাইল নাম্বার এবং আপনার <strong>প্রিয় রংয়ের নাম</strong> লিখে নতুন পাসওয়ার্ড সেট করুন।</p>
                 <label>মোবাইল নাম্বারঃ *</label>
                 <input type="tel" id="resetPhone" placeholder="01XXXXXXXXX">
-                <label>আপনার প্রিয় রংয়ের নামঃ *</label>
-                <input type="text" id="resetFavColor" placeholder="নিবন্ধনের সময় দেওয়া প্রিয় রংয়ের নাম লিখুন">
+                <label>আপনার প্রিয় রংয়ের নামঃ *</label>
+                <input type="text" id="resetFavColor" placeholder="নিবন্ধনের সময় দেওয়া প্রিয় রংয়ের নাম লিখুন">
                 <label>নতুন পাসওয়ার্ডঃ *</label>
                 <input type="password" id="resetNewPassword" placeholder="নতুন পাসওয়ার্ড দিন">
                 <label>নতুন পাসওয়ার্ড নিশ্চিত করুনঃ *</label>
@@ -978,7 +991,7 @@
                 <label>সর্বশেষ রক্তদানের তারিখ (ঐচ্ছিক):</label>
                 <input type="date" id="regLastDonationDate">
 
-                <label>প্রিয় রংয়ের নাম (পাসওয়ার্ড ভুলে গেলে পুনরুদ্ধারের জন্য)ঃ *</label>
+                <label>প্রিয় রংয়ের নাম (পাসওয়ার্ড ভুলে গেলে পুনরুদ্ধারের জন্য)ঃ *</label>
                 <input type="text" id="regFavColor" placeholder="উদাঃ লাল / নীল / সবুজ / সাদা">
 
                 <label>মোবাইল নাম্বার (লগিন আইডি)ঃ *</label>
@@ -997,7 +1010,7 @@
                 <div style="text-align:center;">
                     <img src="logo.jpg" class="site-logo-img" style="width:68px; height:68px; border-radius:50%; object-fit:cover; border:2px solid var(--teal);" onerror="handleLogoImgError(this)">
                     <h2 style="margin:8px 0 4px; color:var(--teal); font-size:21px;">📜 স্বেচ্ছাসেবক অঙ্গীকারনামা ও নীতিমালা</h2>
-                    <p style="margin:0; font-size:13px; color:var(--muted);">স্বেচ্ছাসেবক ড্যাশবোর্ডে প্রবেশের পূর্বে নিচের নির্দেশনা মনোযোগ দিয়ে পড়ুন</p>
+                    <p style="margin:0; font-size:13px; color:var(--muted);">স্বেচ্ছাসেবক ড্যাশবোর্ডে প্রবেশের পূর্বে নিচের নির্দেশনা মনোযোগ দিয়ে পড়ুন</p>
                 </div>
 
                 <div class="consent-body-text" id="adminConsentTextDisplay">লোড হচ্ছে...</div>
@@ -1028,23 +1041,23 @@
                 <p style="margin:4px 0 0; font-size:12.5px; color:#78350f;">দক্ষতা ও অভিজ্ঞতা, NID/জন্ম নিবন্ধন এবং জরুরি অভিভাবকের তথ্য যুক্ত করুন।</p>
             </div>
 
-            <!-- অ্যাডমিন কর্তৃক নোটিশ অ্যাক্সেস দেওয়া থাকলে এই সেকশন দেখাবে -->
+            <!-- অ্যাডমিন কর্তৃক নোটিশ অ্যাক্সেস দেওয়া থাকলে এই সেকশন দেখাবে -->
             <div id="volunteerNoticeModule" style="display:none;">
                 <div class="form-box" style="border-left: 5px solid var(--primary); background: #fff5f5;">
                     <h3 style="margin:0 0 8px; color:var(--primary); font-size:17px;">📢 সাংগঠনিক নোটিশ প্রকাশ (মেইন সাইট)</h3>
-                    <p style="font-size:12.5px; color:var(--muted); margin-top:0;">অ্যাডমিন আপনাকে নোটিশ প্রকাশের অনুমতি দিয়েছেন। এখান থেকে প্রকাশ করলে তা সরাসরি মেইন সাইটে দেখাবে।</p>
+                    <p style="font-size:12.5px; color:var(--muted); margin-top:0;">অ্যাডমিন আপনাকে নোটিশ প্রকাশের অনুমতি দিয়েছেন। এখান থেকে প্রকাশ করলে তা সরাসরি মেইন সাইটে দেখাবে।</p>
                     <textarea id="volNoticeInput" rows="3" placeholder="মেইন সাইটের জন্য নতুন নোটিশ লিখুন..."></textarea>
                     <button class="submit-btn" style="background:var(--primary);" onclick="publishVolunteerNotice()">মেইন সাইটে নোটিশ প্রকাশ করুন</button>
                 </div>
             </div>
 
-            <!-- প্রধান ভলান্টিয়ার টুলস গ্রিড -->
+            <!-- প্রধান ভলান্টিয়ার টুলস গ্রিড -->
             <div class="section-heading">স্বেচ্ছাসেবক কার্যক্রম মেনু</div>
             <div class="vol-grid" id="volunteerMenuGrid">
                 <div class="vol-tile tile-red" onclick="showScreen('areaRequestsScreen')">
                     <span class="tile-badge" id="badgeAreaBlood" style="display:none;">0</span>
                     <span style="font-size:24px; margin-bottom:5px;">🩸</span>
-                    <span>রক্তের রিকুয়েস্ট</span>
+                    <span>রক্তের রিকুয়েস্ট</span>
                 </div>
                 <div class="vol-tile tile-orange" onclick="showScreen('areaHelpScreen')">
                     <span class="tile-badge" id="badgeAreaHelp" style="display:none;">0</span>
@@ -1059,7 +1072,7 @@
                 <div class="vol-tile tile-purple" onclick="openVolLocationScreen()">
                     <span class="tile-badge" id="badgeMyPendingLocs" style="display:none; background:var(--warning);">0</span>
                     <span style="font-size:24px; margin-bottom:5px;">🗺️</span>
-                    <span>উপজেলা/ইউনিয়ন যুক্ত</span>
+                    <span>উপজেলা/ইউনিয়ন যুক্ত</span>
                 </div>
                 <div class="vol-tile tile-blue" onclick="openDirectSmsModal()">
                     <span style="font-size:24px; margin-bottom:5px;">✉️</span>
@@ -1080,33 +1093,33 @@
                 </div>
             </div>
 
-            <!-- অ্যাডমিন কর্তৃক ভলান্টিয়ারদের জন্য যুক্ত ডায়নামিক ক্যাটাগরি সমূহ -->
+            <!-- অ্যাডমিন কর্তৃক ভলান্টিয়ারদের জন্য যুক্ত ডায়নামিক ক্যাটাগরি সমূহ -->
             <div id="volDynamicCategoriesWrapper" style="display:none;">
                 <div class="section-heading">অ্যাডমিন নির্ধারিত বিশেষ শাখা ও ক্যাটাগরি</div>
                 <div class="vol-grid" id="volDynamicCategoriesGrid"></div>
             </div>
 
-            <!-- অ্যাডমিন কর্তৃক ভলান্টিয়ার ড্যাশবোর্ডে যুক্ত ডায়নামিক ফাংশন সমূহ -->
+            <!-- অ্যাডমিন কর্তৃক ভলান্টিয়ার ড্যাশবোর্ডে যুক্ত ডায়নামিক ফাংশন সমূহ -->
             <div id="volDashboardDynamicFunctions"></div>
 
         </div>
 
-        <!-- ৩. দায়িত্বপ্রাপ্ত এলাকার রক্তের রিকুয়েস্ট স্ক্রিন -->
+        <!-- ৩. দায়িত্বপ্রাপ্ত এলাকার রক্তের রিকুয়েস্ট স্ক্রিন -->
         <div id="areaRequestsScreen" class="screen">
             <button class="back-btn" onclick="showScreen('volunteerDashboardScreen')">⬅ ড্যাশবোর্ডে ফিরে যান</button>
-            <h2 class="text-center" style="color:var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-bottom: 14px;">🩸 জরুরি রক্তের রিকুয়েস্ট</h2>
+            <h2 class="text-center" style="color:var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-bottom: 14px;">🩸 জরুরি রক্তের রিকুয়েস্ট</h2>
 
             <div class="form-box" style="padding:12px;">
                 <label style="margin-bottom:4px;">ফিল্টার নির্বাচন করুন:</label>
                 <select id="bloodReqAreaFilterMode" onchange="renderAreaBloodRequests()" style="margin:0;">
-                    <option value="assigned">শুধুমাত্র আমার দায়িত্বপ্রাপ্ত এলাকা (উপজেলা/ইউনিয়ন)</option>
-                    <option value="all">সকল এলাকার রক্তের রিকুয়েস্ট দেখান</option>
+                    <option value="assigned">শুধুমাত্র আমার দায়িত্বপ্রাপ্ত এলাকা (উপজেলা/ইউনিয়ন)</option>
+                    <option value="all">সকল এলাকার রক্তের রিকুয়েস্ট দেখান</option>
                 </select>
             </div>
             <div id="volBloodRequestsContainer">লোড হচ্ছে...</div>
         </div>
 
-        <!-- ৪. দায়িত্বপ্রাপ্ত এলাকার সাহায্যের আবেদন স্ক্রিন -->
+        <!-- ৪. দায়িত্বপ্রাপ্ত এলাকার সাহায্যের আবেদন স্ক্রিন -->
         <div id="areaHelpScreen" class="screen">
             <button class="back-btn" onclick="showScreen('volunteerDashboardScreen')">⬅ ড্যাশবোর্ডে ফিরে যান</button>
             <h2 class="text-center" style="color:var(--warning); border-bottom: 2px solid var(--warning); padding-bottom: 10px; margin-bottom: 14px;">🆘 সাহায্যের আবেদন সমূহ</h2>
@@ -1114,7 +1127,7 @@
             <div class="form-box" style="padding:12px;">
                 <label style="margin-bottom:4px;">ফিল্টার নির্বাচন করুন:</label>
                 <select id="helpAreaFilterMode" onchange="renderAreaHelpApplications()" style="margin:0;">
-                    <option value="assigned">শুধুমাত্র আমার দায়িত্বপ্রাপ্ত এলাকা (উপজেলা/ইউনিয়ন)</option>
+                    <option value="assigned">শুধুমাত্র আমার দায়িত্বপ্রাপ্ত এলাকা (উপজেলা/ইউনিয়ন)</option>
                     <option value="all">সকল এলাকার সাহায্যের আবেদন দেখান</option>
                 </select>
             </div>
@@ -1127,7 +1140,7 @@
             <h2 class="text-center" style="color:var(--teal); border-bottom: 2px solid var(--teal); padding-bottom: 10px; margin-bottom: 16px;">➕ নতুন রক্তদাতা ও সদস্য নিবন্ধন</h2>
             <div class="form-box">
                 <div style="background:#fffbeb; border:1px solid #fde68a; color:#92400e; padding:10px 12px; border-radius:10px; font-size:13px; margin-bottom:14px;">
-                    ℹ️ <strong>বিঃদ্রঃ</strong> এখানে তথ্য জমা দেওয়ার পর অ্যাডমিন অনুমোদন দিলে রক্তদাতা মেইন সাইটে যুক্ত হবেন এবং নিজের মোবাইল নাম্বার ও পাসওয়ার্ড দিয়ে লগিন করতে পারবেন।
+                    ℹ️ <strong>বিঃদ্রঃ</strong> এখানে তথ্য জমা দেওয়ার পর অ্যাডমিন অনুমোদন দিলে রক্তদাতা মেইন সাইটে যুক্ত হবেন এবং নিজের মোবাইল নাম্বার ও পাসওয়ার্ড দিয়ে লগিন করতে পারবেন।
                 </div>
 
                 <div class="profile-upload-wrapper">
@@ -1197,7 +1210,7 @@
                 <label>সর্বশেষ রক্তদানের তারিখ (ঐচ্ছিক):</label>
                 <input type="date" id="vdLastDonationDate">
 
-                <label>প্রিয় রংয়ের নাম (পাসওয়ার্ড পুনরুদ্ধারের জন্য)ঃ *</label>
+                <label>প্রিয় রংয়ের নাম (পাসওয়ার্ড পুনরুদ্ধারের জন্য)ঃ *</label>
                 <input type="text" id="vdFavColor" placeholder="উদাঃ লাল / নীল / সবুজ">
 
                 <label>মোবাইল নাম্বার (লগিন আইডি)ঃ *</label>
@@ -1209,20 +1222,20 @@
                 <button class="submit-btn" id="vdSubmitBtn" style="margin-top:8px;" onclick="submitVolunteerNewDonor()">অ্যাডমিন অনুমোদনের জন্য জমা দিন</button>
             </div>
 
-            <!-- এই স্বেচ্ছাসেবকের জমা দেওয়া রক্তদাতাদের স্ট্যাটাস তালিকা -->
+            <!-- এই স্বেচ্ছাসেবকের জমা দেওয়া রক্তদাতাদের স্ট্যাটাস তালিকা -->
             <div class="form-box">
-                <h4 style="margin:0 0 10px; color:var(--secondary); border-bottom:1px dashed #cbd5e1; padding-bottom:6px;">📋 আমার জমা দেওয়া রক্তদাতাদের তালিকা</h4>
+                <h4 style="margin:0 0 10px; color:var(--secondary); border-bottom:1px dashed #cbd5e1; padding-bottom:6px;">📋 আমার জমা দেওয়া রক্তদাতাদের তালিকা</h4>
                 <div id="volMySubmittedDonorsList">লোড হচ্ছে...</div>
             </div>
         </div>
 
-        <!-- ৬. উপজেলা / ইউনিয়ন যুক্ত করার স্ক্রিন (অ্যাডমিন অনুমোদনের পর মেইন সাইটে যাবে) -->
+        <!-- ৬. উপজেলা / ইউনিয়ন যুক্ত করার স্ক্রিন (অ্যাডমিন অনুমোদনের পর মেইন সাইটে যাবে) -->
         <div id="volLocationScreen" class="screen">
             <button class="back-btn" onclick="showScreen('volunteerDashboardScreen')">⬅ ড্যাশবোর্ডে ফিরে যান</button>
-            <h2 class="text-center" style="color:var(--purple); border-bottom: 2px solid var(--purple); padding-bottom: 10px; margin-bottom: 16px;">🗺️ উপজেলা ও ইউনিয়ন যুক্ত করুন</h2>
+            <h2 class="text-center" style="color:var(--purple); border-bottom: 2px solid var(--purple); padding-bottom: 10px; margin-bottom: 16px;">🗺️ উপজেলা ও ইউনিয়ন যুক্ত করুন</h2>
 
             <div style="background:#fffbeb; border:1px solid #fde68a; color:#92400e; padding:10px 13px; border-radius:10px; font-size:13px; margin-bottom:14px;">
-                ℹ️ <strong>বিঃদ্রঃ</strong> এখান থেকে নতুন উপজেলা বা ইউনিয়ন যুক্ত করলে তা অ্যাডমিন প্যানেলে অনুমোদনের জন্য যাবে। অ্যাডমিন অনুমোদন দিলে মেইন সাইটে যুক্ত হবে।
+                ℹ️ <strong>বিঃদ্রঃ</strong> এখান থেকে নতুন উপজেলা বা ইউনিয়ন যুক্ত করলে তা অ্যাডমিন প্যানেলে অনুমোদনের জন্য যাবে। অ্যাডমিন অনুমোদন দিলে মেইন সাইটে যুক্ত হবে।
             </div>
 
             <div class="form-box">
@@ -1236,25 +1249,25 @@
             </div>
 
             <div class="form-box">
-                <h4 style="margin-top:0; color:var(--teal);">খ) নতুন ইউনিয়ন / পৌরসভা যুক্ত করুন</h4>
+                <h4 style="margin-top:0; color:var(--teal);">খ) নতুন ইউনিয়ন / পৌরসভা যুক্ত করুন</h4>
                 <label>জেলা নির্বাচন করুনঃ *</label>
                 <select id="volLocUnionDistSelect" onchange="onVolLocUnionDistChange()"></select>
                 <label>উপজেলা / থানা নির্বাচন করুনঃ *</label>
                 <select id="volLocUnionUpzSelect" onchange="renderVolUnionChips()"></select>
-                <label>নতুন ইউনিয়ন বা পৌরসভার নামঃ *</label>
-                <input type="text" id="volNewUnionInput" placeholder="ইউনিয়ন বা পৌরসভার নাম লিখুন">
-                <button class="submit-btn" style="background:var(--teal);" onclick="volAddUnion()">+ অনুমোদনের জন্য ইউনিয়ন পাঠান</button>
+                <label>নতুন ইউনিয়ন বা পৌরসভার নামঃ *</label>
+                <input type="text" id="volNewUnionInput" placeholder="ইউনিয়ন বা পৌরসভার নাম লিখুন">
+                <button class="submit-btn" style="background:var(--teal);" onclick="volAddUnion()">+ অনুমোদনের জন্য ইউনিয়ন পাঠান</button>
                 <div id="volUnionChipsList" class="chip-container"></div>
             </div>
 
-            <!-- এই স্বেচ্ছাসেবকের জমা দেওয়া লোকেশন রিকুয়েস্টের স্ট্যাটাস -->
+            <!-- এই স্বেচ্ছাসেবকের জমা দেওয়া লোকেশন রিকুয়েস্টের স্ট্যাটাস -->
             <div class="form-box">
-                <h4 style="margin:0 0 10px; color:var(--purple); border-bottom:1px dashed #cbd5e1; padding-bottom:6px;">📋 আমার প্রস্তাবিত উপজেলা ও ইউনিয়ন স্ট্যাটাস</h4>
+                <h4 style="margin:0 0 10px; color:var(--purple); border-bottom:1px dashed #cbd5e1; padding-bottom:6px;">📋 আমার প্রস্তাবিত উপজেলা ও ইউনিয়ন স্ট্যাটাস</h4>
                 <div id="volMySubmittedLocationsList">লোড হচ্ছে...</div>
             </div>
         </div>
 
-        <!-- ৭. অ্যাডমিন নির্ধারিত ডায়নামিক ভলান্টিয়ার ক্যাটাগরি স্ক্রিন -->
+        <!-- ৭. অ্যাডমিন নির্ধারিত ডায়নামিক ভলান্টিয়ার ক্যাটাগরি স্ক্রিন -->
         <div id="volDynamicCategoryScreen" class="screen">
             <button class="back-btn" onclick="showScreen('volunteerDashboardScreen')">⬅ ড্যাশবোর্ডে ফিরে যান</button>
             <h2 class="text-center" id="volDynCatTitle" style="color:var(--teal); border-bottom: 2px solid var(--teal); padding-bottom: 10px; margin-bottom: 14px;">ক্যাটাগরি</h2>
@@ -1335,21 +1348,21 @@
                 <h4 style="margin:0 0 10px; color:var(--teal);">⭐ স্বেচ্ছাসেবক প্রোফাইল ১০০% করার তথ্যসমূহ</h4>
 
                 <label>দক্ষতা ও অভিজ্ঞতাঃ *</label>
-                <textarea id="editSkillsExperience" rows="3" placeholder="যেমন: প্রাথমিক চিকিৎসা, রক্তদান সমন্বয়, কম্পিউটার, দুর্যোগ ব্যবস্থাপনা বা পূর্বের স্বেচ্ছাসেবী কাজের অভিজ্ঞতা..."></textarea>
+                <textarea id="editSkillsExperience" rows="3" placeholder="যেমন: প্রাথমিক চিকিৎসা, রক্তদান সমন্বয়, কম্পিউটার, দুর্যোগ ব্যবস্থাপনা বা পূর্বের স্বেচ্ছাসেবী কাজের অভিজ্ঞতা..."></textarea>
 
-                <label>পরিচয়পত্রের ধরন ও জন্মনিবন্ধন/ভোটার আইডি নংঃ *</label>
+                <label>পরিচয়পত্রের ধরন ও জন্মনিবন্ধন/ভোটার আইডি নংঃ *</label>
                 <div class="radio-group">
                     <label><input type="radio" name="editIdType" value="ভোটার আইডি" checked> ভোটার আইডি (NID)</label>
                     <label><input type="radio" name="editIdType" value="জন্ম নিবন্ধন"> জন্ম নিবন্ধন</label>
                 </div>
                 <input type="text" id="editGovtIdNumber" placeholder="ভোটার আইডি অথবা জন্ম নিবন্ধন নাম্বারটি লিখুন">
 
-                <label>জরুরি যোগাযোগঃ অভিভাবক বা নিকট আত্মীয় (নাম, সম্পর্ক ও মোবাইল নাম্বার)ঃ *</label>
+                <label>জরুরি যোগাযোগঃ অভিভাবক বা নিকট আত্মীয় (নাম, সম্পর্ক ও মোবাইল নাম্বার)ঃ *</label>
                 <input type="text" id="editEmergencyContact" placeholder="উদাঃ মোঃ করিম উদ্দিন (পিতা) - 017XXXXXXXX">
 
                 <hr style="border: 1px dashed #cbd5e1; margin: 16px 0;">
 
-                <label>প্রিয় রংয়ের নাম (পাসওয়ার্ড পুনরুদ্ধারের জন্য)ঃ *</label>
+                <label>প্রিয় রংয়ের নাম (পাসওয়ার্ড পুনরুদ্ধারের জন্য)ঃ *</label>
                 <input type="text" id="editFavColor" placeholder="উদাঃ লাল / নীল / সবুজ">
                 <label>মোবাইল নাম্বারঃ *</label>
                 <input type="tel" id="editPhone">
@@ -1357,7 +1370,7 @@
                 <button class="submit-btn" id="saveEditProfileBtn" style="background:var(--secondary); margin-top: 8px;" onclick="saveEditedProfile()">প্রোফাইল তথ্য সেভ করুন</button>
             </div>
 
-            <!-- পাসওয়ার্ড পরিবর্তন বক্স -->
+            <!-- পাসওয়ার্ড পরিবর্তন বক্স -->
             <div class="form-box" style="border-left: 5px solid var(--warning); margin-top: 16px;">
                 <h3 style="margin: 0 0 6px 0; color: var(--warning); font-size: 18px;">🔒 পাসওয়ার্ড পরিবর্তন করুন</h3>
                 <label>বর্তমান পাসওয়ার্ডঃ</label>
@@ -1488,10 +1501,10 @@
         const DEFAULT_CONSENT_TEXT = `বিসমিল্লাহির রাহমানির রাহিম।
 
 আমি "মানব কল্যাণ ফোরাম"-এর একজন নিবেদিতপ্রাণ স্বেচ্ছাসেবক হিসেবে অঙ্গীকার করছি যে:
-১. আমি সম্পূর্ণ নিঃস্বার্থভাবে, অরাজনৈতিক মনোভাব নিয়ে মানবতার কল্যাণে ও জরুরি রক্তদান কার্যক্রমে অংশগ্রহণ করব।
-২. সংগঠনের কোনো সদস্য, রক্তদাতা বা সাহায্যপ্রার্থীর ব্যক্তিগত তথ্য ও মোবাইল নাম্বারের গোপনীয়তা রক্ষা করব।
-৩. জরুরি রক্তের প্রয়োজনে এবং সাহায্যের আবেদন যাচাইয়ে সর্বোচ্চ সততা ও দ্রুততার সাথে দায়িত্ব পালন করব।
-৪. সংগঠনের শৃঙ্খলা ও কেন্দ্রীয় সিদ্ধান্তের প্রতি সর্বদা শ্রদ্ধাশীল থাকব।`;
+১. আমি সম্পূর্ণ নিঃস্বার্থভাবে, অরাজনৈতিক মনোভাব নিয়ে মানবতার কল্যাণে ও জরুরি রক্তদান কার্যক্রমে অংশগ্রহণ করব।
+২. সংগঠনের কোনো সদস্য, রক্তদাতা বা সাহায্যপ্রার্থীর ব্যক্তিগত তথ্য ও মোবাইল নাম্বারের গোপনীয়তা রক্ষা করব।
+৩. জরুরি রক্তের প্রয়োজনে এবং সাহায্যের আবেদন যাচাইয়ে সর্বোচ্চ সততা ও দ্রুততার সাথে দায়িত্ব পালন করব।
+৪. সংগঠনের শৃঙ্খলা ও কেন্দ্রীয় সিদ্ধান্তের প্রতি সর্বদা শ্রদ্ধাশীল থাকব।`;
 
         const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(
             `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150">
@@ -1550,6 +1563,135 @@
                 }
             });
         }
+
+        // ==================== কাস্টম কোড (HTML + CSS + JavaScript) ইঞ্জিন ====================
+        // অ্যাডমিন প্যানেল থেকে যুক্ত "কাস্টম কোড" ফাংশন একটি আলাদা সুরক্ষিত (sandboxed) iframe-এ চলে।
+        // এতে কাস্টম CSS প্যানেলের ডিজাইন নষ্ট করে না এবং কাস্টম JS প্যানেলের ডেটায় হাত দিতে পারে না।
+        function buildCustomSrcdoc(fn) {
+            const safeJs = String(fn.js || "").replace(/<\/script/gi, "<\\/script");
+            const safeCss = String(fn.css || "").replace(/<\/style/gi, "<\\/style");
+            return `<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:8px;font-family:'Hind Siliguri',sans-serif;}</style>
+<style>${safeCss}</style></head>
+<body>${fn.html || ""}
+<script>
+(function(){
+  var pending = {};
+  window.addEventListener("message", function(e){
+    var d = e.data;
+    if (!d || !d.mkfSaveResult || !pending[d.reqId]) return;
+    var p = pending[d.reqId]; delete pending[d.reqId];
+    if (d.ok) p.resolve({ ok: true, id: d.id }); else p.reject(new Error(d.error || "সেভ হয়নি"));
+  });
+  window.MKF = {
+    save: function(data){
+      return new Promise(function(resolve, reject){
+        var reqId = "r" + Math.random().toString(36).slice(2);
+        pending[reqId] = { resolve: resolve, reject: reject };
+        parent.postMessage({ mkfSave: true, reqId: reqId, data: data }, "*");
+        setTimeout(function(){
+          if (pending[reqId]) { delete pending[reqId]; reject(new Error("সময় শেষ, আবার চেষ্টা করুন")); }
+        }, 20000);
+      });
+    }
+  };
+})();
+<\/script>
+<script>
+try { ${safeJs} } catch(e) { console.error(e); }
+function __sendH(){ parent.postMessage({ mkfFrameH: document.documentElement.scrollHeight, mkfFrameId: window.name }, "*"); }
+window.addEventListener("load", __sendH);
+new ResizeObserver(__sendH).observe(document.body);
+<\/script></body></html>`;
+        }
+
+        function mountCustomCodeFrame(fn, slotEl, catId) {
+            const iframe = document.createElement("iframe");
+            iframe.className = "custom-code-frame";
+            iframe.name = "mkfFrame_" + Math.random().toString(36).slice(2);
+            iframe.setAttribute("sandbox", "allow-scripts allow-forms allow-popups allow-modals");
+            iframe.setAttribute("loading", "lazy");
+            iframe.height = fn.height || 300;
+            iframe.dataset.catId = catId || "";
+            iframe.dataset.funcId = fn.id || "";
+            iframe.dataset.funcTitle = fn.title || "";
+            iframe.srcdoc = buildCustomSrcdoc(fn);
+            slotEl.appendChild(iframe);
+        }
+
+        // সব কাস্টম iframe থেকে আসা উচ্চতার বার্তা একটি মাত্র লিসেনার দিয়ে ধরা হয়
+        window.addEventListener("message", function(e) {
+            if (!e.data || !e.data.mkfFrameH) return;
+            const frames = document.querySelectorAll("iframe.custom-code-frame");
+            for (const f of frames) {
+                if (f.contentWindow === e.source) {
+                    const h = Number(e.data.mkfFrameH);
+                    if (h > 0 && h < 20000) f.height = h + 4;
+                    break;
+                }
+            }
+        });
+
+        // কাস্টম কোড থেকে আসা ডাটা পরিষ্কার ও সীমিত করা
+        function sanitizeCustomData(raw) {
+            if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+                throw new Error("MKF.save()-এ { নাম: মান } আকারে ডাটা দিন");
+            }
+            const out = {};
+            const keys = Object.keys(raw).slice(0, 30);
+            if (keys.length === 0) throw new Error("সেভ করার মতো কোনো ডাটা নেই");
+            keys.forEach(k => {
+                const safeKey = String(k).replace(/[.$#\[\]\/]/g, "_").trim().slice(0, 60) || "field";
+                let v = raw[k];
+                if (v === null || v === undefined) v = "";
+                if (typeof v === "object") { try { v = JSON.stringify(v); } catch (_) { v = ""; } }
+                out[safeKey] = String(v).slice(0, 2000);
+            });
+            if (JSON.stringify(out).length > 20000) throw new Error("ডাটা অনেক বড়");
+            return out;
+        }
+
+        // কাস্টম কোডের MKF.save() থেকে আসা ডাটা Firebase-এ জমা করা (অ্যাডমিন প্যানেলে ফলাফল দেখা যাবে)
+        const __mkfLastSave = new WeakMap();
+        window.addEventListener("message", async function(e) {
+            const d = e.data;
+            if (!d || !d.mkfSave) return;
+            const frame = Array.from(document.querySelectorAll("iframe.custom-code-frame")).find(f => f.contentWindow === e.source);
+            if (!frame) return;
+            const reply = (ok, error, id) => {
+                try { e.source.postMessage({ mkfSaveResult: true, reqId: d.reqId, ok: ok, error: error || "", id: id || "" }, "*"); } catch (_) {}
+            };
+            if (!globalUserData) return reply(false, "আগে লগিন করুন");
+            const now = Date.now();
+            if (now - (__mkfLastSave.get(frame) || 0) < 1500) return reply(false, "একটু অপেক্ষা করে আবার চেষ্টা করুন");
+            __mkfLastSave.set(frame, now);
+
+            let clean;
+            try { clean = sanitizeCustomData(d.data); } catch (err) { return reply(false, err.message); }
+
+            const catId = frame.dataset.catId;
+            const funcId = frame.dataset.funcId;
+            const subId = "CS-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
+            const payload = {
+                id: subId,
+                categoryId: catId,
+                functionId: funcId,
+                functionTitle: frame.dataset.funcTitle || "",
+                data: clean,
+                submittedBy: `${globalUserData.name} (${globalUserData.id})`,
+                submitterPhone: globalUserData.phone || "",
+                date: new Date().toLocaleDateString('en-GB') + " - " + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+            };
+            try {
+                await fbPut(`volunteerCustomSubmissions/${catId}/${funcId}/${subId}`, payload);
+                sendBackgroundAlert(`স্বেচ্ছাসেবকের কাস্টম ফাংশনে নতুন তথ্য (${payload.functionTitle})`, JSON.stringify(clean).slice(0, 300));
+                reply(true, "", subId);
+            } catch (err) {
+                reply(false, "সেভ করা যায়নি, ইন্টারনেট পরীক্ষা করুন");
+            }
+        });
 
         // ==================== নাম স্বাভাবিককরণ ====================
         function cleanLocationText(str) {
@@ -1858,7 +2000,7 @@
             }
         }
 
-        // ==================== দায়িত্বপ্রাপ্ত এলাকা ও কমিটির পদবী নির্ণয় ====================
+        // ==================== দায়িত্বপ্রাপ্ত এলাকা ও কমিটির পদবী নির্ণয় ====================
         function getVolunteerAssignedCommitteesAndAreas() {
             if (!globalUserData) return { committeeRoles: [], areaKeywords: [], areaLabel: "" };
             const uid = globalUserData.id;
@@ -1899,7 +2041,7 @@
 
             return areaKeywords.some(kw => {
                 const cleanKw = normalizeLocationKey(kw)
-                    .replace(/ইউনিয়ন|ইউনিয়ন|পৌরসভা|উপজেলা|থানা|জেলা/g, "")
+                    .replace(/ইউনিয়ন|ইউনিয়ন|পৌরসভা|উপজেলা|থানা|জেলা/g, "")
                     .trim();
                 return cleanKw.length >= 2 && normTarget.includes(cleanKw);
             });
@@ -1911,14 +2053,14 @@
             const checks = [
                 { ok: Boolean(u.name && u.name.trim()), label: "পূর্ণ নাম" },
                 { ok: Boolean(u.fName && u.fName.trim() && u.fName !== "-"), label: "পিতার নাম" },
-                { ok: Boolean(u.district && u.upazila && u.union), label: "জেলা, উপজেলা ও ইউনিয়ন" },
+                { ok: Boolean(u.district && u.upazila && u.union), label: "জেলা, উপজেলা ও ইউনিয়ন" },
                 { ok: Boolean(u.village && u.village.trim()), label: "গ্রাম/মহল্লা" },
                 { ok: Boolean(u.group), label: "রক্তের গ্রুপ" },
-                { ok: Boolean(u.favColor && u.favColor.trim()), label: "প্রিয় রং" },
+                { ok: Boolean(u.favColor && u.favColor.trim()), label: "প্রিয় রং" },
                 { ok: Boolean(u.photo && u.photo !== DEFAULT_AVATAR && !u.photo.includes("placeholder")), label: "প্রোফাইল ছবি" },
                 { ok: Boolean(u.skillsExperience && u.skillsExperience.trim()), label: "দক্ষতা ও অভিজ্ঞতা" },
                 { ok: Boolean(u.govtIdNumber && u.govtIdNumber.trim() && u.govtIdNumber !== "-"), label: "জন্মনিবন্ধন/ভোটার আইডি নং" },
-                { ok: Boolean(u.emergencyContact && u.emergencyContact.trim()), label: "জরুরি যোগাযোগ (অভিভাবক/আত্মীয়)" }
+                { ok: Boolean(u.emergencyContact && u.emergencyContact.trim()), label: "জরুরি যোগাযোগ (অভিভাবক/আত্মীয়)" }
             ];
             const passed = checks.filter(c => c.ok).length;
             const percent = Math.round((passed / checks.length) * 100);
@@ -1938,7 +2080,7 @@
             document.getElementById("vpImg").src = globalUserData.photo || DEFAULT_AVATAR;
             document.getElementById("vpName").innerText = globalUserData.name;
             document.getElementById("vpMeta").innerText = `ID: ${globalUserData.id} | ${displayRole}`;
-            document.getElementById("vpAssignedArea").innerText = `📍 দায়িত্বপ্রাপ্ত এলাকা: ${areaLabel}`;
+            document.getElementById("vpAssignedArea").innerText = `📍 দায়িত্বপ্রাপ্ত এলাকা: ${areaLabel}`;
 
             const comp = calculateProfileCompletion(globalUserData);
             const alertBox = document.getElementById("dashProfileAlertBox");
@@ -1996,13 +2138,13 @@
             try {
                 await fbPut("appSettings/news", text);
                 sendBackgroundAlert(`নতুন সাংগঠনিক নোটিশ (${globalUserData.name})`, text);
-                showCustomModal("সফল!", "আপনার নোটিশটি মেইন সাইটে সফলভাবে প্রকাশিত হয়েছে।");
+                showCustomModal("সফল!", "আপনার নোটিশটি মেইন সাইটে সফলভাবে প্রকাশিত হয়েছে।");
             } catch (e) {
-                showCustomModal("ত্রুটি", "নোটিশ প্রকাশ করা সম্ভব হয়নি।");
+                showCustomModal("ত্রুটি", "নোটিশ প্রকাশ করা সম্ভব হয়নি।");
             }
         }
 
-        // ==================== অ্যাডমিন নিয়ন্ত্রিত ভলান্টিয়ার ক্যাটাগরি ও ফাংশন ====================
+        // ==================== অ্যাডমিন নিয়ন্ত্রিত ভলান্টিয়ার ক্যাটাগরি ও ফাংশন ====================
         function renderVolunteerDynamicCategories() {
             const wrapper = document.getElementById("volDynamicCategoriesWrapper");
             const grid = document.getElementById("volDynamicCategoriesGrid");
@@ -2065,11 +2207,17 @@
             const funcsObj = volDynamicFunctions ? volDynamicFunctions[targetKey] : null;
             if (!funcsObj || Object.keys(funcsObj).length === 0) {
                 container.innerHTML = "";
+                container.dataset.sig = "";
                 return;
             }
 
             const funcsList = Object.entries(funcsObj).map(([fid, f]) => ({ id: fid, ...f }))
                 .sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
+
+            // ডেটা না বদলালে পুনরায় রেন্ডার করা হয় না (এতে কাস্টম কোডের iframe রিলোড হয় না এবং ফরমে লেখা তথ্য মুছে যায় না)
+            const sig = targetKey + "::" + JSON.stringify(funcsList);
+            if (container.dataset.sig === sig && container.innerHTML.trim() !== "") return;
+            container.dataset.sig = sig;
 
             container.innerHTML = funcsList.map(fn => {
                 if (fn.type === "form") {
@@ -2120,6 +2268,11 @@
                     `;
                 }
 
+                // কাস্টম কোড (HTML + CSS + JS) - iframe পরে এই স্লটের ভেতরে বসানো হবে
+                if (fn.type === "custom_code") {
+                    return `<div class="custom-code-slot" data-custom-fid="${escapeQuotes(fn.id)}"></div>`;
+                }
+
                 return `
                     <div class="cat-func-card" style="border-left-color: var(--warning);">
                         <h3>📌 ${fn.title}</h3>
@@ -2127,6 +2280,12 @@
                     </div>
                 `;
             }).join("");
+
+            // কাস্টম কোড ফাংশনগুলোর জন্য সুরক্ষিত iframe বসানো
+            funcsList.filter(fn => fn.type === "custom_code").forEach(fn => {
+                const slot = container.querySelector(`.custom-code-slot[data-custom-fid="${fn.id}"]`);
+                if (slot) mountCustomCodeFrame(fn, slot, targetKey);
+            });
         }
 
         async function submitVolDynamicForm(targetKey, funcId, funcTitle) {
@@ -2168,18 +2327,18 @@
                     date: new Date().toLocaleDateString('en-GB') + " - " + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
                 });
 
-                sendBackgroundAlert(`স্বেচ্ছাসেবক রিপোর্ট অনুমোদনের অপেক্ষায় (${funcTitle})`, `স্বেচ্ছাসেবক: ${globalUserData.name}`);
+                sendBackgroundAlert(`স্বেচ্ছাসেবক রিপোর্ট অনুমোদনের অপেক্ষায় (${funcTitle})`, `স্বেচ্ছাসেবক: ${globalUserData.name}`);
                 inputs.forEach(inp => inp.value = "");
                 if (fileInput) fileInput.value = "";
                 if (btn) btn.disabled = false;
-                showCustomModal("সফল!", "আপনার তথ্য অ্যাডমিন অনুমোদনের জন্য জমা হয়েছে। অ্যাডমিন অনুমোদন দিলে তা মেইন সাইটে যুক্ত হবে।");
+                showCustomModal("সফল!", "আপনার তথ্য অ্যাডমিন অনুমোদনের জন্য জমা হয়েছে। অ্যাডমিন অনুমোদন দিলে তা মেইন সাইটে যুক্ত হবে।");
             } catch (e) {
                 if (btn) btn.disabled = false;
-                showCustomModal("ত্রুটি", "তথ্য জমা দেওয়া যায়নি।");
+                showCustomModal("ত্রুটি", "তথ্য জমা দেওয়া যায়নি।");
             }
         }
 
-        // ==================== ৩. দায়িত্বপ্রাপ্ত এলাকার রক্তের রিকুয়েস্ট ====================
+        // ==================== ৩. দায়িত্বপ্রাপ্ত এলাকার রক্তের রিকুয়েস্ট ====================
         function renderAreaBloodRequests() {
             const mode = document.getElementById("bloodReqAreaFilterMode").value;
             const container = document.getElementById("volBloodRequestsContainer");
@@ -2189,21 +2348,21 @@
                 : globalRequests.filter(r => r && doesTextMatchVolunteerArea(`${r.address || ''} ${r.hospital || ''}`));
 
             if (filtered.length === 0) {
-                container.innerHTML = `<div class="form-box text-center" style="color:var(--muted);">এই ফিল্টারে কোনো জরুরি রক্তের রিকুয়েস্ট পাওয়া যায়নি।</div>`;
+                container.innerHTML = `<div class="form-box text-center" style="color:var(--muted);">এই ফিল্টারে কোনো জরুরি রক্তের রিকুয়েস্ট পাওয়া যায়নি।</div>`;
                 return;
             }
 
             container.innerHTML = filtered.map(r => `
                 <div class="request-card">
-                    <h4>🩸 প্রয়োজনীয় গ্রুপ: ${r.group} <span style="font-size:12px; color:var(--muted); font-weight:normal;">(${r.date || ''})</span></h4>
+                    <h4>🩸 প্রয়োজনীয় গ্রুপ: ${r.group} <span style="font-size:12px; color:var(--muted); font-weight:normal;">(${r.date || ''})</span></h4>
                     <p><strong>সমস্যা:</strong> ${r.problem}</p>
                     <p><strong>হাসপাতাল:</strong> ${r.hospital}</p>
                     <p><strong>ঠিকানা:</strong> ${r.address || '-'}</p>
                     <p><strong>যোগাযোগ:</strong> ${r.phone}</p>
-                    ${r.coordinatedBy ? `<p style="color:var(--success); font-weight:700;">✅ সমন্বয় করছেন: ${r.coordinatedBy}</p>` : ''}
+                    ${r.coordinatedBy ? `<p style="color:var(--success); font-weight:700;">✅ সমন্বয় করছেন: ${r.coordinatedBy}</p>` : ''}
                     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
                         <a href="tel:${r.phone}" class="hotline-link" style="background:var(--success); color:white; flex:1; text-align:center;">📞 কল দিন</a>
-                        <button type="button" onclick="claimBloodRequest('${r.id}')" style="background:var(--secondary); color:white; border:none; border-radius:8px; padding:8px 12px; font-family:inherit; font-weight:700; cursor:pointer; flex:1;">🤝 আমি সমন্বয় করছি</button>
+                        <button type="button" onclick="claimBloodRequest('${r.id}')" style="background:var(--secondary); color:white; border:none; border-radius:8px; padding:8px 12px; font-family:inherit; font-weight:700; cursor:pointer; flex:1;">🤝 আমি সমন্বয় করছি</button>
                     </div>
                 </div>
             `).join("");
@@ -2217,13 +2376,13 @@
                 const target = globalRequests.find(r => r.id === reqId);
                 if (target) target.coordinatedBy = label;
                 renderAreaBloodRequests();
-                showCustomModal("সফল!", "রক্তের রিকুয়েস্টটির সমন্বয়কারী হিসেবে আপনার নাম যুক্ত হয়েছে।");
+                showCustomModal("সফল!", "রক্তের রিকুয়েস্টটির সমন্বয়কারী হিসেবে আপনার নাম যুক্ত হয়েছে।");
             } catch (e) {
-                showCustomModal("ত্রুটি", "আপডেট করা সম্ভব হয়নি।");
+                showCustomModal("ত্রুটি", "আপডেট করা সম্ভব হয়নি।");
             }
         }
 
-        // ==================== ৪. দায়িত্বপ্রাপ্ত এলাকার সাহায্যের আবেদন ও যাচাই ====================
+        // ==================== ৪. দায়িত্বপ্রাপ্ত এলাকার সাহায্যের আবেদন ও যাচাই ====================
         function renderAreaHelpApplications() {
             const mode = document.getElementById("helpAreaFilterMode").value;
             const container = document.getElementById("volHelpApplicationsContainer");
@@ -2239,7 +2398,7 @@
                 : allApps.filter(app => app && doesTextMatchVolunteerArea(`${app.address || ''} ${app.description || ''}`));
 
             if (filtered.length === 0) {
-                container.innerHTML = `<div class="form-box text-center" style="color:var(--muted);">এই ফিল্টারে কোনো সাহায্যের আবেদন পাওয়া যায়নি।</div>`;
+                container.innerHTML = `<div class="form-box text-center" style="color:var(--muted);">এই ফিল্টারে কোনো সাহায্যের আবেদন পাওয়া যায়নি।</div>`;
                 return;
             }
 
@@ -2251,7 +2410,7 @@
 
                 const statusBadge = app.verifiedBy
                     ? `<div style="background:#dcfce7; color:#166534; padding:6px 10px; border-radius:8px; font-size:13px; font-weight:700; margin-top:8px;">✅ স্বেচ্ছাসেবক যাচাইকৃত: ${app.verifiedBy}<br><span style="font-weight:500;">মন্তব্য: ${app.volunteerNote || '-'}</span></div>`
-                    : `<div style="background:#fef3c7; color:#92400e; padding:5px 10px; border-radius:8px; font-size:12.5px; font-weight:700; margin-top:8px;">⏳ সরেজমিন যাচাইয়ের অপেক্ষায়</div>`;
+                    : `<div style="background:#fef3c7; color:#92400e; padding:5px 10px; border-radius:8px; font-size:12.5px; font-weight:700; margin-top:8px;">⏳ সরেজমিন যাচাইয়ের অপেক্ষায়</div>`;
 
                 return `
                     <div class="help-card">
@@ -2271,24 +2430,24 @@
         }
 
         function verifyHelpApplicationByVolunteer(appId) {
-            const note = prompt("সরেজমিন যাচাইয়ের সংক্ষিপ্ত মন্তব্য লিখুন (যেমন: আবেদনকারীর অবস্থা সত্য, জরুরি সাহায্য প্রয়োজন):");
+            const note = prompt("সরেজমিন যাচাইয়ের সংক্ষিপ্ত মন্তব্য লিখুন (যেমন: আবেদনকারীর অবস্থা সত্য, জরুরি সাহায্য প্রয়োজন):");
             if (note === null) return;
             const verifierLabel = `${globalUserData.name} (${globalUserData.id})`;
             fbPatch(`helpApplications/${appId}`, {
                 status: "verified",
                 verifiedBy: verifierLabel,
-                volunteerNote: note.trim() || "সরেজমিন যাচাই করে সত্যতা পাওয়া গেছে।"
+                volunteerNote: note.trim() || "সরেজমিন যাচাই করে সত্যতা পাওয়া গেছে।"
             }).then(() => {
                 if (globalHelpApplications[appId]) {
                     globalHelpApplications[appId].status = "verified";
                     globalHelpApplications[appId].verifiedBy = verifierLabel;
-                    globalHelpApplications[appId].volunteerNote = note.trim() || "সরেজমিন যাচাই করে সত্যতা পাওয়া গেছে।";
+                    globalHelpApplications[appId].volunteerNote = note.trim() || "সরেজমিন যাচাই করে সত্যতা পাওয়া গেছে।";
                 }
                 sendBackgroundAlert(`সাহায্য আবেদন ভেরিফাইড (${globalUserData.name})`, `আবেদন ID: ${appId} | মন্তব্য: ${note}`);
                 renderAreaHelpApplications();
-                showCustomModal("সফল!", "আবেদনটি সরেজমিন যাচাইকৃত হিসেবে অ্যাডমিন প্যানেলে আপডেট হয়েছে।");
+                showCustomModal("সফল!", "আবেদনটি সরেজমিন যাচাইকৃত হিসেবে অ্যাডমিন প্যানেলে আপডেট হয়েছে।");
             }).catch(() => {
-                showCustomModal("ত্রুটি", "আপডেট করা সম্ভব হয়নি।");
+                showCustomModal("ত্রুটি", "আপডেট করা সম্ভব হয়নি।");
             });
         }
 
@@ -2373,7 +2532,7 @@
                     const duplicateUser = Object.values(usersRes).some(u => (u.phone || "").replace(/\s+/g, "") === phone);
                     if (duplicateUser) {
                         btn.disabled = false;
-                        showCustomModal("সতর্কতা", "এই মোবাইল নাম্বার দিয়ে ইতিপূর্বেই মেইন সাইটে অ্যাকাউন্ট খোলা আছে!");
+                        showCustomModal("সতর্কতা", "এই মোবাইল নাম্বার দিয়ে ইতিপূর্বেই মেইন সাইটে অ্যাকাউন্ট খোলা আছে!");
                         return;
                     }
                 }
@@ -2382,7 +2541,7 @@
                     const duplicatePending = Object.values(pendDonorsRes).some(p => (p.phone || "").replace(/\s+/g, "") === phone && p.status === "pending");
                     if (duplicatePending) {
                         btn.disabled = false;
-                        showCustomModal("সতর্কতা", "এই মোবাইল নাম্বারের আবেদন ইতিপূর্বেই অ্যাডমিন অনুমোদনের অপেক্ষায় আছে!");
+                        showCustomModal("সতর্কতা", "এই মোবাইল নাম্বারের আবেদন ইতিপূর্বেই অ্যাডমিন অনুমোদনের অপেক্ষায় আছে!");
                         return;
                     }
                 }
@@ -2425,7 +2584,7 @@
                 pendingVolunteerDonors[pendingId] = pendingDonorObj;
 
                 sendBackgroundAlert(
-                    `নতুন রক্তদাতা অনুমোদনের অপেক্ষায় (${name} - ${group})`,
+                    `নতুন রক্তদাতা অনুমোদনের অপেক্ষায় (${name} - ${group})`,
                     `স্বেচ্ছাসেবক: ${globalUserData.name} (${globalUserData.id}) | মোবাইল: ${phone}`
                 );
 
@@ -2440,10 +2599,10 @@
                 renderVolMySubmittedDonors();
                 renderVolunteerDashboard();
                 btn.disabled = false;
-                showCustomModal("জমা হয়েছে!", `রক্তদাতার তথ্য অ্যাডমিন প্যানেলে অনুমোদনের জন্য পাঠানো হয়েছে। অ্যাডমিন অনুমোদন দিলে তিনি মেইন সাইটে যুক্ত হবেন এবং ${phone} নাম্বার ও "${password}" পাসওয়ার্ড দিয়ে লগিন করতে পারবেন।`);
+                showCustomModal("জমা হয়েছে!", `রক্তদাতার তথ্য অ্যাডমিন প্যানেলে অনুমোদনের জন্য পাঠানো হয়েছে। অ্যাডমিন অনুমোদন দিলে তিনি মেইন সাইটে যুক্ত হবেন এবং ${phone} নাম্বার ও "${password}" পাসওয়ার্ড দিয়ে লগিন করতে পারবেন।`);
             } catch (e) {
                 btn.disabled = false;
-                showCustomModal("ত্রুটি", "তথ্য জমা দেওয়া যায়নি। আবার চেষ্টা করুন।");
+                showCustomModal("ত্রুটি", "তথ্য জমা দেওয়া যায়নি। আবার চেষ্টা করুন।");
             }
         }
 
@@ -2467,8 +2626,8 @@
             container.innerHTML = myList.map(d => {
                 const isApproved = d.status === "approved";
                 const pill = isApproved
-                    ? `<span class="status-pill-approved">✅ অনুমোদিত (${d.approvedMemberId || 'যুক্ত হয়েছে'})</span>`
-                    : `<span class="status-pill-pending">⏳ অ্যাডমিন অনুমোদনের অপেক্ষায়</span>`;
+                    ? `<span class="status-pill-approved">✅ অনুমোদিত (${d.approvedMemberId || 'যুক্ত হয়েছে'})</span>`
+                    : `<span class="status-pill-pending">⏳ অ্যাডমিন অনুমোদনের অপেক্ষায়</span>`;
                 return `
                     <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid ${isApproved ? 'var(--success)' : 'var(--warning)'}; padding:10px 12px; border-radius:9px; margin-bottom:8px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
@@ -2481,11 +2640,11 @@
             }).join("");
         }
 
-        // ==================== ৬. উপজেলা ও ইউনিয়ন যুক্ত করার সিস্টেম (অ্যাডমিন অনুমোদনের জন্য) ====================
+        // ==================== ৬. উপজেলা ও ইউনিয়ন যুক্ত করার সিস্টেম (অ্যাডমিন অনুমোদনের জন্য) ====================
         function openVolLocationScreen() {
             const distEntries = getSortedDistrictEntries();
             const optsHtml = distEntries.length === 0
-                ? `<option value="">কোনো জেলা পাওয়া যায়নি</option>`
+                ? `<option value="">কোনো জেলা পাওয়া যায়নি</option>`
                 : distEntries.map(d => `<option value="${d.key}">${d.name}</option>`).join("");
 
             document.getElementById("volLocUpzDistSelect").innerHTML = optsHtml;
@@ -2542,7 +2701,7 @@
                 normalizeLocationKey(p.upazilaName) === normalizeLocationKey(cleanName)
             );
             if (alreadyPending) {
-                showCustomModal("সতর্কতা", `"${cleanName}" উপজেলাটি ইতিপূর্বেই অ্যাডমিন অনুমোদনের অপেক্ষায় আছে!`);
+                showCustomModal("সতর্কতা", `"${cleanName}" উপজেলাটি ইতিপূর্বেই অ্যাডমিন অনুমোদনের অপেক্ষায় আছে!`);
                 return;
             }
 
@@ -2565,13 +2724,13 @@
             try {
                 await fbPut(`pendingVolunteerLocations/${locReqId}`, payload);
                 pendingVolunteerLocations[locReqId] = payload;
-                sendBackgroundAlert(`নতুন উপজেলা অনুমোদনের অপেক্ষায় (${cleanName})`, `জেলা: ${distName} | স্বেচ্ছাসেবক: ${globalUserData.name}`);
+                sendBackgroundAlert(`নতুন উপজেলা অনুমোদনের অপেক্ষায় (${cleanName})`, `জেলা: ${distName} | স্বেচ্ছাসেবক: ${globalUserData.name}`);
                 document.getElementById("volNewUpazilaInput").value = "";
                 renderVolMySubmittedLocations();
                 renderVolunteerDashboard();
-                showCustomModal("অনুমোদনের জন্য পাঠানো হয়েছে!", `"${cleanName}" উপজেলাটি অ্যাডমিন অনুমোদনের জন্য পাঠানো হয়েছে। অ্যাডমিন অনুমোদন দিলে মেইন সাইটে যুক্ত হবে।`);
+                showCustomModal("অনুমোদনের জন্য পাঠানো হয়েছে!", `"${cleanName}" উপজেলাটি অ্যাডমিন অনুমোদনের জন্য পাঠানো হয়েছে। অ্যাডমিন অনুমোদন দিলে মেইন সাইটে যুক্ত হবে।`);
             } catch (e) {
-                showCustomModal("ত্রুটি", "আবেদন পাঠানো সম্ভব হয়নি।");
+                showCustomModal("ত্রুটি", "আবেদন পাঠানো সম্ভব হয়নি।");
             }
         }
 
@@ -2588,7 +2747,7 @@
                 .sort((a, b) => a.name.localeCompare(b.name, 'bn'));
 
             upzSelect.innerHTML = upzEntries.length === 0
-                ? `<option value="">এই জেলায় উপজেলা নেই</option>`
+                ? `<option value="">এই জেলায় উপজেলা নেই</option>`
                 : upzEntries.map(u => `<option value="${u.key}">${u.name}</option>`).join("");
             renderVolUnionChips();
         }
@@ -2607,13 +2766,13 @@
             const upzKey = document.getElementById("volLocUnionUpzSelect").value;
             const cleanName = cleanLocationText(document.getElementById("volNewUnionInput").value);
             if (!distKey || !upzKey || !cleanName) {
-                showCustomModal("সতর্কতা", "জেলা, উপজেলা নির্বাচন করুন এবং ইউনিয়নের নাম লিখুন!");
+                showCustomModal("সতর্কতা", "জেলা, উপজেলা নির্বাচন করুন এবং ইউনিয়নের নাম লিখুন!");
                 return;
             }
 
             const existing = globalLocations[distKey]?.upazilas?.[upzKey]?.unions || {};
             if (Object.values(existing).some(v => normalizeLocationKey(typeof v === "string" ? v : v.name) === normalizeLocationKey(cleanName))) {
-                showCustomModal("সতর্কতা", `"${cleanName}" ইউনিয়নটি ইতিপূর্বেই মেইন সাইটে যুক্ত আছে!`);
+                showCustomModal("সতর্কতা", `"${cleanName}" ইউনিয়নটি ইতিপূর্বেই মেইন সাইটে যুক্ত আছে!`);
                 return;
             }
 
@@ -2622,7 +2781,7 @@
                 normalizeLocationKey(p.unionName) === normalizeLocationKey(cleanName)
             );
             if (alreadyPending) {
-                showCustomModal("সতর্কতা", `"${cleanName}" ইউনিয়নটি ইতিপূর্বেই অ্যাডমিন অনুমোদনের অপেক্ষায় আছে!`);
+                showCustomModal("সতর্কতা", `"${cleanName}" ইউনিয়নটি ইতিপূর্বেই অ্যাডমিন অনুমোদনের অপেক্ষায় আছে!`);
                 return;
             }
 
@@ -2648,13 +2807,13 @@
             try {
                 await fbPut(`pendingVolunteerLocations/${locReqId}`, payload);
                 pendingVolunteerLocations[locReqId] = payload;
-                sendBackgroundAlert(`নতুন ইউনিয়ন অনুমোদনের অপেক্ষায় (${cleanName})`, `উপজেলা: ${upazilaName}, জেলা: ${distName} | স্বেচ্ছাসেবক: ${globalUserData.name}`);
+                sendBackgroundAlert(`নতুন ইউনিয়ন অনুমোদনের অপেক্ষায় (${cleanName})`, `উপজেলা: ${upazilaName}, জেলা: ${distName} | স্বেচ্ছাসেবক: ${globalUserData.name}`);
                 document.getElementById("volNewUnionInput").value = "";
                 renderVolMySubmittedLocations();
                 renderVolunteerDashboard();
-                showCustomModal("অনুমোদনের জন্য পাঠানো হয়েছে!", `"${cleanName}" ইউনিয়নটি অ্যাডমিন অনুমোদনের জন্য পাঠানো হয়েছে। অ্যাডমিন অনুমোদন দিলে মেইন সাইটে যুক্ত হবে।`);
+                showCustomModal("অনুমোদনের জন্য পাঠানো হয়েছে!", `"${cleanName}" ইউনিয়নটি অ্যাডমিন অনুমোদনের জন্য পাঠানো হয়েছে। অ্যাডমিন অনুমোদন দিলে মেইন সাইটে যুক্ত হবে।`);
             } catch (e) {
-                showCustomModal("ত্রুটি", "আবেদন পাঠানো সম্ভব হয়নি।");
+                showCustomModal("ত্রুটি", "আবেদন পাঠানো সম্ভব হয়নি।");
             }
         }
 
@@ -2671,7 +2830,7 @@
                 });
 
             if (myLocs.length === 0) {
-                container.innerHTML = `<p style="font-size:13px; color:var(--muted); text-align:center; margin:0;">আপনি এখনো কোনো নতুন উপজেলা বা ইউনিয়ন প্রস্তাব করেননি।</p>`;
+                container.innerHTML = `<p style="font-size:13px; color:var(--muted); text-align:center; margin:0;">আপনি এখনো কোনো নতুন উপজেলা বা ইউনিয়ন প্রস্তাব করেননি।</p>`;
                 return;
             }
 
@@ -2679,10 +2838,10 @@
                 const isApproved = l.status === "approved";
                 const pill = isApproved
                     ? `<span class="status-pill-approved">✅ অনুমোদিত</span>`
-                    : `<span class="status-pill-pending">⏳ অনুমোদনের অপেক্ষায়</span>`;
+                    : `<span class="status-pill-pending">⏳ অনুমোদনের অপেক্ষায়</span>`;
                 const title = l.type === "upazila"
                     ? `উপজেলা: ${l.upazilaName} (জেলা: ${l.distName})`
-                    : `ইউনিয়ন: ${l.unionName} (উপজেলা: ${l.upazilaName}, জেলা: ${l.distName})`;
+                    : `ইউনিয়ন: ${l.unionName} (উপজেলা: ${l.upazilaName}, জেলা: ${l.distName})`;
                 return `
                     <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid ${isApproved ? 'var(--success)' : 'var(--purple)'}; padding:9px 12px; border-radius:9px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                         <span style="font-size:13.5px; font-weight:600; color:var(--dark);">${title}</span>
@@ -2744,7 +2903,7 @@
             return Array.from(map.values()).sort((a, b) => a.localeCompare(b, 'bn'));
         }
 
-        // ==================== নিবন্ধন, লগিন ও পাসওয়ার্ড ====================
+        // ==================== নিবন্ধন, লগিন ও পাসওয়ার্ড ====================
         function checkProfession(selectId, fieldsId) {
             const prof = document.getElementById(selectId).value;
             document.getElementById(fieldsId).style.display = (prof === "শিক্ষার্থী") ? "block" : "none";
@@ -2814,7 +2973,7 @@
             const password = document.getElementById("regPassword").value.trim() || DEFAULT_PIN;
 
             if (!name || !phone || !group || !district || !upazila || !union || !favColor) {
-                showCustomModal("সতর্কতা", "দয়া করে নাম, জেলা, উপজেলা, ইউনিয়ন, রক্তের গ্রুপ, প্রিয় রংয়ের নাম এবং মোবাইল নাম্বার পূরণ করুন।");
+                showCustomModal("সতর্কতা", "দয়া করে নাম, জেলা, উপজেলা, ইউনিয়ন, রক্তের গ্রুপ, প্রিয় রংয়ের নাম এবং মোবাইল নাম্বার পূরণ করুন।");
                 return;
             }
 
@@ -2949,7 +3108,7 @@
             const confirmPass = document.getElementById("resetConfirmPassword").value.trim();
 
             if (!phone || !favColor || !newPass || !confirmPass) {
-                showCustomModal("সতর্কতা", "মোবাইল নাম্বার, প্রিয় রংয়ের নাম এবং নতুন পাসওয়ার্ড পূরণ করুন।");
+                showCustomModal("সতর্কতা", "মোবাইল নাম্বার, প্রিয় রংয়ের নাম এবং নতুন পাসওয়ার্ড পূরণ করুন।");
                 return;
             }
             if (newPass !== confirmPass) {
@@ -2981,7 +3140,7 @@
                         return;
                     }
                 }
-                showCustomModal("ভুল তথ্য", "মোবাইল নাম্বার অথবা প্রিয় রংয়ের নাম মেলেনি!");
+                showCustomModal("ভুল তথ্য", "মোবাইল নাম্বার অথবা প্রিয় রংয়ের নাম মেলেনি!");
             } catch (e) {
                 showCustomModal("ত্রুটি", "পাসওয়ার্ড পরিবর্তন করা সম্ভব হয়নি।");
             }
@@ -3063,7 +3222,7 @@
                 </div>
 
                 <div class="info-container">
-                    <div class="info-row"><span class="info-label">দায়িত্বপ্রাপ্ত এলাকা:</span> <span class="info-value" style="color:var(--teal); font-weight:700;">${areaLabel}</span></div>
+                    <div class="info-row"><span class="info-label">দায়িত্বপ্রাপ্ত এলাকা:</span> <span class="info-value" style="color:var(--teal); font-weight:700;">${areaLabel}</span></div>
                     <div class="info-row"><span class="info-label">পিতার নাম:</span> <span class="info-value">${globalUserData.fName || '-'}</span></div>
                     <div class="info-row"><span class="info-label">জেলা:</span> <span class="info-value">${cleanLocationText(globalUserData.district) || '-'}</span></div>
                     <div class="info-row"><span class="info-label">উপজেলা:</span> <span class="info-value">${cleanLocationText(globalUserData.upazila) || '-'}</span></div>
@@ -3071,9 +3230,9 @@
                     <div class="info-row"><span class="info-label">গ্রাম:</span> <span class="info-value">${globalUserData.village || '-'}</span></div>
                     <div class="info-row"><span class="info-label">রক্তের গ্রুপ:</span> <span class="info-value" style="color:var(--primary); font-weight:800; font-size:17px;">${globalUserData.group}</span></div>
                     <div class="info-row"><span class="info-label">সর্বশেষ রক্তদান:</span> <span class="info-value" style="color:var(--success); font-weight:700;">${globalUserData.lastDonationDate || 'দেওয়া নেই'}</span></div>
-                    <div class="info-row"><span class="info-label">দক্ষতা ও অভিজ্ঞতা:</span> <span class="info-value">${globalUserData.skillsExperience || 'যুক্ত করা হয়নি'}</span></div>
-                    <div class="info-row"><span class="info-label">${globalUserData.idType || 'NID/জন্ম নিবন্ধন'}:</span> <span class="info-value">${globalUserData.govtIdNumber || 'যুক্ত করা হয়নি'}</span></div>
-                    <div class="info-row"><span class="info-label">জরুরি অভিভাবক/আত্মীয়:</span> <span class="info-value">${globalUserData.emergencyContact || 'যুক্ত করা হয়নি'}</span></div>
+                    <div class="info-row"><span class="info-label">দক্ষতা ও অভিজ্ঞতা:</span> <span class="info-value">${globalUserData.skillsExperience || 'যুক্ত করা হয়নি'}</span></div>
+                    <div class="info-row"><span class="info-label">${globalUserData.idType || 'NID/জন্ম নিবন্ধন'}:</span> <span class="info-value">${globalUserData.govtIdNumber || 'যুক্ত করা হয়নি'}</span></div>
+                    <div class="info-row"><span class="info-label">জরুরি অভিভাবক/আত্মীয়:</span> <span class="info-value">${globalUserData.emergencyContact || 'যুক্ত করা হয়নি'}</span></div>
                     <div class="info-row"><span class="info-label">মোবাইল:</span> <span class="info-value">${globalUserData.phone}</span></div>
                 </div>
             `;
@@ -3405,7 +3564,7 @@
                 renderVolunteerDashboard();
 
                 btn.disabled = false;
-                showCustomModal("সফল!", "আপনার স্বেচ্ছাসেবক প্রোফাইল সফলভাবে আপডেট হয়েছে।");
+                showCustomModal("সফল!", "আপনার স্বেচ্ছাসেবক প্রোফাইল সফলভাবে আপডেট হয়েছে।");
                 showScreen('profileScreen');
             } catch (e) {
                 btn.disabled = false;
@@ -3661,9 +3820,9 @@
                 });
                 sendBackgroundAlert(`স্বেচ্ছাসেবক মেসেজ (${globalUserData.name})`, text);
                 document.getElementById("replyModal").style.display = "none";
-                showCustomModal("সফল!", "আপনার মেসেজ পাঠানো হয়েছে।");
+                showCustomModal("সফল!", "আপনার মেসেজ পাঠানো হয়েছে।");
             } catch (e) {
-                showCustomModal("ত্রুটি", "মেসেজ পাঠানো সম্ভব হয়নি।");
+                showCustomModal("ত্রুটি", "মেসেজ পাঠানো সম্ভব হয়নি।");
             }
         }
 
@@ -3711,7 +3870,7 @@
 
             const sortedComms = Array.from(uniqueCommMap.values()).sort((a, b) => a.displayName.localeCompare(b.displayName, 'bn'));
             if (sortedComms.length === 0) {
-                listEl.innerHTML = `<div class="form-box text-center" style="color:var(--muted);">কোনো কমিটি পাওয়া যায়নি।</div>`;
+                listEl.innerHTML = `<div class="form-box text-center" style="color:var(--muted);">কোনো কমিটি পাওয়া যায়নি।</div>`;
                 return;
             }
 
